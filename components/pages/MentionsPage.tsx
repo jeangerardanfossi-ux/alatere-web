@@ -87,6 +87,19 @@ const TX: Dict = {
     fr: ', conforme au Règlement général sur la protection des données (RGPD).',
     en: ', compliant with the General Data Protection Regulation (GDPR).',
   },
+  s5_p2_a: {
+    fr: 'Alatere Web SAS est responsable du traitement. Le référent à la protection des données personnelles est ',
+    en: 'Alatere Web SAS is the data controller. The personal data protection contact person is ',
+  },
+  s5_p2_strong: { fr: 'M. Jean-Gérard Anfossi', en: 'Mr Jean-Gérard Anfossi' },
+  s5_p2_b: {
+    fr: ", président. Pour toute question ou pour exercer vos droits, écrivez à ",
+    en: ', president. For any question or to exercise your rights, write to ',
+  },
+  s5_p2_c: {
+    fr: " (objet : « Données personnelles ») ou par courrier à Alatere Web SAS, à l'attention du référent données personnelles, 9 Boulevard Albert 1er, 06600 Antibes.",
+    en: ' (subject: “Personal data”) or by post to Alatere Web SAS, for the attention of the data protection contact, 9 Boulevard Albert 1er, 06600 Antibes, France.',
+  },
 
   s6_t: { fr: 'Activité de formation', en: 'Training activity' },
   s6_p_a: {
@@ -229,6 +242,13 @@ function Body() {
               {t('s5_p_link')}
             </Link>
             {t('s5_p_b')}
+          </p>
+          <p>
+            {t('s5_p2_a')}
+            <strong>{t('s5_p2_strong')}</strong>
+            {t('s5_p2_b')}
+            <Email user="contact" subject="Données personnelles" />
+            {t('s5_p2_c')}
           </p>
         </section>
 
