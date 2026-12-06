@@ -104,6 +104,44 @@ def clips_on_panel(png, cuts, out, vol=0.6):
     fc.append(f"[bg][cv]overlay={CLIP_X}:{CLIP_Y}:shortest=1,fade=t=in:st=0:d=0.3,fade=t=out:st={total-0.3}:d=0.3[outv]")
     run(inputs + ["-filter_complex", ";".join(fc), "-map", "[outv]", "-map", "[ca]", "-t", str(total)] + ENC + [out])
 
+def caption_png(sens, detail, path):
+    """Étiquette du sens affichée sous le texte du panneau (fond ivoire opaque)."""
+    img = Image.new("RGBA", (980, 170), IVOIRE); d = ImageDraw.Draw(img)
+    d.rectangle([0, 18, 8, 150], fill=VIOLET)
+    d.text((34, 10), sens.upper(), font=F("bold", 64), fill=VIOLET)
+    d.text((34, 96), detail, font=F("light", 40), fill=NOIR)
+    img.save(path)
+
+def sequence_finale(png, cuts, out, music, sfx_vol=0.9):
+    """cuts: (source, début, fin, sens, détail, bruitage|None). Une seule musique continue + bruitages ponctuels."""
+    n = len(cuts); fc = []; inputs = ["-loop", "1", "-i", png]
+    total = sum(c[2] - c[1] for c in cuts)
+    for i, (s, a, b, *_r) in enumerate(cuts):
+        inputs += ["-ss", str(a), "-t", str(b - a), "-i", SRC[s]]
+        dur = b - a
+        fc.append(f"[{i+1}:v]{PRECROP.get(s, '')}scale={CLIP_W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={CLIP_W}:{CLIP_H},setsar=1,fps={FPS},"
+                  f"fade=t=in:st=0:d=0.12,fade=t=out:st={dur-0.12}:d=0.12[v{i}]")
+    k = n + 1
+    msrc, mstart, mvol = music
+    inputs += ["-ss", str(mstart), "-t", str(total), "-i", SRC[msrc]]
+    fc.append(f"[{k}:a]aresample=48000,volume={mvol},afade=t=in:st=0:d=0.4,afade=t=out:st={total-0.6}:d=0.6[mus]"); k += 1
+    fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[cv]")
+    fc.append(f"[0:v]trim=duration={total},setsar=1,fps={FPS}[bg0]")
+    t = 0.0; last = "bg0"; mix = ["[mus]"]
+    for i, (s, a, b, sens, detail, sfx) in enumerate(cuts):
+        cp = f"{OUT}/cap_{i}.png"; caption_png(sens, detail, cp)
+        inputs += ["-i", cp]
+        fc.append(f"[{last}][{k}:v]overlay=160:880:enable='between(t,{t:.3f},{t + b - a:.3f})'[bg{i+1}]"); last = f"bg{i+1}"; k += 1
+        if sfx:
+            ss, sa, sb = sfx
+            inputs += ["-ss", str(sa), "-t", str(min(sb - sa, b - a)), "-i", SRC[ss]]
+            fc.append(f"[{k}:a]aresample=48000,volume={sfx_vol},afade=t=in:st=0:d=0.1,afade=t=out:st={min(sb - sa, b - a) - 0.2}:d=0.2,adelay={int(t*1000)}|{int(t*1000)}[sfx{i}]")
+            mix.append(f"[sfx{i}]"); k += 1
+        t += b - a
+    fc.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[ca]")
+    fc.append(f"[{last}][cv]overlay={CLIP_X}:{CLIP_Y}:shortest=1,fade=t=in:st=0:d=0.3,fade=t=out:st={total-0.3}:d=0.3[outv]")
+    run(inputs + ["-filter_complex", ";".join(fc), "-map", "[outv]", "-map", "[ca]", "-t", str(total)] + ENC + [out])
+
 SENS = [
     ("01", "La vue", "Lumière, volumes, mise en scène : du lieu à la vitrine, le premier contact avec la marque se joue en un regard.",
      [("paris", 0.0, 3.0), ("appart1", 9.0, 10.6), ("grolet", 0.0, 1.8), ("appart2", 41.5, 43.1), ("grolet", 4.4, 5.9),
@@ -116,8 +154,15 @@ SENS = [
      [("unbox", 20.5, 22.5, 1.0), ("vanille", 0.6, 2.0), ("lavande", 0.0, 2.0), ("dior", 3.0, 4.6), ("vanille", 7.6, 9.4)], 0.5),
     ("05", "Le goût", "Pétillant, mousseux, fondant : la gourmandise se savoure d'abord avec les yeux.",
      [("coca", 1.6, 4.0), ("biere", 2.0, 4.4), ("nutella", 4.2, 6.8), ("nutella", 8.2, 10.2)], 0.5),
-    ("", "Tous les sens", "The Ritz London : une salle qui éblouit, l'argenterie, le champagne qui pétille, une sauce nappée en salle. L'expérience totale.",
-     [("ritz_salle", 0.0, 2.0), ("ritz_table", 0.3, 2.0), ("ritz_salle", 2.2, 3.4), ("ritz_table", 18.2, 19.6), ("ritz_salle", 20.5, 22.8)], 0.7),
+    ("", "Tous les sens", "The Ritz London : une expérience où chaque sens est sollicité, du couvert à la dernière bouchée.",
+     [("ritz_table", 0.0, 2.0, "Toucher", "L'argenterie, prise en main", None),
+      ("ritz_salle", 19.0, 20.4, "Vue", "Le dressage des plats", None),
+      ("ritz_table", 13.5, 14.6, "Vue", "Le dressage des plats", None),
+      ("ritz_salle", 2.3, 3.4, "Ouïe", "Le son des boissons versées", ("coca", 1.6, 2.7)),
+      ("ritz_table", 25.0, 26.6, "Ouïe", "Le son des boissons versées", ("coca", 2.7, 4.3)),
+      ("ritz_salle", 20.5, 22.8, "Odorat", "L'arôme d'une sauce chaude", None),
+      ("ritz_table", 9.6, 10.8, "Goût", "La bouchée, suggérée", None)],
+     {"music": ("ritz_table", 0.0, 0.8)}),
 ]
 
 OUTRO = float(os.environ.get("OUTRO", "8"))
@@ -128,7 +173,8 @@ def main():
     for i, (num, sens, phrase, cuts, vol) in enumerate(SENS, 1):
         c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, 1.5, f"{OUT}/{i}a.mp4"); parts.append(f"{i}a.mp4")
         pn = f"{OUT}/panel{i}.png"; panel(num, sens, phrase, pn)
-        clips_on_panel(pn, cuts, f"{OUT}/{i}b.mp4", vol)
+        if isinstance(vol, dict): sequence_finale(pn, cuts, f"{OUT}/{i}b.mp4", **vol)
+        else: clips_on_panel(pn, cuts, f"{OUT}/{i}b.mp4", vol)
         parts.append(f"{i}b.mp4")
     p = f"{OUT}/outro.png"; card_outro(p); still(p, OUTRO, f"{OUT}/99.mp4"); parts.append("99.mp4")
     with open(f"{OUT}/list.txt", "w") as f: f.write("".join(f"file '{x}'\n" for x in parts))
