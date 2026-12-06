@@ -9,7 +9,8 @@ VIOLET, IVOIRE, NOIR, LILAS = "#8F00F0", "#F5F4F2", "#0E0E0E", "#F3DEFF"
 F = lambda w, s: ImageFont.truetype(os.path.join(D, "fonts", {"light": "HG_50.ttf", "med": "HG_100.ttf", "bold": "HG_200.ttf"}[w]), s)
 LOGO = Image.open(os.path.join(D, "logo.png")).convert("RGBA")
 SRC = {k: os.path.join(D, "dl", v) for k, v in {"unbox": "ig_DWhX02TDZF-.mp4", "paris": "ig_DWtKw1ajc-8.mp4", "harley": "ig_DW6kCxtjqec.mp4",
-    "grolet": "ig_DfM8E1Hg7um.mp4", "bentley": "ig_DZ7MvHdgLE-.mp4", "creme": "ig_Df0b3Z5ReeE.mp4", "cheveux": "ig_DghreMgtx1t.mp4"}.items()}
+    "grolet": "ig_DfM8E1Hg7um.mp4", "bentley": "ig_DZ7MvHdgLE-.mp4", "creme": "ig_Df0b3Z5ReeE.mp4", "cheveux": "ig_DghreMgtx1t.mp4",
+    "lavande": "ig_DeCZq1bMjoo.mp4", "dior": "ig_DZaDv4Oi0K8.mp4", "coca": "ig_DeObtQxB3sf.mp4", "nutella": "ig_DgDB6dps3AT.mp4"}.items()}
 
 CLIP_H = 960; CLIP_W = CLIP_H * 9 // 16; CLIP_X = W - 160 - CLIP_W; CLIP_Y = (H - CLIP_H) // 2
 
@@ -99,26 +100,26 @@ def clips_on_panel(png, cuts, out, vol=0.6):
 
 SENS = [
     ("01", "La vue", "Couleurs, lumière, mise en scène : le premier contact avec la marque se joue en un regard.",
-     [("grolet", 0.0, 1.8), ("grolet", 4.0, 5.0), ("grolet", 5.0, 5.9), ("paris", 4.4, 5.8), ("grolet", 12.2, 13.9), ("paris", 15.0, 17.4)], 0.5),
+     [("grolet", 0.0, 1.8), ("grolet", 4.0, 5.0), ("grolet", 5.0, 5.9), ("grolet", 12.2, 13.9), ("paris", 15.0, 17.4)], 0.5),
     ("02", "Le toucher", "Texture d'une crème, cuir pleine fleur, ruban de soie : la matière fait naître le désir.",
      [("cheveux", 9.75, 11.2), ("creme", 2.8, 5.4), ("bentley", 6.75, 8.9), ("unbox", 24.0, 26.2)], 0.5),
     ("03", "L'ouïe", "Le grondement d'un moteur, le clic d'une commande : la marque a une signature sonore.",
-     [("harley", 1.0, 3.0), ("bentley", 14.0, 15.6), ("bentley", 20.5, 22.8), ("harley", 9.0, 11.0), ("harley", 15.0, 16.8)], 1.0),
-    ("04", "L'odorat", "Le sens le plus lié à la mémoire : un parfum suffit à faire revivre une marque.",
-     [("cheveux", 16.0, 17.6), ("cheveux", 34.6, 37.0), ("creme", 5.0, 7.4)], 0.5),
-    ("05", "Le goût", "Cédric Grolet sculpte la gourmandise : l'émotion du premier regard à la dernière bouchée.",
-     [("grolet", 5.9, 7.0), ("grolet", 7.0, 11.6), ("paris", 8.0, 9.6)], 0.5),
+     [("harley", 1.0, 3.0), ("bentley", 14.0, 15.6), ("bentley", 20.5, 22.8), ("harley", 9.0, 11.0)], 1.0),
+    ("04", "L'odorat", "Lavande, rose de Grasse : le sens le plus lié à la mémoire, un parfum suffit à faire revivre une marque.",
+     [("lavande", 0.0, 2.0), ("dior", 0.0, 1.6), ("dior", 3.0, 4.6), ("lavande", 3.5, 5.0), ("dior", 20.0, 21.8), ("cheveux", 34.6, 36.4)], 0.5),
+    ("05", "Le goût", "De Cédric Grolet au chocolat qui coule : la gourmandise se savoure d'abord des yeux.",
+     [("grolet", 5.9, 7.0), ("grolet", 7.0, 9.6), ("coca", 1.6, 4.0), ("nutella", 4.6, 7.4), ("nutella", 8.6, 10.2)], 0.5),
 ]
 
 def main():
     parts = []
-    p = f"{OUT}/intro.png"; card_intro(p); still(p, 3.5, f"{OUT}/00.mp4"); parts.append("00.mp4")
+    p = f"{OUT}/intro.png"; card_intro(p); still(p, 3.0, f"{OUT}/00.mp4"); parts.append("00.mp4")
     for i, (num, sens, phrase, cuts, vol) in enumerate(SENS, 1):
         c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, 1.5, f"{OUT}/{i}a.mp4"); parts.append(f"{i}a.mp4")
         pn = f"{OUT}/panel{i}.png"; panel(num, sens, phrase, pn)
         clips_on_panel(pn, cuts, f"{OUT}/{i}b.mp4", vol)
         parts.append(f"{i}b.mp4")
-    p = f"{OUT}/outro.png"; card_outro(p); still(p, 8.0, f"{OUT}/99.mp4"); parts.append("99.mp4")
+    p = f"{OUT}/outro.png"; card_outro(p); still(p, 4.6, f"{OUT}/99.mp4"); parts.append("99.mp4")
     with open(f"{OUT}/list.txt", "w") as f: f.write("".join(f"file '{x}'\n" for x in parts))
     final = sys.argv[1] if len(sys.argv) > 1 else f"{OUT}/final.mp4"
     run(["-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", "-movflags", "+faststart", final])
