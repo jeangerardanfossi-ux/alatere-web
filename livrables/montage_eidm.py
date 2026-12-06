@@ -13,7 +13,7 @@ SRC = {k: os.path.join(D, "dl", v) for k, v in {"unbox": "ig_DWhX02TDZF-.mp4", "
     "lavande": "ig_DeCZq1bMjoo.mp4", "dior": "ig_DZaDv4Oi0K8.mp4", "coca": "ig_DeObtQxB3sf.mp4", "nutella": "ig_DgDB6dps3AT.mp4",
     "gclass": "ig_DZG5S9HB46e.mp4", "portes": "ig_DU-2OGIjYpe.mp4", "lavande2": "ig_DaZrURuMEIJ.mp4",
     "ritz_table": "ig_DfIHmDaRW79.mp4", "ritz_salle": "ig_Dc0xMsqNG6R.mp4", "vanille": "ig_DQM574EAKvS.mp4",
-    "appart1": "ig_Cxmy2yws7SZ.mp4", "appart2": "ig_DYup5RVChPv.mp4"}.items()}
+    "appart1": "ig_Cxmy2yws7SZ.mp4", "appart2": "ig_DYup5RVChPv.mp4", "biere": "ig_DadOaP3sSkj.mp4"}.items()}
 PRECROP = {"portes": "crop=iw:ih*0.86:0:ih*0.14,"}  # masque les noms de modèles incrustés
 
 CLIP_H = 960; CLIP_W = CLIP_H * 9 // 16; CLIP_X = W - 160 - CLIP_W; CLIP_Y = (H - CLIP_H) // 2
@@ -114,8 +114,8 @@ SENS = [
      [("coca", 0.0, 1.4), ("harley", 1.0, 3.0), ("bentley", 20.5, 22.3), ("gclass", 4.6, 6.6)], 1.0),
     ("04", "L'odorat", "« J'adore l'odeur du cuir » : le sens le plus lié à la mémoire, un parfum suffit à faire revivre une marque.",
      [("unbox", 20.5, 22.5, 1.0), ("vanille", 0.6, 2.0), ("lavande", 0.0, 2.0), ("dior", 3.0, 4.6), ("vanille", 7.6, 9.4)], 0.5),
-    ("05", "Le goût", "Pétillant, fondant, onctueux : la gourmandise se savoure d'abord avec les yeux.",
-     [("coca", 1.6, 4.0), ("nutella", 4.2, 6.8), ("coca", 5.5, 7.5), ("nutella", 8.2, 10.2)], 0.5),
+    ("05", "Le goût", "Pétillant, mousseux, fondant : la gourmandise se savoure d'abord avec les yeux.",
+     [("coca", 1.6, 4.0), ("biere", 2.0, 4.4), ("nutella", 4.2, 6.8), ("nutella", 8.2, 10.2)], 0.5),
     ("", "Tous les sens", "The Ritz London : une salle qui éblouit, l'argenterie, le champagne qui pétille, une sauce nappée en salle. L'expérience totale.",
      [("ritz_salle", 0.0, 2.0), ("ritz_table", 0.3, 2.0), ("ritz_salle", 2.2, 3.4), ("ritz_table", 18.2, 19.6), ("ritz_salle", 20.5, 22.8)], 0.7),
 ]
