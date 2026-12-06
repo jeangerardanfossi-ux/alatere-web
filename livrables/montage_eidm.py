@@ -12,7 +12,8 @@ SRC = {k: os.path.join(D, "dl", v) for k, v in {"unbox": "ig_DWhX02TDZF-.mp4", "
     "grolet": "ig_DfM8E1Hg7um.mp4", "bentley": "ig_DZ7MvHdgLE-.mp4", "creme": "ig_Df0b3Z5ReeE.mp4", "cheveux": "ig_DghreMgtx1t.mp4",
     "lavande": "ig_DeCZq1bMjoo.mp4", "dior": "ig_DZaDv4Oi0K8.mp4", "coca": "ig_DeObtQxB3sf.mp4", "nutella": "ig_DgDB6dps3AT.mp4",
     "gclass": "ig_DZG5S9HB46e.mp4", "portes": "ig_DU-2OGIjYpe.mp4", "lavande2": "ig_DaZrURuMEIJ.mp4",
-    "ritz_table": "ig_DfIHmDaRW79.mp4", "ritz_salle": "ig_Dc0xMsqNG6R.mp4", "vanille": "ig_DQM574EAKvS.mp4"}.items()}
+    "ritz_table": "ig_DfIHmDaRW79.mp4", "ritz_salle": "ig_Dc0xMsqNG6R.mp4", "vanille": "ig_DQM574EAKvS.mp4",
+    "appart1": "ig_Cxmy2yws7SZ.mp4", "appart2": "ig_DYup5RVChPv.mp4"}.items()}
 PRECROP = {"portes": "crop=iw:ih*0.86:0:ih*0.14,"}  # masque les noms de modèles incrustés
 
 CLIP_H = 960; CLIP_W = CLIP_H * 9 // 16; CLIP_X = W - 160 - CLIP_W; CLIP_Y = (H - CLIP_H) // 2
@@ -104,8 +105,9 @@ def clips_on_panel(png, cuts, out, vol=0.6):
     run(inputs + ["-filter_complex", ";".join(fc), "-map", "[outv]", "-map", "[ca]", "-t", str(total)] + ENC + [out])
 
 SENS = [
-    ("01", "La vue", "Couleurs, lumière, mise en scène : le premier contact avec la marque se joue en un regard.",
-     [("paris", 0.0, 3.0), ("paris", 4.4, 6.4), ("grolet", 0.0, 1.8), ("grolet", 12.2, 13.9)], 0.5),
+    ("01", "La vue", "Lumière, volumes, mise en scène : du lieu à la vitrine, le premier contact avec la marque se joue en un regard.",
+     [("paris", 0.0, 3.0), ("appart1", 9.0, 10.6), ("grolet", 0.0, 1.8), ("appart2", 41.5, 43.1), ("grolet", 4.4, 5.9),
+      ("appart1", 17.6, 19.2), ("grolet", 12.2, 13.9)], 0.4),
     ("02", "Le toucher", "Texture d'une crème, papier de soie, cuir grainé : la matière fait naître le désir.",
      [("unbox", 13.4, 15.8), ("cheveux", 9.75, 11.2), ("creme", 3.3, 5.6), ("unbox", 22.6, 25.0)], 0.4),
     ("03", "L'ouïe", "Le pschitt d'une bouteille, le grondement d'un moteur, le clic d'une commande : la marque s'écoute.",
