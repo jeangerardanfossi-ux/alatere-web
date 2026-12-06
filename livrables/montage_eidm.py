@@ -11,7 +11,8 @@ LOGO = Image.open(os.path.join(D, "logo.png")).convert("RGBA")
 SRC = {k: os.path.join(D, "dl", v) for k, v in {"unbox": "ig_DWhX02TDZF-.mp4", "paris": "ig_DWtKw1ajc-8.mp4", "harley": "ig_DW6kCxtjqec.mp4",
     "grolet": "ig_DfM8E1Hg7um.mp4", "bentley": "ig_DZ7MvHdgLE-.mp4", "creme": "ig_Df0b3Z5ReeE.mp4", "cheveux": "ig_DghreMgtx1t.mp4",
     "lavande": "ig_DeCZq1bMjoo.mp4", "dior": "ig_DZaDv4Oi0K8.mp4", "coca": "ig_DeObtQxB3sf.mp4", "nutella": "ig_DgDB6dps3AT.mp4",
-    "gclass": "ig_DZG5S9HB46e.mp4", "portes": "ig_DU-2OGIjYpe.mp4", "lavande2": "ig_DaZrURuMEIJ.mp4"}.items()}
+    "gclass": "ig_DZG5S9HB46e.mp4", "portes": "ig_DU-2OGIjYpe.mp4", "lavande2": "ig_DaZrURuMEIJ.mp4",
+    "ritz_table": "ig_DfIHmDaRW79.mp4", "ritz_salle": "ig_Dc0xMsqNG6R.mp4", "vanille": "ig_DQM574EAKvS.mp4"}.items()}
 PRECROP = {"portes": "crop=iw:ih*0.86:0:ih*0.14,"}  # masque les noms de modèles incrustés
 
 CLIP_H = 960; CLIP_W = CLIP_H * 9 // 16; CLIP_X = W - 160 - CLIP_W; CLIP_Y = (H - CLIP_H) // 2
@@ -104,15 +105,17 @@ def clips_on_panel(png, cuts, out, vol=0.6):
 
 SENS = [
     ("01", "La vue", "Couleurs, lumière, mise en scène : le premier contact avec la marque se joue en un regard.",
-     [("paris", 0.0, 3.0), ("paris", 4.4, 6.4), ("grolet", 0.0, 1.8), ("grolet", 12.2, 13.9), ("paris", 15.5, 16.5)], 0.5),
+     [("paris", 0.0, 3.0), ("paris", 4.4, 6.4), ("grolet", 0.0, 1.8), ("grolet", 12.2, 13.9)], 0.5),
     ("02", "Le toucher", "Texture d'une crème, papier de soie, cuir grainé : la matière fait naître le désir.",
      [("unbox", 13.4, 15.8), ("cheveux", 9.75, 11.2), ("creme", 3.3, 5.6), ("unbox", 22.6, 25.0)], 0.4),
     ("03", "L'ouïe", "Le pschitt d'une bouteille, le grondement d'un moteur, le clic d'une commande : la marque s'écoute.",
-     [("coca", 0.0, 1.4), ("harley", 1.0, 3.0), ("bentley", 20.5, 22.3), ("nutella", 0.5, 2.0), ("gclass", 4.6, 6.6)], 1.0),
+     [("coca", 0.0, 1.4), ("harley", 1.0, 3.0), ("bentley", 20.5, 22.3), ("gclass", 4.6, 6.6)], 1.0),
     ("04", "L'odorat", "« J'adore l'odeur du cuir » : le sens le plus lié à la mémoire, un parfum suffit à faire revivre une marque.",
-     [("unbox", 20.5, 22.5, 1.0), ("lavande", 0.0, 2.0), ("dior", 3.0, 4.6), ("dior", 0.0, 1.6), ("cheveux", 34.6, 36.4)], 0.5),
+     [("unbox", 20.5, 22.5, 1.0), ("vanille", 0.6, 2.0), ("lavande", 0.0, 2.0), ("dior", 3.0, 4.6), ("vanille", 7.6, 9.4)], 0.5),
     ("05", "Le goût", "Pétillant, fondant, onctueux : la gourmandise se savoure d'abord avec les yeux.",
      [("coca", 1.6, 4.0), ("nutella", 4.2, 6.8), ("coca", 5.5, 7.5), ("nutella", 8.2, 10.2)], 0.5),
+    ("", "Tous les sens", "The Ritz London : une salle qui éblouit, l'argenterie, le champagne qui pétille, une sauce nappée en salle. L'expérience totale.",
+     [("ritz_salle", 0.0, 2.0), ("ritz_table", 0.3, 2.0), ("ritz_salle", 2.2, 3.4), ("ritz_table", 18.2, 19.6), ("ritz_salle", 20.5, 22.8)], 0.7),
 ]
 
 OUTRO = float(os.environ.get("OUTRO", "8"))
