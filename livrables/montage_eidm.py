@@ -53,10 +53,11 @@ def panel(num, sens, phrase, path, placeholder=None):
 
 def card_intro(path):
     img = Image.new("RGBA", (W, H), VIOLET); d = ImageDraw.Draw(img)
-    logo(img, 420, (160, 110), white=True)
-    d.text((160, 430), "LE MARKETING", font=F("bold", 150), fill="white")
-    d.text((160, 600), "SENSORIEL", font=F("bold", 150), fill="white")
-    d.text((160, 800), "Séduire le client par les cinq sens", font=F("light", 54), fill=LILAS)
+    lw = 900; lh = int(LOGO.height * lw / LOGO.width); lx = (W - lw) // 2; ly = 170
+    d.rounded_rectangle([lx - 60, ly - 50, lx + lw + 60, ly + lh + 50], radius=18, fill="white")
+    logo(img, lw, (lx, ly))
+    d.text((W / 2, 590), "LE MARKETING SENSORIEL", font=F("bold", 120), fill="white", anchor="mm")
+    d.text((W / 2, 730), "Séduire le client par les cinq sens", font=F("light", 56), fill=LILAS, anchor="mm")
     img.convert("RGB").save(path)
 
 def card_sens(num, sens, path):
@@ -88,13 +89,14 @@ def still(png, dur, out, fade=True):
 def clips_on_panel(png, cuts, out, vol=0.6):
     """cuts: list of (source, start, end) -> joined, placed in the frame of the panel."""
     n = len(cuts); fc = []; inputs = ["-loop", "1", "-i", png]
-    for i, (s, a, b) in enumerate(cuts):
+    for i, cut in enumerate(cuts):
+        s, a, b = cut[:3]; v = cut[3] if len(cut) > 3 else vol
         inputs += ["-ss", str(a), "-t", str(b - a), "-i", SRC[s]]
         dur = b - a
         fc.append(f"[{i+1}:v]{PRECROP.get(s, '')}scale={CLIP_W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={CLIP_W}:{CLIP_H},setsar=1,fps={FPS},"
                   f"fade=t=in:st=0:d=0.12,fade=t=out:st={dur-0.12}:d=0.12[v{i}]")
-        fc.append(f"[{i+1}:a]aresample=48000,volume={vol},afade=t=in:st=0:d=0.08,afade=t=out:st={dur-0.08}:d=0.08[a{i}]")
-    total = sum(b - a for _, a, b in cuts)
+        fc.append(f"[{i+1}:a]aresample=48000,volume={v},afade=t=in:st=0:d=0.08,afade=t=out:st={dur-0.08}:d=0.08[a{i}]")
+    total = sum(c[2] - c[1] for c in cuts)
     fc.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
     fc.append(f"[0:v]trim=duration={total},setsar=1,fps={FPS}[bg]")
     fc.append(f"[bg][cv]overlay={CLIP_X}:{CLIP_Y}:shortest=1,fade=t=in:st=0:d=0.3,fade=t=out:st={total-0.3}:d=0.3[outv]")
@@ -102,30 +104,24 @@ def clips_on_panel(png, cuts, out, vol=0.6):
 
 SENS = [
     ("01", "La vue", "Couleurs, lumière, mise en scène : le premier contact avec la marque se joue en un regard.",
-     [("grolet", 0.0, 1.8), ("grolet", 2.0, 3.0), ("paris", 0.5, 3.5), ("grolet", 4.0, 5.9), ("paris", 4.4, 6.4),
-      ("grolet", 12.2, 13.9), ("paris", 7.8, 10.0), ("paris", 15.0, 18.6), ("bentley", 24.2, 28.6)], 0.5),
-    ("02", "Le toucher", "Texture d'une crème, cuir pleine fleur, ruban de soie : la matière fait naître le désir.",
-     [("unbox", 9.6, 12.2), ("cheveux", 9.75, 11.2), ("creme", 2.8, 5.4), ("bentley", 0.0, 1.1), ("bentley", 2.0, 4.0),
-      ("bentley", 6.75, 8.9), ("unbox", 19.3, 22.0), ("unbox", 24.0, 26.2), ("cheveux", 41.5, 43.5)], 0.5),
-    ("03", "L'ouïe", "Le grondement d'un moteur, le claquement feutré d'une portière : la qualité s'entend.",
-     [("harley", 1.0, 3.0), ("gclass", 0.6, 2.8), ("portes", 1.8, 3.4), ("portes", 7.4, 9.0), ("bentley", 14.0, 15.6),
-      ("portes", 11.1, 12.7), ("gclass", 4.6, 6.6), ("bentley", 20.5, 22.8), ("portes", 16.0, 17.6), ("harley", 9.0, 11.0)], 1.0),
-    ("04", "L'odorat", "Lavande, rose de Grasse : le sens le plus lié à la mémoire, un parfum suffit à faire revivre une marque.",
-     [("lavande", 0.0, 2.0), ("dior", 0.0, 1.6), ("dior", 3.0, 4.6), ("lavande2", 15.0, 17.0), ("dior", 6.0, 7.4),
-      ("dior", 17.0, 18.6), ("lavande", 3.5, 5.9), ("dior", 20.0, 21.8), ("cheveux", 34.6, 36.4), ("dior", 36.0, 37.6),
-      ("lavande2", 19.0, 20.6)], 0.5),
+     [("paris", 0.0, 3.0), ("paris", 4.4, 6.4), ("grolet", 0.0, 1.8), ("grolet", 12.2, 13.9), ("paris", 15.5, 16.5)], 0.5),
+    ("02", "Le toucher", "Texture d'une crème, papier de soie, cuir grainé : la matière fait naître le désir.",
+     [("unbox", 13.4, 15.8), ("cheveux", 9.75, 11.2), ("creme", 3.3, 5.6), ("unbox", 22.6, 25.0)], 0.4),
+    ("03", "L'ouïe", "Le pschitt d'une bouteille, le grondement d'un moteur, le clic d'une commande : la marque s'écoute.",
+     [("coca", 0.0, 1.4), ("harley", 1.0, 3.0), ("bentley", 20.5, 22.3), ("nutella", 0.5, 2.0), ("gclass", 4.6, 6.6)], 1.0),
+    ("04", "L'odorat", "« J'adore l'odeur du cuir » : le sens le plus lié à la mémoire, un parfum suffit à faire revivre une marque.",
+     [("unbox", 20.5, 22.5, 1.0), ("lavande", 0.0, 2.0), ("dior", 3.0, 4.6), ("dior", 0.0, 1.6), ("cheveux", 34.6, 36.4)], 0.5),
     ("05", "Le goût", "Pétillant, fondant, onctueux : la gourmandise se savoure d'abord avec les yeux.",
-     [("coca", 0.0, 1.4), ("nutella", 0.5, 3.6), ("coca", 1.6, 5.0), ("nutella", 4.2, 7.8), ("coca", 5.5, 9.0),
-      ("nutella", 8.2, 11.0), ("coca", 9.0, 10.0), ("nutella", 11.5, 14.5)], 0.5),
+     [("coca", 1.6, 4.0), ("nutella", 4.2, 6.8), ("coca", 5.5, 7.5), ("nutella", 8.2, 10.2)], 0.5),
 ]
 
 OUTRO = float(os.environ.get("OUTRO", "8"))
 
 def main():
     parts = []
-    p = f"{OUT}/intro.png"; card_intro(p); still(p, 4.0, f"{OUT}/00.mp4"); parts.append("00.mp4")
+    p = f"{OUT}/intro.png"; card_intro(p); still(p, 3.5, f"{OUT}/00.mp4"); parts.append("00.mp4")
     for i, (num, sens, phrase, cuts, vol) in enumerate(SENS, 1):
-        c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, 2.0, f"{OUT}/{i}a.mp4"); parts.append(f"{i}a.mp4")
+        c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, 1.5, f"{OUT}/{i}a.mp4"); parts.append(f"{i}a.mp4")
         pn = f"{OUT}/panel{i}.png"; panel(num, sens, phrase, pn)
         clips_on_panel(pn, cuts, f"{OUT}/{i}b.mp4", vol)
         parts.append(f"{i}b.mp4")
