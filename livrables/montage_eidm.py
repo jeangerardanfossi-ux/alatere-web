@@ -10,7 +10,9 @@ F = lambda w, s: ImageFont.truetype(os.path.join(D, "fonts", {"light": "HG_50.tt
 LOGO = Image.open(os.path.join(D, "logo.png")).convert("RGBA")
 SRC = {k: os.path.join(D, "dl", v) for k, v in {"unbox": "ig_DWhX02TDZF-.mp4", "paris": "ig_DWtKw1ajc-8.mp4", "harley": "ig_DW6kCxtjqec.mp4",
     "grolet": "ig_DfM8E1Hg7um.mp4", "bentley": "ig_DZ7MvHdgLE-.mp4", "creme": "ig_Df0b3Z5ReeE.mp4", "cheveux": "ig_DghreMgtx1t.mp4",
-    "lavande": "ig_DeCZq1bMjoo.mp4", "dior": "ig_DZaDv4Oi0K8.mp4", "coca": "ig_DeObtQxB3sf.mp4", "nutella": "ig_DgDB6dps3AT.mp4"}.items()}
+    "lavande": "ig_DeCZq1bMjoo.mp4", "dior": "ig_DZaDv4Oi0K8.mp4", "coca": "ig_DeObtQxB3sf.mp4", "nutella": "ig_DgDB6dps3AT.mp4",
+    "gclass": "ig_DZG5S9HB46e.mp4", "portes": "ig_DU-2OGIjYpe.mp4", "lavande2": "ig_DaZrURuMEIJ.mp4"}.items()}
+PRECROP = {"portes": "crop=iw:ih*0.86:0:ih*0.14,"}  # masque les noms de modèles incrustés
 
 CLIP_H = 960; CLIP_W = CLIP_H * 9 // 16; CLIP_X = W - 160 - CLIP_W; CLIP_Y = (H - CLIP_H) // 2
 
@@ -89,7 +91,7 @@ def clips_on_panel(png, cuts, out, vol=0.6):
     for i, (s, a, b) in enumerate(cuts):
         inputs += ["-ss", str(a), "-t", str(b - a), "-i", SRC[s]]
         dur = b - a
-        fc.append(f"[{i+1}:v]scale={CLIP_W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={CLIP_W}:{CLIP_H},setsar=1,fps={FPS},"
+        fc.append(f"[{i+1}:v]{PRECROP.get(s, '')}scale={CLIP_W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={CLIP_W}:{CLIP_H},setsar=1,fps={FPS},"
                   f"fade=t=in:st=0:d=0.12,fade=t=out:st={dur-0.12}:d=0.12[v{i}]")
         fc.append(f"[{i+1}:a]aresample=48000,volume={vol},afade=t=in:st=0:d=0.08,afade=t=out:st={dur-0.08}:d=0.08[a{i}]")
     total = sum(b - a for _, a, b in cuts)
@@ -100,26 +102,34 @@ def clips_on_panel(png, cuts, out, vol=0.6):
 
 SENS = [
     ("01", "La vue", "Couleurs, lumière, mise en scène : le premier contact avec la marque se joue en un regard.",
-     [("grolet", 0.0, 1.8), ("grolet", 4.0, 5.0), ("grolet", 5.0, 5.9), ("grolet", 12.2, 13.9), ("paris", 15.0, 17.4)], 0.5),
+     [("grolet", 0.0, 1.8), ("grolet", 2.0, 3.0), ("paris", 0.5, 3.5), ("grolet", 4.0, 5.9), ("paris", 4.4, 6.4),
+      ("grolet", 12.2, 13.9), ("paris", 7.8, 10.0), ("paris", 15.0, 18.6), ("bentley", 24.2, 28.6)], 0.5),
     ("02", "Le toucher", "Texture d'une crème, cuir pleine fleur, ruban de soie : la matière fait naître le désir.",
-     [("cheveux", 9.75, 11.2), ("creme", 2.8, 5.4), ("bentley", 6.75, 8.9), ("unbox", 24.0, 26.2)], 0.5),
-    ("03", "L'ouïe", "Le grondement d'un moteur, le clic d'une commande : la marque a une signature sonore.",
-     [("harley", 1.0, 3.0), ("bentley", 14.0, 15.6), ("bentley", 20.5, 22.8), ("harley", 9.0, 11.0)], 1.0),
+     [("unbox", 9.6, 12.2), ("cheveux", 9.75, 11.2), ("creme", 2.8, 5.4), ("bentley", 0.0, 1.1), ("bentley", 2.0, 4.0),
+      ("bentley", 6.75, 8.9), ("unbox", 19.3, 22.0), ("unbox", 24.0, 26.2), ("cheveux", 41.5, 43.5)], 0.5),
+    ("03", "L'ouïe", "Le grondement d'un moteur, le claquement feutré d'une portière : la qualité s'entend.",
+     [("harley", 1.0, 3.0), ("gclass", 0.6, 2.8), ("portes", 1.8, 3.4), ("portes", 7.4, 9.0), ("bentley", 14.0, 15.6),
+      ("portes", 11.1, 12.7), ("gclass", 4.6, 6.6), ("bentley", 20.5, 22.8), ("portes", 16.0, 17.6), ("harley", 9.0, 11.0)], 1.0),
     ("04", "L'odorat", "Lavande, rose de Grasse : le sens le plus lié à la mémoire, un parfum suffit à faire revivre une marque.",
-     [("lavande", 0.0, 2.0), ("dior", 0.0, 1.6), ("dior", 3.0, 4.6), ("lavande", 3.5, 5.0), ("dior", 20.0, 21.8), ("cheveux", 34.6, 36.4)], 0.5),
-    ("05", "Le goût", "De Cédric Grolet au chocolat qui coule : la gourmandise se savoure d'abord des yeux.",
-     [("grolet", 5.9, 7.0), ("grolet", 7.0, 9.6), ("coca", 1.6, 4.0), ("nutella", 4.6, 7.4), ("nutella", 8.6, 10.2)], 0.5),
+     [("lavande", 0.0, 2.0), ("dior", 0.0, 1.6), ("dior", 3.0, 4.6), ("lavande2", 15.0, 17.0), ("dior", 6.0, 7.4),
+      ("dior", 17.0, 18.6), ("lavande", 3.5, 5.9), ("dior", 20.0, 21.8), ("cheveux", 34.6, 36.4), ("dior", 36.0, 37.6),
+      ("lavande2", 19.0, 20.6)], 0.5),
+    ("05", "Le goût", "Pétillant, fondant, onctueux : la gourmandise se savoure d'abord avec les yeux.",
+     [("coca", 0.0, 1.4), ("nutella", 0.5, 3.6), ("coca", 1.6, 5.0), ("nutella", 4.2, 7.8), ("coca", 5.5, 9.0),
+      ("nutella", 8.2, 11.0), ("coca", 9.0, 10.0), ("nutella", 11.5, 14.5)], 0.5),
 ]
+
+OUTRO = float(os.environ.get("OUTRO", "8"))
 
 def main():
     parts = []
-    p = f"{OUT}/intro.png"; card_intro(p); still(p, 3.0, f"{OUT}/00.mp4"); parts.append("00.mp4")
+    p = f"{OUT}/intro.png"; card_intro(p); still(p, 4.0, f"{OUT}/00.mp4"); parts.append("00.mp4")
     for i, (num, sens, phrase, cuts, vol) in enumerate(SENS, 1):
-        c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, 1.5, f"{OUT}/{i}a.mp4"); parts.append(f"{i}a.mp4")
+        c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, 2.0, f"{OUT}/{i}a.mp4"); parts.append(f"{i}a.mp4")
         pn = f"{OUT}/panel{i}.png"; panel(num, sens, phrase, pn)
         clips_on_panel(pn, cuts, f"{OUT}/{i}b.mp4", vol)
         parts.append(f"{i}b.mp4")
-    p = f"{OUT}/outro.png"; card_outro(p); still(p, 4.6, f"{OUT}/99.mp4"); parts.append("99.mp4")
+    p = f"{OUT}/outro.png"; card_outro(p); still(p, OUTRO, f"{OUT}/99.mp4"); parts.append("99.mp4")
     with open(f"{OUT}/list.txt", "w") as f: f.write("".join(f"file '{x}'\n" for x in parts))
     final = sys.argv[1] if len(sys.argv) > 1 else f"{OUT}/final.mp4"
     run(["-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", "-movflags", "+faststart", final])
