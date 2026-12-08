@@ -83,26 +83,69 @@ def run(args):
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
 
-def still(png, dur, out, fade=True):
-    vf = f"fade=t=in:st=0:d=0.4,fade=t=out:st={dur-0.4}:d=0.4" if fade else "null"
+XF = 0.45   # fondu enchaîné entre deux plans d'une même séquence
+SEG = 0.6   # fondu enchaîné entre cartons et séquences
+_DUR = {}
+
+def src_dur(s):
+    if s not in _DUR:
+        _DUR[s] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SRC[s]],
+                                       capture_output=True, text=True).stdout)
+    return _DUR[s]
+
+def prep(cuts, tail):
+    """Allonge chaque plan (sauf le dernier) de XF pour le fondu, et le dernier de `tail` pour la transition suivante.
+    Renvoie (source, début, longueur lue, durée visible)."""
+    out = []
+    for i, c in enumerate(cuts):
+        s, a, b = c[:3]; d = b - a
+        ext = XF if i < len(cuts) - 1 else tail
+        if b + ext > src_dur(s) - 0.05: a = max(0.0, a - ext)  # pas assez de matière après : on prend avant
+        out.append((s, a, d + ext, d))
+    return out
+
+def vchain(n, offsets_from, label="cv"):
+    """Chaîne de xfade entre [v0]..[vn-1]."""
+    fc = []; last = "v0"; t = 0.0
+    for i in range(1, n):
+        t += offsets_from[i - 1]
+        nxt = label if i == n - 1 else f"x{i}"
+        fc.append(f"[{last}][v{i}]xfade=transition=fade:duration={XF}:offset={t:.3f}[{nxt}]"); last = nxt
+    if n == 1: fc.append(f"[v0]null[{label}]")
+    return fc
+
+def achain(n, label="ca"):
+    fc = []; last = "a0"
+    for i in range(1, n):
+        nxt = label if i == n - 1 else f"y{i}"
+        fc.append(f"[{last}][a{i}]acrossfade=d={XF}:c1=tri:c2=tri[{nxt}]"); last = nxt
+    if n == 1: fc.append(f"[a0]anull[{label}]")
+    return fc
+
+def still(png, dur, out, fade_in=False, fade_out=False):
+    vf = []
+    if fade_in: vf.append("fade=t=in:st=0:d=0.6")
+    if fade_out: vf.append(f"fade=t=out:st={dur-0.8}:d=0.8")
     run(["-loop", "1", "-t", str(dur), "-i", png, "-f", "lavfi", "-t", str(dur), "-i", "anullsrc=r=48000:cl=stereo",
-         "-vf", vf, "-shortest"] + ENC + [out])
+         "-vf", ",".join(vf) or "null", "-shortest"] + ENC + [out])
+
+def clip_filters(i, s, L):
+    return (f"[{i+1}:v]{PRECROP.get(s, '')}scale={CLIP_W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={CLIP_W}:{CLIP_H},"
+            f"setsar=1,fps={FPS},format=yuv420p,trim=duration={L:.3f},setpts=PTS-STARTPTS[v{i}]")
 
 def clips_on_panel(png, cuts, out, vol=0.6):
-    """cuts: list of (source, start, end) -> joined, placed in the frame of the panel."""
-    n = len(cuts); fc = []; inputs = ["-loop", "1", "-i", png]
-    for i, cut in enumerate(cuts):
-        s, a, b = cut[:3]; v = cut[3] if len(cut) > 3 else vol
-        inputs += ["-ss", str(a), "-t", str(b - a), "-i", SRC[s]]
-        dur = b - a
-        fc.append(f"[{i+1}:v]{PRECROP.get(s, '')}scale={CLIP_W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={CLIP_W}:{CLIP_H},setsar=1,fps={FPS},"
-                  f"fade=t=in:st=0:d=0.12,fade=t=out:st={dur-0.12}:d=0.12[v{i}]")
-        fc.append(f"[{i+1}:a]aresample=48000,volume={v},afade=t=in:st=0:d=0.08,afade=t=out:st={dur-0.08}:d=0.08[a{i}]")
-    total = sum(c[2] - c[1] for c in cuts)
-    fc.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
-    fc.append(f"[0:v]trim=duration={total},setsar=1,fps={FPS}[bg]")
-    fc.append(f"[bg][cv]overlay={CLIP_X}:{CLIP_Y}:shortest=1,fade=t=in:st=0:d=0.3,fade=t=out:st={total-0.3}:d=0.3[outv]")
-    run(inputs + ["-filter_complex", ";".join(fc), "-map", "[outv]", "-map", "[ca]", "-t", str(total)] + ENC + [out])
+    """Plans enchaînés en fondu, posés dans le cadre du panneau."""
+    P = prep(cuts, SEG); n = len(P); fc = []; inputs = ["-loop", "1", "-i", png]
+    for i, (s, a, L, d) in enumerate(P):
+        v = cuts[i][3] if len(cuts[i]) > 3 else vol
+        inputs += ["-ss", f"{a:.3f}", "-t", f"{L:.3f}", "-i", SRC[s]]
+        fc.append(clip_filters(i, s, L))
+        fc.append(f"[{i+1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v},atrim=duration={L:.3f},asetpts=PTS-STARTPTS[a{i}]")
+    total = sum(d for *_x, d in P) + SEG
+    fc += vchain(n, [d for *_x, d in P]) + achain(n)
+    fc.append(f"[0:v]trim=duration={total:.3f},setsar=1,fps={FPS},format=yuv420p[bg]")
+    fc.append(f"[bg][cv]overlay={CLIP_X}:{CLIP_Y}:shortest=1[outv]")
+    run(inputs + ["-filter_complex", ";".join(fc), "-map", "[outv]", "-map", "[ca]", "-t", f"{total:.3f}"] + ENC + [out])
 
 def caption_png(sens, detail, path):
     """Étiquette du sens affichée sous le texte du panneau (fond ivoire opaque)."""
@@ -114,33 +157,34 @@ def caption_png(sens, detail, path):
 
 def sequence_finale(png, cuts, out, music, sfx_vol=0.9):
     """cuts: (source, début, fin, sens, détail, bruitage|None). Une seule musique continue + bruitages ponctuels."""
-    n = len(cuts); fc = []; inputs = ["-loop", "1", "-i", png]
-    total = sum(c[2] - c[1] for c in cuts)
-    for i, (s, a, b, *_r) in enumerate(cuts):
-        inputs += ["-ss", str(a), "-t", str(b - a), "-i", SRC[s]]
-        dur = b - a
-        fc.append(f"[{i+1}:v]{PRECROP.get(s, '')}scale={CLIP_W}:{CLIP_H}:force_original_aspect_ratio=increase,crop={CLIP_W}:{CLIP_H},setsar=1,fps={FPS},"
-                  f"fade=t=in:st=0:d=0.12,fade=t=out:st={dur-0.12}:d=0.12[v{i}]")
+    P = prep([c[:3] for c in cuts], SEG); n = len(P); fc = []; inputs = ["-loop", "1", "-i", png]
+    total = sum(d for *_x, d in P) + SEG
+    for i, (s, a, L, d) in enumerate(P):
+        inputs += ["-ss", f"{a:.3f}", "-t", f"{L:.3f}", "-i", SRC[s]]
+        fc.append(clip_filters(i, s, L))
     k = n + 1
     msrc, mstart, mvol = music
-    inputs += ["-ss", str(mstart), "-t", str(total), "-i", SRC[msrc]]
-    fc.append(f"[{k}:a]aresample=48000,volume={mvol},afade=t=in:st=0:d=0.4,afade=t=out:st={total-0.6}:d=0.6[mus]"); k += 1
-    fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[cv]")
-    fc.append(f"[0:v]trim=duration={total},setsar=1,fps={FPS}[bg0]")
+    inputs += ["-ss", str(mstart), "-t", f"{total:.3f}", "-i", SRC[msrc]]
+    fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={mvol},afade=t=in:st=0:d=0.4[mus]"); k += 1
+    fc += vchain(n, [d for *_x, d in P])
+    fc.append(f"[0:v]trim=duration={total:.3f},setsar=1,fps={FPS},format=yuv420p[bg0]")
     t = 0.0; last = "bg0"; mix = ["[mus]"]
     for i, (s, a, b, sens, detail, sfx) in enumerate(cuts):
+        d = b - a; end = t + d + (SEG if i == n - 1 else 0)
         cp = f"{OUT}/cap_{i}.png"; caption_png(sens, detail, cp)
-        inputs += ["-i", cp]
-        fc.append(f"[{last}][{k}:v]overlay=160:880:enable='between(t,{t:.3f},{t + b - a:.3f})'[bg{i+1}]"); last = f"bg{i+1}"; k += 1
+        inputs += ["-loop", "1", "-t", f"{total:.3f}", "-i", cp]
+        fade = f"fade=t=in:st={t:.3f}:d=0.3:alpha=1" + (f",fade=t=out:st={end-0.3:.3f}:d=0.3:alpha=1" if i < n - 1 else "")
+        fc.append(f"[{k}:v]format=rgba,{fade}[c{i}]")
+        fc.append(f"[{last}][c{i}]overlay=160:880:enable='between(t,{t:.3f},{end:.3f})'[bg{i+1}]"); last = f"bg{i+1}"; k += 1
         if sfx:
-            ss, sa, sb = sfx
-            inputs += ["-ss", str(sa), "-t", str(min(sb - sa, b - a)), "-i", SRC[ss]]
-            fc.append(f"[{k}:a]aresample=48000,volume={sfx_vol},afade=t=in:st=0:d=0.1,afade=t=out:st={min(sb - sa, b - a) - 0.2}:d=0.2,adelay={int(t*1000)}|{int(t*1000)}[sfx{i}]")
+            ss, sa, sb = sfx; L = min(sb - sa, d + XF)
+            inputs += ["-ss", str(sa), "-t", f"{L:.3f}", "-i", SRC[ss]]
+            fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={sfx_vol},afade=t=in:st=0:d=0.15,afade=t=out:st={L-0.3:.3f}:d=0.3,adelay={int(t*1000)}|{int(t*1000)}[sfx{i}]")
             mix.append(f"[sfx{i}]"); k += 1
-        t += b - a
+        t += d
     fc.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[ca]")
-    fc.append(f"[{last}][cv]overlay={CLIP_X}:{CLIP_Y}:shortest=1,fade=t=in:st=0:d=0.3,fade=t=out:st={total-0.3}:d=0.3[outv]")
-    run(inputs + ["-filter_complex", ";".join(fc), "-map", "[outv]", "-map", "[ca]", "-t", str(total)] + ENC + [out])
+    fc.append(f"[{last}][cv]overlay={CLIP_X}:{CLIP_Y}:shortest=1[outv]")
+    run(inputs + ["-filter_complex", ";".join(fc), "-map", "[outv]", "-map", "[ca]", "-t", f"{total:.3f}"] + ENC + [out])
 
 SENS = [
     ("01", "La vue", "Lumière, volumes, mise en scène : du lieu à la vitrine, le premier contact avec la marque se joue en un regard.",
@@ -165,21 +209,37 @@ SENS = [
      {"music": ("ritz_table", 0.0, 0.8)}),
 ]
 
-OUTRO = float(os.environ.get("OUTRO", "8"))
+def assemble(parts, final):
+    durs = [float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                                 capture_output=True, text=True).stdout) for p in parts]
+    inputs = []; fc = []
+    for i, p in enumerate(parts):
+        inputs += ["-i", p]
+        fc.append(f"[{i}:v]settb=AVTB,fps={FPS},format=yuv420p,setpts=PTS-STARTPTS[v{i}]")
+        fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS[a{i}]")
+    lv, la, t = "v0", "a0", durs[0]
+    for i in range(1, len(parts)):
+        off = t - SEG; nv, na = f"V{i}", f"A{i}"
+        fc.append(f"[{lv}][v{i}]xfade=transition=fade:duration={SEG}:offset={off:.3f}[{nv}]")
+        fc.append(f"[{la}][a{i}]acrossfade=d={SEG}:c1=tri:c2=tri[{na}]")
+        lv, la, t = nv, na, off + durs[i]
+    run(inputs + ["-filter_complex", ";".join(fc), "-map", f"[{lv}]", "-map", f"[{la}]"] + ENC + ["-movflags", "+faststart", final])
+
+INTRO, CARD = 4.5, 2.4
+OUTRO = float(os.environ.get("OUTRO", "6"))
 
 def main():
     parts = []
-    p = f"{OUT}/intro.png"; card_intro(p); still(p, 3.5, f"{OUT}/00.mp4"); parts.append("00.mp4")
+    p = f"{OUT}/intro.png"; card_intro(p); still(p, INTRO, f"{OUT}/00.mp4", fade_in=True); parts.append(f"{OUT}/00.mp4")
     for i, (num, sens, phrase, cuts, vol) in enumerate(SENS, 1):
-        c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, 1.5, f"{OUT}/{i}a.mp4"); parts.append(f"{i}a.mp4")
+        c = f"{OUT}/card{i}.png"; card_sens(num, sens, c); still(c, CARD, f"{OUT}/{i}a.mp4"); parts.append(f"{OUT}/{i}a.mp4")
         pn = f"{OUT}/panel{i}.png"; panel(num, sens, phrase, pn)
         if isinstance(vol, dict): sequence_finale(pn, cuts, f"{OUT}/{i}b.mp4", **vol)
         else: clips_on_panel(pn, cuts, f"{OUT}/{i}b.mp4", vol)
-        parts.append(f"{i}b.mp4")
-    p = f"{OUT}/outro.png"; card_outro(p); still(p, OUTRO, f"{OUT}/99.mp4"); parts.append("99.mp4")
-    with open(f"{OUT}/list.txt", "w") as f: f.write("".join(f"file '{x}'\n" for x in parts))
+        parts.append(f"{OUT}/{i}b.mp4")
+    p = f"{OUT}/outro.png"; card_outro(p); still(p, OUTRO, f"{OUT}/99.mp4", fade_out=True); parts.append(f"{OUT}/99.mp4")
     final = sys.argv[1] if len(sys.argv) > 1 else f"{OUT}/final.mp4"
-    run(["-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", "-movflags", "+faststart", final])
+    assemble(parts, final)
     print(final)
 
 if __name__ == "__main__":
