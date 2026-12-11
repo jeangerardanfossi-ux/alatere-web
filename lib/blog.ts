@@ -45,22 +45,21 @@ export const posts: Post[] = [
   {
     slug: 'creation-site-internet-antibes-ia',
     pole: 'ecom',
-    frOnly: true,
     title: {
       fr: 'Création de site internet à Antibes : agence, freelance ou IA, que choisir ?',
-      en: 'Building a website in Antibes: agency, freelancer or AI?',
+      en: 'Building a website in Antibes: agency, freelancer or AI, which should you choose?',
     },
     metaTitle: {
       fr: 'Création site internet Antibes : agence ou IA ? Le guide',
-      en: 'Website creation in Antibes: agency or AI? The guide',
+      en: 'Website design in Antibes: agency, freelancer or AI? (guide)',
     },
     excerpt: {
       fr: 'Créer un site internet à Antibes : agence, freelance ou IA ? Budgets réels, ce que l’IA fait seule, ce qu’il faut maîtriser pour être trouvé sur Google.',
-      en: 'Building a website in Antibes: agency, freelancer or AI? Real budgets, what AI does alone and what you need to master to be found on Google.',
+      en: 'Building a website in Antibes: agency, freelancer or AI? Real budgets, what AI does on its own and what you must master to be found on Google.',
     },
     keyword: {
       fr: 'création site internet Antibes',
-      en: 'website creation Antibes',
+      en: 'website design Antibes',
     },
     category: { fr: 'Site internet & IA', en: 'Website & AI' },
     date: '2026-12-11',

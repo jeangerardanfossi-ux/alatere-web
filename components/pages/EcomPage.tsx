@@ -3,7 +3,7 @@
 /** Alatere ecoM - page « savoir-faire e-commerce » (handoff Grommet, accent navy). */
 
 import Link from '@/components/grommet/LocalizedLink';
-import { LangProvider, useLang, useT, type Dict } from '@/components/grommet/lang';
+import { LangProvider, useT, type Dict } from '@/components/grommet/lang';
 import { ecomFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
@@ -36,7 +36,7 @@ const TX: Dict = {
     en: 'SEO · SEA · acquisition · operations',
   },
   res_label: { fr: 'Ressources', en: 'Resources' },
-  res_title: { fr: 'Nos articles e-commerce et site internet', en: 'Our e-commerce articles' },
+  res_title: { fr: 'Nos articles e-commerce et site internet', en: 'Our e-commerce and website articles' },
   res_l1: {
     fr: "Les 4 piliers d'une activité e-commerce qui dure",
     en: 'The 4 pillars of a lasting e-commerce business',
@@ -175,7 +175,6 @@ export default function EcomPage() {
 
 function Body() {
   const t = useT(TX);
-  const { lang } = useLang();
   return (
     <>
       <div className="ap-stripe">
@@ -375,15 +374,10 @@ function Body() {
               <Link className="g-inline" href="/blog/4-piliers-ecommerce-durable">
                 {t('res_l1')}
               </Link>
-              {/* Article publié en français uniquement : lien masqué en anglais. */}
-              {lang === 'fr' && (
-                <>
-                  {' · '}
-                  <Link className="g-inline" href="/blog/creation-site-internet-antibes-ia">
-                    {t('res_l2')}
-                  </Link>
-                </>
-              )}
+              {' · '}
+              <Link className="g-inline" href="/blog/creation-site-internet-antibes-ia">
+                {t('res_l2')}
+              </Link>
             </p>
           </div>
         </section>
