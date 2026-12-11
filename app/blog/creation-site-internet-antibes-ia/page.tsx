@@ -6,13 +6,14 @@ import JsonLd from '@/components/JsonLd';
 import { blogPostingLd, breadcrumbLd, faqLd } from '@/lib/jsonld';
 import { siteInternetIaFaq } from '@/lib/faq-site-internet-ia';
 import { postBySlug, localizePost, isPublished } from '@/lib/blog';
+import { pageAlternates } from '@/lib/i18n';
 import '../../grommet-home.css';
 import '../../grommet-pages.css';
 
 const post = postBySlug('creation-site-internet-antibes-ia')!;
 const p = localizePost(post, 'fr');
 
-// Article publié en français uniquement : canonical FR, pas de hreflang vers /en.
+// Article bilingue : canonical FR + hreflang réciproques vers /en.
 export const metadata: Metadata = {
   title: { absolute: p.metaTitle },
   description: p.excerpt,
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     'application PWA',
   ],
   authors: p.author ? [{ name: p.author.name, url: p.author.url }] : undefined,
-  alternates: { canonical: `/blog/${post.slug}` },
+  alternates: pageAlternates(`/blog/${post.slug}`, 'fr'),
   openGraph: {
     title: p.metaTitle,
     description: p.excerpt,
@@ -47,7 +48,7 @@ export default function Page() {
       <JsonLd
         data={[
           blogPostingLd(p, 'fr'),
-          faqLd(siteInternetIaFaq),
+          faqLd(siteInternetIaFaq.fr),
           breadcrumbLd([
             { name: 'Accueil', path: '/' },
             { name: 'Ressources', path: '/blog' },
