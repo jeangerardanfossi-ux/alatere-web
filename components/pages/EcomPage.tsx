@@ -3,7 +3,7 @@
 /** Alatere ecoM - page « savoir-faire e-commerce » (handoff Grommet, accent navy). */
 
 import Link from '@/components/grommet/LocalizedLink';
-import { LangProvider, useT, type Dict } from '@/components/grommet/lang';
+import { LangProvider, useLang, useT, type Dict } from '@/components/grommet/lang';
 import { ecomFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
@@ -175,6 +175,7 @@ export default function EcomPage() {
 
 function Body() {
   const t = useT(TX);
+  const { lang } = useLang();
   return (
     <>
       <div className="ap-stripe">
@@ -381,6 +382,33 @@ function Body() {
             </p>
           </div>
         </section>
+        {/* RESSOURCE : article de blog (FR uniquement) */}
+        {lang === 'fr' && (
+          <section className="ap-section--alt">
+            <div className="ap-inner">
+              <div className="ap-head">
+                <span className="g-label">
+                  <span className="g-tag g-tag--brand">Ressources</span>
+                </span>
+                <h2 className="g-h2">Créer son site internet avec l’IA</h2>
+                <p>
+                  Nous avons reconstruit alatere-web.com et notre application de réservation avec
+                  l’IA. Dans ce guide : le budget réel d’un site vitrine, ce que l’IA fait seule et
+                  ce qu’il faut maîtriser pour être trouvé sur Google à Antibes.
+                </p>
+                <p>
+                  <Link
+                    href="/blog/creation-site-internet-antibes-ia"
+                    className="g-btn g-btn--secondary g-btn--lg"
+                  >
+                    Lire le guide <span className="g-arrow">→</span>
+                  </Link>
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* FAQ */}
         <section className="ap-section" id="faq">
           <div className="ap-head">

@@ -4,39 +4,20 @@ import ArticleLayout from '@/components/blog/ArticleLayout';
 import Body from '@/components/blog/articles/CreationSiteInternetAntibesIa';
 import JsonLd from '@/components/JsonLd';
 import { blogPostingLd, breadcrumbLd, faqLd } from '@/lib/jsonld';
-import { siteInternetIaFaq } from '@/lib/faq-site-internet-ia';
 import { postBySlug, localizePost, isPublished } from '@/lib/blog';
-import { pageAlternates } from '@/lib/i18n';
+import { faqCreationSiteInternetIa } from '@/lib/faq-creation-site-internet-ia';
 import '../../grommet-home.css';
 import '../../grommet-pages.css';
 
 const post = postBySlug('creation-site-internet-antibes-ia')!;
 const p = localizePost(post, 'fr');
 
-// Article bilingue : canonical FR + hreflang réciproques vers /en.
+// Article publié en français uniquement : canonical FR, pas de hreflang vers /en.
 export const metadata: Metadata = {
   title: { absolute: p.metaTitle },
   description: p.excerpt,
-  keywords: [
-    'création site internet Antibes',
-    "créer son site internet avec l'IA",
-    'site internet entreprise Antibes',
-    'prix site vitrine',
-    'application PWA',
-  ],
-  authors: p.author ? [{ name: p.author.name, url: p.author.url }] : undefined,
-  alternates: pageAlternates(`/blog/${post.slug}`, 'fr'),
-  openGraph: {
-    title: p.metaTitle,
-    description: p.excerpt,
-    type: 'article',
-    locale: 'fr_FR',
-    url: `/blog/${post.slug}`,
-    publishedTime: post.date,
-    modifiedTime: post.updated,
-    authors: p.author ? [p.author.url] : undefined,
-    section: p.category,
-  },
+  alternates: { canonical: `/blog/${post.slug}` },
+  openGraph: { title: p.metaTitle, description: p.excerpt, type: 'article' },
 };
 
 export default function Page() {
@@ -48,12 +29,12 @@ export default function Page() {
       <JsonLd
         data={[
           blogPostingLd(p, 'fr'),
-          faqLd(siteInternetIaFaq.fr),
           breadcrumbLd([
             { name: 'Accueil', path: '/' },
             { name: 'Ressources', path: '/blog' },
             { name: p.title, path: `/blog/${post.slug}` },
           ]),
+          faqLd(faqCreationSiteInternetIa),
         ]}
       />
       <ArticleLayout post={post}>

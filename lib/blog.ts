@@ -484,6 +484,39 @@ export const posts: Post[] = [
       },
     },
   },
+  {
+    slug: 'creation-site-internet-antibes-ia',
+    pole: 'ecom',
+    frOnly: true,
+    title: {
+      fr: 'Création de site internet à Antibes : agence, freelance ou IA ?',
+      en: 'Building a website in Antibes: agency, freelancer or AI?',
+    },
+    metaTitle: {
+      fr: 'Création site internet Antibes : agence, freelance ou IA ?',
+      en: 'Website creation in Antibes: agency, freelancer or AI?',
+    },
+    excerpt: {
+      fr: 'Créer un site internet à Antibes : agence, freelance ou IA ? Budgets réels, ce que l’IA fait seule et ce qu’il faut maîtriser pour être trouvé sur Google.',
+      en: 'Building a website in Antibes: agency, freelancer or AI? Real budgets, what AI does on its own and what you need to master to be found on Google.',
+    },
+    keyword: {
+      fr: 'création site internet Antibes',
+      en: 'website creation Antibes',
+    },
+    category: { fr: 'Création de site', en: 'Website creation' },
+    date: '2026-12-11',
+    updated: '2026-12-11',
+    readingMin: 9,
+    author: {
+      name: 'Jean-Gérard Anfossi',
+      url: 'https://www.linkedin.com/in/jeangerardanfossi/',
+      bio: {
+        fr: "Jean-Gérard Anfossi dirige Alatere Web à Antibes. Il a reconstruit lui-même avec l'IA le site alatere-web.com et l'application de réservation de l'espace de coworking Alatere coWo.",
+        en: 'Jean-Gérard Anfossi runs Alatere Web in Antibes. He rebuilt the alatere-web.com website and the booking app of the Alatere coWo coworking space himself, using AI.',
+      },
+    },
+  },
 ];
 
 /** Résout les champs bilingues d'un article dans une langue donnée. */
