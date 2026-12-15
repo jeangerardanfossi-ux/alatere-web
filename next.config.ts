@@ -84,6 +84,13 @@ const nextConfig: NextConfig = {
     styledComponents: true,
   },
 
+  // Le site a deux layouts racines (app/(fr) et app/en, pour un <html lang>
+  // juste côté serveur) : sans layout unique, la page 404 des URL inconnues
+  // est fournie par app/global-not-found.tsx (option documentée par Next).
+  experimental: {
+    globalNotFound: true,
+  },
+
   // SEO : on désactive la redirection automatique « /page/ → /page » de
   // Next.js pour qu'une ancienne URL WordPress (qui finissait par « / »)
   // atteigne sa nouvelle page en UN SEUL saut, au lieu de deux
