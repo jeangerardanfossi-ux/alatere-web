@@ -12,6 +12,7 @@ import { ImgIcon } from '@/components/grommet/ImgIcon';
 import { Icon } from '@/components/grommet/icons';
 import { Email } from '@/components/grommet/Email';
 import { BrandTitle } from '@/components/grommet/BrandName';
+import { company } from '@/lib/site';
 
 const CATALOG = 'https://alatere-web.catalogueformpro.com';
 
@@ -122,7 +123,11 @@ const TX: Dict = {
     fr: "Formations pour les professionnels de l'immobilier : formation continue obligatoire, outils digitaux.",
     en: 'Courses for real-estate professionals: mandatory continuing education, digital tools.',
   },
-  dom_see: { fr: 'En savoir plus →', en: 'Learn more →' },
+  dom1_see: { fr: 'Formation SEO et webmarketing →', en: 'SEO and web marketing training →' },
+  dom2_see: { fr: 'Formation IA à Antibes →', en: 'AI training in Antibes →' },
+  dom3_see: { fr: 'Formations en langues →', en: 'Language training →' },
+  dom4_see: { fr: 'Formation communication digitale →', en: 'Digital communication training →' },
+  dom5_see: { fr: 'Formations immobilier →', en: 'Real estate training →' },
 
   team_role: { fr: 'L’équipe pédagogique', en: 'The teaching team' },
   team_h: {
@@ -256,13 +261,22 @@ const TX: Dict = {
     en: 'Final review, completion certificate, six-month follow-up.',
   },
 
+  fin_line: {
+    fr: 'Vous ne savez pas si votre OPCO ou votre FAF prendra la formation en charge ? Donnez-nous votre numéro SIRET, nous vérifions sous 48 heures.',
+    en: 'Not sure whether your OPCO or FAF will fund the training? Give us your SIRET number and we will check within 48 hours.',
+  },
+  fin_link: { fr: 'Vérifier mon financement', en: 'Check my funding' },
+  tel_line: { fr: 'Ou appelez-nous au ', en: 'Or call us on ' },
+  cta_cat: {
+    fr: 'Tous les programmes, tarifs et dates sur le catalogue',
+    en: 'All programs, prices and dates in the catalog',
+  },
   cta_title: { fr: 'Un besoin de formation ?', en: 'Need training?' },
   cta_p: {
     fr: 'Devis sous 48 heures, démarrage sous 14 jours. Nous montons avec vous le dossier de financement OPCO.',
     en: 'Quote within 48 hours, start within 14 days. We prepare the OPCO funding file with you.',
   },
   cta_b1: { fr: 'Demander un devis', en: 'Request a quote' },
-  cta_b2: { fr: 'Voir le catalogue ↗', en: 'View the catalog ↗' },
 
   faq_label: { fr: 'FAQ', en: 'FAQ' },
   faq_title: {
@@ -331,18 +345,27 @@ function Body() {
             </div>
             <p className="g-lead">{t('hero_lead')}</p>
             <div className="f-hero__cta">
+              <Link href="/contact?pole=forma" className="g-btn g-btn--primary g-btn--lg">
+                {t('hero_cta2')} <span className="g-arrow">→</span>
+              </Link>
               <a
                 href={CATALOG}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="g-btn g-btn--primary g-btn--lg"
+                className="g-btn g-btn--secondary g-btn--lg"
               >
                 {t('hero_cta1')} <span className="g-arrow">↗</span>
               </a>
-              <a href="#contact" className="g-btn g-btn--secondary g-btn--lg">
-                {t('hero_cta2')}
-              </a>
             </div>
+            <p className="f-hero__fin">
+              {t('fin_line')}{' '}
+              <Link href="/contact?pole=forma&objet=financement">
+                {t('fin_link')} <span className="g-arrow">→</span>
+              </Link>
+              <br />
+              {t('tel_line')}
+              <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phoneDisplay}</a>
+            </p>
             <div className="f-hero__cat">{t('hero_cat')}</div>
             <p className="f-hero__switch">
               {t('switch_a')}
@@ -400,7 +423,7 @@ function Body() {
               </div>
               <h3>{t('dom1_h')}</h3>
               <p>{t('dom1_p')}</p>
-              <Link href="/alatere-forma/webmarketing">{t('dom_see')}</Link>
+              <Link href="/alatere-forma/webmarketing">{t('dom1_see')}</Link>
             </article>
             <article className="f-domain">
               <div className="f-domain__top">
@@ -409,7 +432,7 @@ function Body() {
               </div>
               <h3>{t('dom2_h')}</h3>
               <p>{t('dom2_p')}</p>
-              <Link href="/alatere-forma/intelligence-artificielle">{t('dom_see')}</Link>
+              <Link href="/alatere-forma/intelligence-artificielle">{t('dom2_see')}</Link>
             </article>
             <article className="f-domain">
               <div className="f-domain__top">
@@ -418,7 +441,7 @@ function Body() {
               </div>
               <h3>{t('dom3_h')}</h3>
               <p>{t('dom3_p')}</p>
-              <Link href="/alatere-forma/langues">{t('dom_see')}</Link>
+              <Link href="/alatere-forma/langues">{t('dom3_see')}</Link>
             </article>
             <article className="f-domain">
               <div className="f-domain__top">
@@ -427,7 +450,7 @@ function Body() {
               </div>
               <h3>{t('dom4_h')}</h3>
               <p>{t('dom4_p')}</p>
-              <Link href="/alatere-forma/communication-digitale">{t('dom_see')}</Link>
+              <Link href="/alatere-forma/communication-digitale">{t('dom4_see')}</Link>
             </article>
             <article className="f-domain">
               <div className="f-domain__top">
@@ -436,7 +459,7 @@ function Body() {
               </div>
               <h3>{t('dom5_h')}</h3>
               <p>{t('dom5_p')}</p>
-              <Link href="/alatere-forma/immobilier">{t('dom_see')}</Link>
+              <Link href="/alatere-forma/immobilier">{t('dom5_see')}</Link>
             </article>
             <article className="f-domain f-domain--catalog">
               <div className="f-domain__top">
@@ -712,19 +735,25 @@ function Body() {
           <div>
             <h2>{t('cta_title')}</h2>
             <p>{t('cta_p')}</p>
+            <p className="f-cta__more">
+              {t('tel_line')}
+              <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phoneDisplay}</a>
+              {' · '}
+              <a href={CATALOG} target="_blank" rel="noopener noreferrer">
+                {t('cta_cat')} ↗
+              </a>
+            </p>
           </div>
           <div className="f-cta__btns">
             <Link href="/contact?pole=forma" className="g-btn g-btn--light g-btn--lg">
               {t('cta_b1')} <span className="g-arrow">→</span>
             </Link>
-            <a
-              href={CATALOG}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact?pole=forma&objet=financement"
               className="g-btn g-btn--ghost-light g-btn--lg"
             >
-              {t('cta_b2')}
-            </a>
+              {t('fin_link')}
+            </Link>
           </div>
         </div>
       </section>

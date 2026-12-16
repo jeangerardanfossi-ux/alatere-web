@@ -23,12 +23,17 @@ export type FormaProgramGroup = { title: Bi; intro?: Bi; items: FormaProgram[] }
 /** Bloc éditorial optionnel (ex. obligation réglementaire). */
 export type FormaExplainer = { tag: Bi; title: Bi; paras: Bi[]; bullets?: Bi[]; after?: Bi[] };
 
+/** Encadré affiché juste après le hero (ex. « agence ou formation ? »). */
+export type FormaCallout = { tag: Bi; title: Bi; paras: Bi[] };
+
 export type FormaDomain = {
   slug: string;
   /** H1 si différent du nom court (fil d'Ariane). */
   h1?: Bi;
   /** Bloc éditorial affiché après le hero. */
   explainer?: FormaExplainer;
+  /** Encadré placé entre le hero et le bloc éditorial. */
+  callout?: FormaCallout;
   /** Si présent : programmes par thème, à la place de la liste simple. */
   programGroups?: FormaProgramGroup[];
   /** Nom d'icône (composant <Icon>). */
@@ -56,17 +61,38 @@ export const FORMA_DOMAINS: FormaDomain[] = [
     slug: 'webmarketing',
     icon: 'bar-chart-3',
     metaTitle: {
-      fr: 'Formation SEO et webmarketing à Antibes | Alatere forMa',
-      en: 'SEO and web marketing training in Antibes | Alatere forMa',
+      fr: "Formation SEO à Antibes, plutôt qu'une agence | Alatere forMa",
+      en: 'SEO training in Antibes, instead of an agency | Alatere forMa',
     },
     metaDescription:
-      'Formation SEO, Google Ads et marketing digital à Antibes, sur votre propre site. Organisme Qualiopi, finançable OPCO ou FAF. Devis sous 48 h.',
+      "Plutôt que de payer une agence SEO, apprenez à référencer votre site : 245 € HT la journée à Antibes, finançable OPCO ou FAF. Organisme Qualiopi. Devis sous 48 h.",
     name: { fr: 'Webmarketing', en: 'Web marketing' },
     h1: {
       fr: 'Formations SEO et webmarketing à Antibes',
       en: 'SEO and web marketing training in Antibes',
     },
     tag: { fr: 'Notre métier depuis 2003', en: 'Our business since 2003' },
+    callout: {
+      tag: { fr: 'Agence SEO ou formation ?', en: 'SEO agency or training?' },
+      title: {
+        fr: "Vous cherchez une agence SEO à Antibes ? Apprenez plutôt à faire votre référencement vous-même",
+        en: 'Looking for an SEO agency in Antibes? Learn to do your own SEO instead',
+      },
+      paras: [
+        {
+          fr: "Plutôt que de confier votre référencement à un prestataire, nous vous apprenons à le faire, vous ou un membre de votre équipe. Pendant la formation, on travaille directement sur votre site.",
+          en: 'Instead of handing your SEO to a provider, we teach you, or someone on your team, to do it. During the course, we work directly on your own website.',
+        },
+        {
+          fr: "Une journée de formation SEO coûte 245 € HT. Elle est finançable par votre OPCO ou votre FAF, et nous pratiquons la subrogation dès que votre financeur le permet : vous n'avancez pas les frais. Vous gardez la méthode, sans abonnement mensuel.",
+          en: 'A one-day SEO course costs €245 excl. VAT. It can be funded by your OPCO or FAF, and we use direct payment by the funder whenever it allows: you pay nothing upfront. You keep the method, with no monthly fee.',
+        },
+        {
+          fr: 'Même chose pour Google Ads : vous apprenez à créer et à piloter vos campagnes au lieu de confier votre budget à un prestataire.',
+          en: 'The same goes for Google Ads: you learn to build and run your campaigns instead of handing your budget to a provider.',
+        },
+      ],
+    },
     lead: {
       fr: 'Votre site existe, mais vos clients le trouvent-ils ? Nos formations en marketing digital vous apprennent à attirer des visiteurs qualifiés et à les transformer en clients : référencement naturel (SEO), Google Ads, publicité sur les réseaux sociaux, site WordPress et prospection automatisée. Nous enseignons ce que nous pratiquons sur nos propres sites depuis 2003.',
       en: 'Your website exists, but can your customers find it? Our digital marketing courses teach you to attract qualified visitors and turn them into customers: SEO, Google Ads, social media advertising, WordPress sites and automated prospecting. We teach what we have practised on our own websites since 2003.',
@@ -164,15 +190,15 @@ export const FORMA_DOMAINS: FormaDomain[] = [
     slug: 'intelligence-artificielle',
     icon: 'sparkles',
     metaTitle: {
-      fr: 'Formation IA générative à Antibes | Alatere forMa',
-      en: 'Generative AI training for businesses in Antibes | Alatere forMa',
+      fr: 'Formation IA à Antibes : ChatGPT, Claude, Copilot | Alatere forMa',
+      en: 'AI training in Antibes: ChatGPT, Claude, Copilot | Alatere forMa',
     },
     metaDescription:
       "Formation intelligence artificielle à Antibes : Claude, ChatGPT, prompts, automatisation, site internet avec l'IA. Qualiopi, finançable OPCO. Devis 48 h.",
     name: { fr: 'Intelligence artificielle', en: 'Artificial intelligence' },
     h1: {
-      fr: "Formations à l'intelligence artificielle pour les entreprises, à Antibes",
-      en: 'Artificial intelligence training for businesses in Antibes',
+      fr: "Formation IA à Antibes : l'intelligence artificielle pour les entreprises",
+      en: 'AI training in Antibes: artificial intelligence for businesses',
     },
     tag: { fr: 'Sans prérequis technique', en: 'No technical prerequisite' },
     lead: {

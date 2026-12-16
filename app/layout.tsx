@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Work_Sans } from 'next/font/google';
 import './globals.css';
+import SiteAnalytics from '@/components/SiteAnalytics';
 
 // Provider Grommet + registry styled-components retirés le 2026-06-22 : aucune
 // page rendue n'utilise de composant Grommet (tout le design passe par les CSS
@@ -56,6 +57,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }}
         />
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );
