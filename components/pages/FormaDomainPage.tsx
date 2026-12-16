@@ -18,6 +18,7 @@ const DOMAIN_ICON: Record<string, string> = {
   'building-2': 'maison',
 };
 import { FORMA_FAQ, type FormaDomain, type Bi } from '@/lib/forma-domains';
+import { company } from '@/lib/site';
 
 const CATALOG = 'https://alatere-web.catalogueformpro.com';
 
@@ -85,8 +86,17 @@ const TX: Dict = {
     en: 'How OPCO and FAF funding works',
   },
   cta_b1: { fr: 'Demander un devis', en: 'Request a quote' },
-  cta_b2: { fr: 'Voir le catalogue ↗', en: 'View the catalog ↗' },
 
+  fin_line: {
+    fr: 'Vous ne savez pas si votre OPCO ou votre FAF prendra la formation en charge ? Donnez-nous votre numéro SIRET, nous vérifions sous 48 heures.',
+    en: 'Not sure whether your OPCO or FAF will fund the training? Give us your SIRET number and we will check within 48 hours.',
+  },
+  fin_link: { fr: 'Vérifier mon financement', en: 'Check my funding' },
+  tel_line: { fr: 'Ou appelez-nous au ', en: 'Or call us on ' },
+  cta_cat: {
+    fr: 'Tous les programmes, tarifs et dates sur le catalogue',
+    en: 'All programs, prices and dates in the catalog',
+  },
   faq_label: { fr: 'FAQ', en: 'FAQ' },
   faq_title: { fr: 'Questions fréquentes', en: 'Frequently asked questions' },
 };
@@ -132,18 +142,27 @@ function Body({ domain }: { domain: FormaDomain }) {
             </h1>
             <p className="g-lead">{L(domain.lead)}</p>
             <div className="f-hero__cta">
+              <Link href="/contact?pole=forma" className="g-btn g-btn--primary g-btn--lg">
+                {t('hero_cta2')} <span className="g-arrow">→</span>
+              </Link>
               <a
                 href={CATALOG}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="g-btn g-btn--primary g-btn--lg"
+                className="g-btn g-btn--secondary g-btn--lg"
               >
                 {t('hero_cta1')} <span className="g-arrow">↗</span>
               </a>
-              <a href="#contact" className="g-btn g-btn--secondary g-btn--lg">
-                {t('hero_cta2')}
-              </a>
             </div>
+            <p className="f-hero__fin">
+              {t('fin_line')}{' '}
+              <Link href="/contact?pole=forma&objet=financement">
+                {t('fin_link')} <span className="g-arrow">→</span>
+              </Link>
+              <br />
+              {t('tel_line')}
+              <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phoneDisplay}</a>
+            </p>
           </div>
           <aside className="fd-aside">
             <span className="g-label">{t('enbref')}</span>
@@ -157,6 +176,29 @@ function Body({ domain }: { domain: FormaDomain }) {
             </div>
           </aside>
         </section>
+
+        {/* ENCADRÉ (ex. agence ou formation ?) */}
+        {domain.callout && (
+          <section className="f-section">
+            <div className="f-inner fd-explainer fd-callout">
+              <span className="g-label">
+                <span className="g-tag g-tag--gold">{L(domain.callout.tag)}</span>
+              </span>
+              <h2 className="g-h2">{L(domain.callout.title)}</h2>
+              {domain.callout.paras.map((p) => (
+                <p key={p.fr}>{L(p)}</p>
+              ))}
+              <div className="f-hero__cta">
+                <Link href="/contact?pole=forma" className="g-btn g-btn--primary">
+                  {t('hero_cta2')} <span className="g-arrow">→</span>
+                </Link>
+                <Link href="/contact?pole=forma&objet=financement" className="g-btn g-btn--secondary">
+                  {t('fin_link')}
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* BLOC ÉDITORIAL (ex. obligation réglementaire) */}
         {domain.explainer && (
@@ -375,19 +417,25 @@ function Body({ domain }: { domain: FormaDomain }) {
                 {t('cta_more')} <span className="g-arrow">→</span>
               </Link>
             </p>
+            <p className="f-cta__more">
+              {t('tel_line')}
+              <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phoneDisplay}</a>
+              {' · '}
+              <a href={CATALOG} target="_blank" rel="noopener noreferrer">
+                {t('cta_cat')} ↗
+              </a>
+            </p>
           </div>
           <div className="f-cta__btns">
             <Link href="/contact?pole=forma" className="g-btn g-btn--light g-btn--lg">
               {t('cta_b1')} <span className="g-arrow">→</span>
             </Link>
-            <a
-              href={CATALOG}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact?pole=forma&objet=financement"
               className="g-btn g-btn--ghost-light g-btn--lg"
             >
-              {t('cta_b2')}
-            </a>
+              {t('fin_link')}
+            </Link>
           </div>
         </div>
       </section>

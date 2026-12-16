@@ -81,6 +81,9 @@
 
 /* ---- Pages domaines riches : bloc éditorial + programmes par thème ---- */
 .fd-explainer > * { max-width: 860px; }
+.fd-callout { background: var(--gold-soft); border-radius: var(--round-s); padding: 32px 36px; }
+.fd-callout .f-hero__cta { margin-top: 8px; }
+@media (max-width: 640px) { .fd-callout { padding: 24px 20px; } }
 .fd-explainer p, .fd-explainer li { font-size: 16px; line-height: 1.65; color: var(--dark-2); }
 .fd-explainer ul { margin: 6px 0 16px; padding-left: 22px; }
 .fd-explainer li { margin-bottom: 6px; }

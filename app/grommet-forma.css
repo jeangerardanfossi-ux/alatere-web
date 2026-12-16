@@ -107,6 +107,11 @@
 .f-cta__more a:hover { text-decoration: none; }
 .f-cta__btns { display: flex; gap: var(--s); flex-wrap: wrap; }
 
+/* Hero : vérification du financement + téléphone */
+.f-hero__fin { margin: 18px 0 0; font-size: 15px; line-height: 1.55; color: var(--dark-2); max-width: 620px; }
+.f-hero__fin a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.f-hero__fin a:hover { text-decoration: none; }
+
 /* Documents téléchargeables */
 .f-docs { display: flex; gap: var(--s); flex-wrap: wrap; margin-top: var(--m); }
 .f-doc { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--brand); background: var(--background); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; text-decoration: none; }
