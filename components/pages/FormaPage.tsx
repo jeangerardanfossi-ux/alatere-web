@@ -63,15 +63,6 @@ const TX: Dict = {
     fr: 'Programmes, durées, prérequis, tarifs et dates sur alatere-web.catalogueformpro.com',
     en: 'Programs, durations, prerequisites, prices and dates on alatere-web.catalogueformpro.com',
   },
-  switch_a: {
-    fr: "Vous cherchez une agence web - création de site internet, référencement SEO, e-commerce ? C'est le métier de notre autre pôle : ",
-    en: 'Looking for a web agency - website design, SEO, e-commerce? That is what our other division does: ',
-  },
-  switch_link: {
-    fr: 'Alatere ecoM, agence web à Antibes',
-    en: 'Alatere ecoM, web agency in Antibes',
-  },
-  switch_b: { fr: '.', en: '.' },
 
   stats_label: { fr: 'Indicateurs publiés', en: 'Published indicators' },
   stat1: { fr: 'Satisfaction stagiaires', en: 'Trainee satisfaction' },
@@ -367,11 +358,6 @@ function Body() {
               <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phoneDisplay}</a>
             </p>
             <div className="f-hero__cat">{t('hero_cat')}</div>
-            <p className="f-hero__switch">
-              {t('switch_a')}
-              <Link href="/alatere-ecom">{t('switch_link')}</Link>
-              {t('switch_b')}
-            </p>
           </div>
           <aside className="f-hero__stats">
             <figure className="f-qualiopi">
