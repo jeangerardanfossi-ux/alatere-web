@@ -7,7 +7,7 @@
  * Clics suivis (événements personnalisés, offre Vercel Pro) :
  *   - « catalogue »  : lien vers le catalogue Digiforma (catalogueformpro.com)
  *   - « telephone »  : lien tel:
- *   - « contact »    : lien vers la page /contact (avec le pôle et l'objet)
+ *   - « contact »    : lien vers la page /contact (cible = pôle/objet, ex. forma/financement)
  * L'envoi réussi du formulaire est suivi dans ContactPage (« demande_envoyee »).
  */
 
@@ -28,10 +28,10 @@ export default function SiteAnalytics() {
         track('telephone', { page });
       } else if (/^(\/en)?\/contact(\?|$)/.test(href)) {
         const q = new URLSearchParams(href.split('?')[1] || '');
+        // 2 propriétés maximum par événement (offre Vercel) : page + cible.
         track('contact', {
           page,
-          pole: q.get('pole') || '',
-          objet: q.get('objet') || '',
+          cible: [q.get('pole'), q.get('objet')].filter(Boolean).join('/') || 'general',
         });
       }
     }
