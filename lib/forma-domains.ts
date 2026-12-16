@@ -176,13 +176,13 @@ export const FORMA_DOMAINS: FormaDomain[] = [
       { fr: 'Monter en compétence en interne', en: 'Build skills in-house' },
     ],
     referent: {
-      initials: 'RS',
-      name: 'Richard Solaro',
+      initials: 'JA',
+      name: 'Jean-Gérard Anfossi',
       detail: {
-        fr: 'Consultant webmarketing - SEO, SEA & acquisition',
-        en: 'Web marketing consultant - SEO, SEA & acquisition',
+        fr: "Fondateur d'Alatere Web - SEO, Google Ads et e-commerce depuis 2003",
+        en: 'Founder of Alatere Web - SEO, Google Ads and e-commerce since 2003',
       },
-      linkedin: 'https://www.linkedin.com/in/richard-solaro-consultant-webmarketing/',
+      linkedin: 'https://www.linkedin.com/in/jeangerardanfossi/',
     },
   },
 
