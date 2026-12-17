@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Work_Sans } from 'next/font/google';
 import type { Lang } from '@/components/grommet/lang';
 import './globals.css';
+import SiteAnalytics from '@/components/SiteAnalytics';
 
 /*
  * Socle commun aux deux layouts racines du site :
@@ -66,6 +67,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
           dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }}
         />
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );

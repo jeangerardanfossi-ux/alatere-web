@@ -2,6 +2,7 @@
 
 /** Contact - page dédiée (handoff Grommet). Formulaire câblé sur /api/contact. */
 
+import { track } from '@vercel/analytics';
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from '@/components/grommet/LocalizedLink';
 import { LangProvider, useLang, useT, type Dict } from '@/components/grommet/lang';
@@ -75,6 +76,10 @@ const TX: Dict = {
   // Statuts d'envoi (alignés sur ContactSection de la home)
   form_sending: { fr: 'Envoi…', en: 'Sending…' },
   form_ok: { fr: 'Message envoyé.', en: 'Message sent.' },
+  form_financement: {
+    fr: "Je souhaite savoir si ma formation peut être prise en charge par mon OPCO ou mon FAF.\n\nN° SIRET de l'entreprise : \nFormation envisagée : \nNombre de personnes à former : ",
+    en: 'I would like to know whether my training can be funded by my OPCO or FAF.\n\nCompany SIRET number: \nTraining considered: \nNumber of people to train: ',
+  },
   form_ok_sub: {
     fr: 'Merci, nous revenons vers vous sous 48 heures.',
     en: 'Thank you, we will reply within 48 hours.',
@@ -191,6 +196,9 @@ function ContactForm() {
   const { prime, getToken, elapsedMs } = useAntispam();
   const [status, setStatus] = useState<Status>('idle');
   const [pole, setPole] = useState('ecom');
+  const [message, setMessage] = useState('');
+  // Page du site d'où vient le visiteur (lien « Demander un devis » d'une page pôle).
+  const [fromPage, setFromPage] = useState('');
   // [clé de pôle stable, clé de traduction du libellé]
   const subjects: [string, string][] = [
     ['ecom', 'form_opt1'],
@@ -203,8 +211,24 @@ function ContactForm() {
 
   // Pré-sélection du pôle depuis l'URL (?pole=forma) - liens des pages pôles.
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get('pole');
+    const q = new URLSearchParams(window.location.search);
+    const p = q.get('pole');
     if (p && POLE_KEYS.includes(p)) setPole(p);
+    // Vérification du financement OPCO / FAF : message prérempli à compléter.
+    if (q.get('objet') === 'financement') {
+      setPole('forma');
+      setMessage(t('form_financement'));
+    }
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.host === window.location.host && ref.pathname !== window.location.pathname) {
+        setFromPage(ref.pathname);
+      }
+    } catch {
+      /* referrer illisible : on garde la page courante seule */
+    }
+    // `t` ne change pas pendant la vie du formulaire : lecture unique au montage.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -228,15 +252,19 @@ function ContactForm() {
           message,
           consent: fd.get('consent') === 'on',
           lang,
-          page: typeof window !== 'undefined' ? window.location.pathname : '/contact',
+          page:
+            (typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/contact') +
+            (fromPage ? ` (depuis ${fromPage})` : ''),
           website: fd.get('website'),
           elapsed: elapsedMs(),
           recaptcha,
         }),
       });
       if (!res.ok) throw new Error('bad status');
+      track('demande_envoyee', { pole: String(fd.get('sujet') || '') });
       setStatus('success');
       form.reset();
+      setMessage('');
     } catch {
       setStatus('error');
     }
@@ -303,7 +331,14 @@ function ContactForm() {
           </label>
           <label>
             <span>{t('form_message')}</span>{' '}
-            <textarea name="message" rows={5} placeholder={t('form_message_ph')} required />
+            <textarea
+              name="message"
+              rows={5}
+              placeholder={t('form_message_ph')}
+              required
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            />
           </label>
           <label style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10, fontWeight: 400 }}>
             <input type="checkbox" name="consent" required style={{ width: 'auto', marginTop: 3 }} />
