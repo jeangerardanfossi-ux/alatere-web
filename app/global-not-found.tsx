@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { RootShell } from './root-shell';
+import { RootShell, baseMetadata } from './root-shell';
 import './grommet-home.css';
 
 /*
@@ -9,6 +9,8 @@ import './grommet-home.css';
  * Activée par `experimental.globalNotFound` dans next.config.ts.
  */
 export const metadata: Metadata = {
+  // Hors des deux layouts racines : reprendre l'URL de base du site pour les images sociales.
+  metadataBase: baseMetadata.metadataBase,
   title: 'Page introuvable · Alatere Web',
   robots: { index: false },
 };
