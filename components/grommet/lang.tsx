@@ -7,7 +7,7 @@
  * de sorte que les pages /en sont rendues en anglais et indexables.
  */
 
-import { createContext, useContext, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { EN_SLUG, FR_FROM_EN } from '@/lib/i18n';
@@ -48,10 +48,9 @@ export function LangProvider({
   // Le <title> vient uniquement des metadata de chaque route (rendu serveur) : ne pas le
   // réécrire côté client, sinon Google, qui exécute le JavaScript, indexe ce titre-ci à la
   // place du titre SEO. `titles` est conservé pour compatibilité, sans effet sur le <title>.
+  // L'attribut <html lang> est posé côté serveur par le layout racine de chaque
+  // langue (app/(fr)/layout.tsx, app/en/layout.tsx) : plus de correction client.
   void titles;
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
 
   return <LangCtx.Provider value={{ lang }}>{children}</LangCtx.Provider>;
 }
