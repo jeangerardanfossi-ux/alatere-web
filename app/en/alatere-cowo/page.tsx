@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import CowoPage from '@/components/pages/CowoPage';
 import JsonLd from '@/components/JsonLd';
 import { cowoLd, cowoFaqLd, breadcrumbLd } from '@/lib/jsonld';
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: pageAlternates(FR, 'en'),
-  openGraph: { title: TITLE, description: DESC, url: `/en${FR}`, locale: 'en_US' },
+  openGraph: {
+    images: ogImages('cowo', 'en'), title: TITLE, description: DESC, url: `/en${FR}`, locale: 'en_US' },
 };
 
 export default function Page() {

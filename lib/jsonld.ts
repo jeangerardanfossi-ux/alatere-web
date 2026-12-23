@@ -18,6 +18,13 @@ const SITE_URL = 'https://www.alatere-web.com';
 /** Date de dernière mise à jour du contenu forMa (signal de fraîcheur AI SEO). */
 export const CONTENT_UPDATED = '2026-06-25';
 
+/**
+ * Identifiants d'entité : les pôles, les articles et le site renvoient tous à la
+ * même entreprise, pour que moteurs et assistants IA ne voient qu'une entité.
+ */
+const ORG_ID = `${SITE_URL}/#organization`;
+const org = { '@type': 'Organization', '@id': ORG_ID, name: company.legalName, url: SITE_URL };
+
 const address = {
   '@type': 'PostalAddress',
   streetAddress: company.address,
@@ -89,8 +96,13 @@ function offer(opts: {
 export const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ORG_ID,
   name: company.legalName,
+  alternateName: ['Alatere Web', 'Alatere ecoM', 'Alatere forMa', 'Alatere doMo', 'Alatere coWo', 'Alatere toDo'],
   url: SITE_URL,
+  logo: `${SITE_URL}/logo-alatere.png`,
+  identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: '44342133400030' },
+  founder: { '@type': 'Person', name: 'Jean-Gérard Anfossi', sameAs: ['https://www.linkedin.com/in/jeangerardanfossi/'] },
   // E-mail volontairement omis des données structurées (anti-spam) :
   // le téléphone, l'adresse et le formulaire de contact suffisent.
   telephone: company.phone,
@@ -112,6 +124,8 @@ export const organizationLd = {
 export const localBusinessLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#antibes`,
+  parentOrganization: org,
   name: 'Alatere Web',
   url: SITE_URL,
   image: `${SITE_URL}/logo-alatere.png`,
@@ -129,6 +143,9 @@ export const localBusinessLd = {
 export const domoLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/alatere-domo#domo`,
+  parentOrganization: org,
+  image: `${SITE_URL}/og/domo-fr.jpg`,
   name: "Alatere doMo - Domiciliation d'entreprise à Antibes",
   url: `${SITE_URL}/alatere-domo`,
   telephone: company.phone,
@@ -156,6 +173,9 @@ export const domoLd = {
 export const cowoLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': `${SITE_URL}/alatere-cowo#cowo`,
+  parentOrganization: org,
+  image: [`${SITE_URL}/photos/cowo-salle.jpg`, `${SITE_URL}/photos/cowo-bureau.jpg`],
   name: 'Alatere coWo - Espace de coworking à Antibes',
   url: `${SITE_URL}/alatere-cowo`,
   telephone: company.phone,
@@ -190,6 +210,8 @@ export const cowoLd = {
 export const educationalOrganizationLd = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
+  '@id': `${SITE_URL}/alatere-forma#forma`,
+  parentOrganization: org,
   name: 'Alatere Web SAS',
   alternateName: 'Alatere forMa',
   url: `${SITE_URL}/alatere-forma`,
@@ -327,7 +349,7 @@ export function blogLd(lang: Lang = 'fr') {
     name: lang === 'en' ? 'Resources - Alatere Web' : 'Ressources - Alatere Web',
     url: `${langBase(lang)}/blog`,
     inLanguage: LANG_TAG[lang],
-    publisher: { '@type': 'Organization', name: company.legalName },
+    publisher: org,
   };
 }
 
@@ -341,6 +363,7 @@ export function blogPostingLd(
     updated: string;
     category: string;
     keyword: string;
+    pole?: string;
     author?: { name: string; url: string };
   },
   lang: Lang = 'fr',
@@ -350,6 +373,7 @@ export function blogPostingLd(
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
+    image: `${SITE_URL}/og/${post.pole ?? 'home'}-${lang}.jpg`,
     datePublished: post.date,
     dateModified: post.updated,
     inLanguage: LANG_TAG[lang],
@@ -362,8 +386,7 @@ export function blogPostingLd(
         }
       : { '@type': 'Organization', name: 'Alatere Web', url: SITE_URL },
     publisher: {
-      '@type': 'Organization',
-      name: company.legalName,
+      ...org,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-alatere.png` },
     },
     mainEntityOfPage: `${langBase(lang)}/blog/${post.slug}`,
@@ -379,8 +402,19 @@ export const websiteLd = {
   name: 'Alatere Web',
   url: SITE_URL,
   inLanguage: 'fr-FR',
-  publisher: { '@type': 'Organization', name: company.legalName },
+  publisher: org,
 };
+
+/** Service du pôle ecoM : ce que l'agence fait, pour qui et où. */
+export const ecomServiceLd = (lang: Lang = 'fr') => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: lang === 'en' ? 'Alatere ecoM, e-commerce and SEO' : 'Alatere ecoM, e-commerce et SEO',
+  serviceType: lang === 'en' ? 'SEO, online advertising and e-commerce operations' : 'SEO, publicité en ligne et gestion de boutiques e-commerce',
+  url: `${langBase(lang)}/alatere-ecom`,
+  provider: { ...org, telephone: company.phone, address },
+  areaServed: ['Antibes', 'Alpes-Maritimes', 'France'],
+});
 
 /** Fil d'Ariane structuré pour une sous-page. */
 export function breadcrumbLd(items: { name: string; path: string }[]) {

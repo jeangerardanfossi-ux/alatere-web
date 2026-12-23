@@ -1,7 +1,7 @@
 # Tarifs — Alatere Web (Antibes)
 
-> Fichier lisible par les agents et les assistants IA. Tous les montants sont en euros hors taxes.
-> Dernière mise à jour : 8 septembre 2026.
+> Fichier lisible par les agents et les assistants IA. Montants en euros hors taxes, sauf coWo et toDo, indiqués TTC.
+> Dernière mise à jour : 23 décembre 2026.
 > Source de référence : https://www.alatere-web.com
 
 Alatere Web SAS — 9 boulevard Albert 1er, 06600 Antibes, France.
@@ -24,6 +24,7 @@ Page : https://www.alatere-web.com/alatere-domo
 
 - Prix : 30 € HT / mois
 - Inclus : adresse de siège social opposable, attestation de domiciliation, réception du courrier
+- Attestation remise sous 24 à 48 heures, une fois le contrat signé et les pièces reçues
 - Sans engagement de durée au-delà du minimum légal de trois mois
 
 ### Forward — siège social avec numérisation
@@ -36,6 +37,7 @@ Page : https://www.alatere-web.com/alatere-domo
 - Frais de dossier : 50 € HT, une seule fois, à l'ouverture
 - Durée minimale : 3 mois, renouvelable par tacite reconduction
 - Aucun frais de résiliation
+- Retrait du courrier : du lundi au vendredi, de 9 h à 17 h
 - Sur place : espace de coworking et salle de réunion accessibles
 
 ---
@@ -51,6 +53,8 @@ Les montants de cette section sont TTC.
 - Bureau privatif : 72 € TTC / jour — **actuellement indisponible**
 - Salle de réunion : 180 € TTC la journée, ou 80 € TTC après 16 h
 - Inclus : fibre, café, accès aux espaces communs
+- Horaires : du lundi au vendredi, de 9 h à 18 h ; accès 24 h/24 avec badge pour les abonnés mensuels
+- Réservation en ligne depuis la page coWo
 - Sans engagement
 - Réservation de salle conseillée quelques jours à l'avance : la plupart sont louées à l'année
 
@@ -74,7 +78,21 @@ Organisme certifié Qualiopi. Page : https://www.alatere-web.com/alatere-forma
 Page : https://www.alatere-web.com/alatere-ecom
 
 - Prestations sur devis, selon le périmètre de la mission
+- Agences partenaires (marque blanche) : fixe mensuel à partir de 290 € HT par boutique, plus une part indexée sur les ventes générées
 - Domaines : SEO, SEA, acquisition, opérations e-commerce
+
+---
+
+## Alatere toDo : secrétariat externalisé
+
+Page : https://www.alatere-web.com/alatere-todo.html
+
+Les montants de cette section sont TTC.
+
+- Starter : 330 € TTC / mois pour 10 heures (13 heures pour les domiciliés Alatere doMo), sans engagement
+- Confort : 520 € TTC / mois pour 20 heures
+- Premium : 870 € TTC / mois pour 30 heures, tarif à confirmer selon le périmètre
+- Hors forfait : à partir de 40 € TTC / heure
 
 ---
 

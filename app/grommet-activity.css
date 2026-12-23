@@ -168,3 +168,11 @@ img.ap-link__ic { width: 17px; height: 17px; object-fit: contain; vertical-align
 .ap-panel__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; font-size: 14px; font-weight: 600; color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
 .ap-panel__more:hover { text-decoration-thickness: 2px; }
 @media (max-width: 720px) { .ap-panel { padding: 22px; border-radius: var(--round-s); } }
+
+/* Chiffres clés : colonnes rétractables, sinon la page déborde sous 410 px. */
+.ap-hero > *, .ap-stat { min-width: 0; }
+.ap-stat strong { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .ap-hero .ap-stat { padding-left: 10px; padding-right: 10px; }
+  .ap-hero .ap-stat strong { font-size: clamp(14px, 4.4vw, 22px); letter-spacing: -0.02em; line-height: 1.2; }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import DomoPage from '@/components/pages/DomoPage';
 import JsonLd from '@/components/JsonLd';
 import { domoLd, domoFaqLd, breadcrumbLd } from '@/lib/jsonld';
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     "Siège social en centre-ville d'Antibes dès 30 € HT/mois. Société agréée préfecture : courrier, scan, réexpédition. Attestation sous 48 h. Proche Sophia Antipolis.",
   alternates: pageAlternates('/alatere-domo', 'fr'),
   openGraph: {
+    images: ogImages('domo', 'fr'),
     title: "Domiciliation d'entreprise à Antibes dès 30 € HT/mois - Alatere doMo",
     description:
       "Adresse de siège social à Antibes dès 30 €/mois, société agréée préfecture. Courrier, scan, réexpédition. Attestation sous 48 h.",

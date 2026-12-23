@@ -7,6 +7,7 @@ import { LangProvider, useT, type Dict } from '@/components/grommet/lang';
 import { formaFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
+import KeyFacts from '@/components/grommet/KeyFacts';
 import CuratedReviews from '@/components/grommet/CuratedReviews';
 import { ImgIcon } from '@/components/grommet/ImgIcon';
 import { Icon } from '@/components/grommet/icons';
@@ -682,6 +683,8 @@ function Body() {
             </div>
           </div>
         </section>
+        <KeyFacts pole="forma" />
+
         {/* FAQ */}
         <section className="f-section" id="faq">
           <div className="f-head">

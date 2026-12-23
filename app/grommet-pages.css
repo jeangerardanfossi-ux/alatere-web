@@ -262,3 +262,18 @@
 .g-checklist { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
 .g-checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 15.5px; line-height: 1.5; color: var(--dark-1); }
 .g-checklist li i { width: 18px; height: 18px; stroke-width: 2.4; color: var(--green-dark); flex-shrink: 0; margin-top: 3px; }
+
+/* Chiffres d'À propos : même précaution sur petit écran. */
+.ab-stat { min-width: 0; }
+@media (max-width: 480px) {
+  .ab-stats { gap: 12px; }
+  .ab-stat { padding: 18px 16px; }
+  .ab-stat strong { font-size: 27px; }
+}
+
+/* Tableaux et adresses longues des articles : on fait défiler le tableau, pas la page. */
+@media (max-width: 700px) {
+  .g-prose table { display: block; overflow-x: auto; }
+  .g-prose th, .g-prose td { min-width: 104px; }
+  .g-prose a { overflow-wrap: anywhere; }
+}

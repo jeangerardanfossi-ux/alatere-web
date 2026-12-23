@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import HomeGrommet from '@/components/home/HomeGrommet';
 import JsonLd from '@/components/JsonLd';
 import { organizationLd, localBusinessLd, websiteLd, homeFaqLd } from '@/lib/jsonld';
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: pageAlternates('/', 'en'),
-  openGraph: { type: 'website', locale: 'en_US', siteName: 'Alatere Web', title: TITLE, description: DESC, url: '/en' },
+  openGraph: {
+    images: ogImages('home', 'en'), type: 'website', locale: 'en_US', siteName: 'Alatere Web', title: TITLE, description: DESC, url: '/en' },
 };
 
 export default function Page() {

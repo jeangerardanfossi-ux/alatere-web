@@ -7,6 +7,8 @@ import { LangProvider, useT, type Dict } from '@/components/grommet/lang';
 import { ecomFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
+import KeyFacts from '@/components/grommet/KeyFacts';
+import PhoneButton from '@/components/grommet/PhoneButton';
 import GoogleReviews from '@/components/grommet/GoogleReviews';
 import { Icon, ImageSlot } from '@/components/grommet/icons';
 import { ImgIcon } from '@/components/grommet/ImgIcon';
@@ -151,8 +153,7 @@ const TX: Dict = {
     fr: 'Un premier appel pour cadrer votre besoin, puis une proposition sous 48 heures.',
     en: 'A first call to scope your need, then a proposal within 48 hours.',
   },
-  cta_b1: { fr: 'Nous contacter', en: 'Contact us' },
-  cta_b2: { fr: 'Voir nos formations', en: 'See our training' },
+  cta_b1: { fr: 'Décrire mon projet', en: 'Describe my project' },
   cta_b3: { fr: 'Offre partenaires agences', en: 'Agency partner offer' },
   maps_label: { fr: 'Voir sur Google Maps', en: 'View on Google Maps' },
 
@@ -204,16 +205,16 @@ function Body() {
             </div>
             <p className="g-lead">{t('hero_lead')}</p>
             <div className="ap-hero__cta">
+              <Link href="/contact?pole=ecom&objet=projet" className="g-btn ap-btn g-btn--lg">
+                {t('hero_cta2')} <span className="g-arrow">→</span>
+              </Link>
               <a
                 href={REPRO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="g-btn ap-btn g-btn--lg"
+                className="g-btn g-btn--secondary g-btn--lg"
               >
                 {t('hero_cta1')} <span className="g-arrow">↗</span>
-              </a>
-              <a href="#contact" className="g-btn g-btn--secondary g-btn--lg">
-                {t('hero_cta2')}
               </a>
             </div>
           </div>
@@ -381,6 +382,8 @@ function Body() {
             </p>
           </div>
         </section>
+        <KeyFacts pole="ecom" />
+
         {/* FAQ */}
         <section className="ap-section" id="faq">
           <div className="ap-head">
@@ -410,7 +413,7 @@ function Body() {
             <p>{t('cta_p')}</p>
           </div>
           <div className="ap-cta__btns">
-            <Link href="/contact?pole=ecom" className="g-btn g-btn--light g-btn--lg">
+            <Link href="/contact?pole=ecom&objet=projet" className="g-btn g-btn--light g-btn--lg">
               {t('cta_b1')} <span className="g-arrow">→</span>
             </Link>
             <Link
@@ -419,9 +422,7 @@ function Body() {
             >
               {t('cta_b3')}
             </Link>
-            <Link href="/#forma" className="g-btn g-btn--ghost-light g-btn--lg">
-              {t('cta_b2')}
-            </Link>
+            <PhoneButton />
           </div>
         </div>
       </section>

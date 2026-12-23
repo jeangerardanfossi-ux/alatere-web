@@ -81,7 +81,9 @@ export default function Footer() {
               <br />
               06600 Antibes - {t('foot_country')}
               <br />
-              07 61 56 45 56 · <Email user="contact" />
+              <a className="g-footer__tel" href="tel:+33761564556">07 61 56 45 56</a>
+              <br />
+              <Email user="contact" />
             </div>
 
             <a

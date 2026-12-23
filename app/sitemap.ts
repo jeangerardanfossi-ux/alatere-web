@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { enPath } from '@/lib/i18n';
 import { REALISATIONS_READY } from '@/lib/realisations';
-import { publishedPosts } from '@/lib/blog';
+import { publishedPosts, posts } from '@/lib/blog';
 
 const BASE = 'https://www.alatere-web.com';
 
@@ -47,18 +47,26 @@ const FR_ONLY = [
 const frUrl = (p: string) => `${BASE}${p}`;
 const enUrl = (p: string) => `${BASE}${enPath(p)}`;
 
+/**
+ * `lastmod` seulement quand la date est connue (articles). Une date du jour sur
+ * toutes les pages à chaque mise en ligne est ignorée par Google.
+ */
+const lastmod = (p: string) => {
+  const post = posts.find((x) => p === `/blog/${x.slug}`);
+  return post ? { lastModified: post.updated } : {};
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
   for (const p of BILINGUAL) {
     const languages = { 'fr-FR': frUrl(p), en: enUrl(p), 'x-default': frUrl(p) };
     const priority = p === '' ? 1 : 0.7;
     const changeFrequency = p === '' ? ('monthly' as const) : ('yearly' as const);
-    entries.push({ url: frUrl(p), lastModified, changeFrequency, priority, alternates: { languages } });
+    entries.push({ url: frUrl(p), ...lastmod(p), changeFrequency, priority, alternates: { languages } });
     entries.push({
       url: enUrl(p),
-      lastModified,
+      ...lastmod(p),
       changeFrequency,
       priority: priority * 0.9,
       alternates: { languages },
@@ -66,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const p of FR_ONLY) {
-    entries.push({ url: frUrl(p), lastModified, changeFrequency: 'yearly', priority: 0.6 });
+    entries.push({ url: frUrl(p), ...lastmod(p), changeFrequency: 'yearly', priority: 0.6 });
   }
 
   return entries;

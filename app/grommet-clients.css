@@ -58,7 +58,7 @@
 /* =========================================================
    Bloc de pôle — un seul gabarit répété quatre fois
    ========================================================= */
-.cr-pole { background: var(--accent-soft); border-top: 4px solid var(--accent); scroll-margin-top: calc(var(--hdr) + var(--anchors)); }
+.cr-pole { background: var(--accent-soft); border-top: 4px solid var(--accent); scroll-margin-top: var(--anchors); }
 .cr-band { max-width: 1240px; margin: 0 auto; padding: 40px 40px 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
 .cr-chip { display: inline-flex; align-items: center; gap: 9px; padding: 5px 11px; border-radius: 999px; background: var(--background); margin-bottom: 12px; }
 .cr-chip__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }

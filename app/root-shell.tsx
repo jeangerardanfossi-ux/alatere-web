@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Work_Sans } from 'next/font/google';
 import type { Lang } from '@/components/grommet/lang';
 import './globals.css';
+import { ogImages } from '@/lib/og';
 import SiteAnalytics from '@/components/SiteAnalytics';
 
 /*
@@ -44,6 +45,7 @@ export const baseMetadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
+    images: ogImages('home', 'fr'),
     siteName: 'Alatere Web',
     title: 'Alatere Web - E-commerce, formation, domiciliation & coworking à Antibes',
     description:
@@ -55,7 +57,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
   return (
     // `data-js` est posé par le script ci-dessous avant l'hydratation : React
     // verrait sinon un attribut absent de son rendu serveur et le signalerait.
-    <html lang={lang} className={workSans.variable} suppressHydrationWarning>
+    <html lang={lang} data-scroll-behavior="smooth" className={workSans.variable} suppressHydrationWarning>
       <body>
         {/*
           Garde-fou des révélations au défilement : l'état masqué n'est posé en

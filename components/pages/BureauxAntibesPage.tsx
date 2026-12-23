@@ -69,7 +69,7 @@ function Body() {
                 Voir les formules
               </a>
             </div>
-            <p className="ap-hero__note">Ou appelez-nous : 07 61 56 45 56</p>
+            <p className="ap-hero__note">Ou appelez-nous : <a href="tel:+33761564556">07 61 56 45 56</a></p>
           </div>
           <aside className="ap-aside">
             <span className="g-label">En bref</span>
@@ -133,7 +133,7 @@ function Body() {
                 <h3>Un bureau privatif à l&rsquo;année</h3>
                 <p>
                   Un bureau fermé pour une ou plusieurs personnes. Actuellement complet :{' '}
-                  <Link className="g-inline" href="/contact?pole=cowo">
+                  <Link className="g-inline" href="/contact?pole=cowo&objet=bureau">
                     contactez-nous
                   </Link>{' '}
                   pour être prévenu de la prochaine disponibilité.
@@ -238,7 +238,8 @@ function Body() {
               <div>
                 <ImgIcon name="telephone" ext="svg" dir="cowo-icons" className="ap-rows__ic" />
                 <span>
-                  <strong>Téléphone : </strong>07 61 56 45 56
+                  <strong>Téléphone : </strong>
+                  <a href="tel:+33761564556">07 61 56 45 56</a>
                 </span>
               </div>
               <div>

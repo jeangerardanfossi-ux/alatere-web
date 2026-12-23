@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import FormateursPage from '@/components/pages/FormateursPage';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbLd, formateursLd } from '@/lib/jsonld';
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESC, url: PATH },
+  openGraph: {
+    images: ogImages('forma', 'fr'), title: TITLE, description: DESC, url: PATH },
 };
 
 export default function Page() {

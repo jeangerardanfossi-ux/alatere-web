@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import AProposPage from '@/components/pages/AProposPage';
 import JsonLd from '@/components/JsonLd';
 import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: pageAlternates(FR, 'en'),
-  openGraph: { title: TITLE, description: DESC, url: enPath(FR), locale: 'en_US' },
+  openGraph: {
+    images: ogImages('home', 'en'), title: TITLE, description: DESC, url: enPath(FR), locale: 'en_US' },
 };
 
 export default function Page() {

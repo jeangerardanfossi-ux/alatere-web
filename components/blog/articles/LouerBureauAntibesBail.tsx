@@ -191,7 +191,7 @@ export default function LouerBureauAntibesBail() {
         </p>
         <p>
           Chez{' '}
-          <Link className="g-inline" href="/alatere-cowo/bureaux-a-louer-antibes">
+          <Link className="g-inline" href="/bureaux-a-louer-antibes">
             Alatere coWo
           </Link>
           , l&rsquo;abonnement mensuel coûte <strong>360 € TTC, soit 300 € HT</strong>, sans rien à

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import ArticleLayout from '@/components/blog/ArticleLayout';
 import Body from '@/components/blog/articles/CoworkingAntibesJournee';
 import JsonLd from '@/components/JsonLd';
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   title: { absolute: p.metaTitle },
   description: p.excerpt,
   alternates: pageAlternates(FR, 'en'),
-  openGraph: { title: p.metaTitle, description: p.excerpt, type: 'article', url: enPath(FR), locale: 'en_US' },
+  openGraph: {
+    images: ogImages('cowo', 'en'), title: p.metaTitle, description: p.excerpt, type: 'article', url: enPath(FR), locale: 'en_US' },
 };
 
 export default function Page() {
