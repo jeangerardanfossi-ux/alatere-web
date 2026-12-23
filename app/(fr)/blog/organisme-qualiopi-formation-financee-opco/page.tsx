@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import { notFound } from 'next/navigation';
 import ArticleLayout from '@/components/blog/ArticleLayout';
 import Body from '@/components/blog/articles/OrganismeQualiopiFormationOpco';
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   title: { absolute: p.metaTitle },
   description: p.excerpt,
   alternates: { canonical: `/blog/${post.slug}` },
-  openGraph: { title: p.metaTitle, description: p.excerpt, type: 'article' },
+  openGraph: {
+    images: ogImages('forma', 'fr'), title: p.metaTitle, description: p.excerpt, type: 'article' },
 };
 
 export default function Page() {

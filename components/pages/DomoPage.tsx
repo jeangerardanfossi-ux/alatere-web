@@ -7,6 +7,8 @@ import { LangProvider, useLang, useT, type Dict } from '@/components/grommet/lan
 import { domoFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
+import KeyFacts from '@/components/grommet/KeyFacts';
+import PhoneButton from '@/components/grommet/PhoneButton';
 import CuratedReviews from '@/components/grommet/CuratedReviews';
 import { Icon } from '@/components/grommet/icons';
 import { ImgIcon } from '@/components/grommet/ImgIcon';
@@ -62,6 +64,10 @@ const TX: Dict = {
   },
   hero_cta1: { fr: 'Voir les formules', en: 'View the plans' },
   hero_cta2: { fr: 'Être rappelé', en: 'Get a callback' },
+  hero_note: {
+    fr: 'Siège social dès 30 € HT par mois, 50 € HT de frais de dossier. Attestation sous 24 à 48 heures.',
+    en: 'Registered office from €30 excl. VAT per month, €50 setup fee. Certificate within 24 to 48 hours.',
+  },
 
   // NAP aside
   nap_label: { fr: 'Votre adresse de domiciliation', en: 'Your business address' },
@@ -73,7 +79,7 @@ const TX: Dict = {
   nap_phone_l: { fr: 'Téléphone', en: 'Phone' },
   nap_phone_v: { fr: '07 61 56 45 56', en: '07 61 56 45 56' },
   nap_mail_l: { fr: 'E-mail', en: 'Email' },
-  nap_hours_l: { fr: 'Horaires', en: 'Hours' },
+  nap_hours_l: { fr: 'Retrait du courrier', en: 'Mail collection' },
   nap_hours_v: { fr: 'Lun – Ven · 9h – 17h', en: 'Mon – Fri · 9am – 5pm' },
   nap_access_l: { fr: 'Accès', en: 'Access' },
   nap_access_v: {
@@ -346,8 +352,7 @@ const TX: Dict = {
     fr: 'Attestation sous 24 à 48 h, une fois le contrat signé et les pièces reçues.',
     en: 'Certificate within 24 to 48 hours, once the contract is signed and documents received.',
   },
-  cta_b1: { fr: 'Nous contacter', en: 'Contact us' },
-  cta_b2: { fr: 'Voir le coworking', en: 'See the coworking space' },
+  cta_b1: { fr: 'Domicilier mon entreprise', en: 'Register my company' },
 };
 
 export default function DomoPage() {
@@ -407,10 +412,11 @@ function Body() {
               <a href="#formules" className="g-btn d-btn-green g-btn--lg">
                 {t('hero_cta1')} <span className="g-arrow">→</span>
               </a>
-              <a href="#contact" className="g-btn g-btn--secondary g-btn--lg">
+              <Link href="/contact?pole=domo&objet=rappel" className="g-btn g-btn--secondary g-btn--lg">
                 {t('hero_cta2')}
-              </a>
+              </Link>
             </div>
+            <p className="g-hero-note">{t('hero_note')}</p>
           </div>
           <aside className="d-nap">
             <span className="g-label">{t('nap_label')}</span>
@@ -426,7 +432,7 @@ function Body() {
                 <ImgIcon name="telephone" ext="svg" dir="domo-icons" className="d-nap__ic" />
                 <span>
                   <strong>{t('nap_phone_l')}</strong>
-                  {t('nap_phone_v')}
+                  <a href="tel:+33761564556">{t('nap_phone_v')}</a>
                 </span>
               </div>
               <div>
@@ -562,9 +568,9 @@ function Body() {
                   </li>
                 </ul>
                 <p className="d-plan__note">{t('plan0_note')}</p>
-                <a href="#contact" className="g-btn g-btn--secondary">
+                <Link href="/contact?pole=domo&objet=dropbox" className="g-btn g-btn--secondary">
                   {t('plan0_btn')}
-                </a>
+                </Link>
               </div>
               <div className="d-plan">
                 <div className="d-plan__name">{t('plan1_name')}</div>
@@ -586,9 +592,9 @@ function Body() {
                     <Icon name="check" /> {t('plan1_f4')}
                   </li>
                 </ul>
-                <a href="#contact" className="g-btn g-btn--secondary">
+                <Link href="/contact?pole=domo&objet=headquarters" className="g-btn g-btn--secondary">
                   {t('plan1_btn')}
-                </a>
+                </Link>
               </div>
               <div className="d-plan is-featured">
                 <div className="d-plan__ribbon">{t('plan_ribbon')}</div>
@@ -611,9 +617,9 @@ function Body() {
                     <Icon name="check" /> {t('plan2_f4')}
                   </li>
                 </ul>
-                <a href="#contact" className="g-btn d-btn-green">
+                <Link href="/contact?pole=domo&objet=forward" className="g-btn d-btn-green">
                   {t('plan2_btn')}
-                </a>
+                </Link>
               </div>
             </div>
             <div className="d-setup">
@@ -757,6 +763,8 @@ function Body() {
           </div>
         </section>
 
+        <KeyFacts pole="domo" />
+
         {/* FAQ */}
         <section className="d-section--alt">
           <div className="d-inner">
@@ -843,7 +851,7 @@ function Body() {
                   <ImgIcon name="telephone" ext="svg" dir="domo-icons" className="d-nap__ic" />
                   <span>
                     <strong>{t('loc_phone_l')}</strong>
-                    {t('loc_phone_v')}
+                    <a href="tel:+33761564556">{t('loc_phone_v')}</a>
                   </span>
                 </div>
                 <div>
@@ -945,12 +953,10 @@ function Body() {
             <p>{t('cta_p')}</p>
           </div>
           <div className="d-cta__btns">
-            <Link href="/contact?pole=domo" className="g-btn g-btn--light g-btn--lg">
+            <Link href="/contact?pole=domo&objet=domiciliation" className="g-btn g-btn--light g-btn--lg">
               {t('cta_b1')} <span className="g-arrow">→</span>
             </Link>
-            <Link href="/#cowo" className="g-btn g-btn--ghost-light g-btn--lg">
-              {t('cta_b2')}
-            </Link>
+            <PhoneButton />
           </div>
         </div>
       </section>

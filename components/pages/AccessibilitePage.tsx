@@ -150,7 +150,7 @@ function Body() {
               <Email className="g-inline" user="handicap" />
             </dd>
             <dt>{t('kv_phone')}</dt>
-            <dd>07 61 56 45 56</dd>
+            <dd><a href="tel:+33761564556">07 61 56 45 56</a></dd>
           </dl>
         </section>
 

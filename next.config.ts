@@ -98,6 +98,22 @@ const nextConfig: NextConfig = {
   // liste rétablit ensuite le comportement normal pour toutes les autres URL.
   skipTrailingSlashRedirect: true,
 
+  // En-têtes de sécurité courants. Pas de Content-Security-Policy ici : elle
+  // demanderait d'inventorier reCAPTCHA, Google Maps et Vercel Analytics.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     // On force le code **301** au lieu du 308 renvoyé par `permanent: true`.
     // Les deux disent « déménagement définitif » et Google les traite à

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import FormaDomainPage from '@/components/pages/FormaDomainPage';
 import JsonLd from '@/components/JsonLd';
 import { courseLd, faqLd, breadcrumbLd, CONTENT_UPDATED } from '@/lib/jsonld';
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   title: { absolute: D.metaTitle.en },
   description: DESC_EN,
   alternates: pageAlternates(FR, 'en'),
-  openGraph: { title: D.metaTitle.en, description: DESC_EN, url: enPath(FR), locale: 'en_US' },
+  openGraph: {
+    images: ogImages('forma', 'en'), title: D.metaTitle.en, description: DESC_EN, url: enPath(FR), locale: 'en_US' },
 };
 
 export default function Page() {

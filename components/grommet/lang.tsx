@@ -29,10 +29,21 @@ export function useLang() {
   return useContext(LangCtx);
 }
 
+/**
+ * Espaces insécables de la typographie française : « ? », « : », « € »… ne
+ * passent plus seuls à la ligne suivante sur les petits écrans.
+ */
+function frSpaces(s: string) {
+  return s.replace(/ ([?!:;»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+}
+
 /** Construit un traducteur lié au dictionnaire et à la langue courante. */
 export function useT(dict: Dict) {
   const { lang } = useLang();
-  return (k: string) => dict[k]?.[lang] ?? k;
+  return (k: string) => {
+    const s = dict[k]?.[lang] ?? k;
+    return lang === 'fr' ? frSpaces(s) : s;
+  };
 }
 
 export function LangProvider({

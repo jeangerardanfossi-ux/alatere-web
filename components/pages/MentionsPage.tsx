@@ -167,7 +167,7 @@ function Body() {
             <dt>{t('kv_tva')}</dt>
             <dd>FR 00 443 421 334</dd>
             <dt>{t('kv_contact')}</dt>
-            <dd>07 61 56 45 56 · <Email user="contact" /></dd>
+            <dd><a href="tel:+33761564556">07 61 56 45 56</a> · <Email user="contact" /></dd>
           </dl>
         </section>
 

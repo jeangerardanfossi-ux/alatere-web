@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import BureauxAntibesPage from '@/components/pages/BureauxAntibesPage';
 import JsonLd from '@/components/JsonLd';
 import { cowoLd, breadcrumbLd, faqLd } from '@/lib/jsonld';
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/bureaux-a-louer-antibes' },
   openGraph: {
+    images: ogImages('cowo', 'fr'),
     title: 'Bureau à louer à Antibes centre, sans bail commercial',
     description:
       "Journée, mois ou bureau privatif dans l'immeuble La Caravelle, 9 bd Albert 1er à Antibes.",

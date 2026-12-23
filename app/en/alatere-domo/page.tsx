@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import DomoPage from '@/components/pages/DomoPage';
 import JsonLd from '@/components/JsonLd';
 import { domoLd, domoFaqLd, breadcrumbLd } from '@/lib/jsonld';
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: pageAlternates(FR, 'en'),
-  openGraph: { title: TITLE, description: DESC, url: `/en${FR}`, locale: 'en_US' },
+  openGraph: {
+    images: ogImages('domo', 'en'), title: TITLE, description: DESC, url: `/en${FR}`, locale: 'en_US' },
 };
 
 export default function Page() {

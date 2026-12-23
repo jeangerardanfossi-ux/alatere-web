@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import BlogIndex from '@/components/blog/BlogIndex';
 import JsonLd from '@/components/JsonLd';
 import { blogLd, breadcrumbLd } from '@/lib/jsonld';
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: pageAlternates(FR, 'en'),
   openGraph: {
+    images: ogImages('home', 'en'),
     title: 'Resources & guides - Alatere Web',
     description: DESC,
     url: enPath(FR),

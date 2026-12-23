@@ -12,13 +12,17 @@ import { LangProvider, useLang, useReservations, useT, type Dict } from '@/compo
 import { homeFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
+import HomeReviews, { REVIEWS_TOTAL } from './HomeReviews';
 import { ImgIcon } from '@/components/grommet/ImgIcon';
+import { Icon } from '@/components/grommet/icons';
 import { Email } from '@/components/grommet/Email';
 import { BrandChip, BrandTitle } from '@/components/grommet/BrandName';
 import { CLIENT_LOGOS } from '@/lib/client-logos';
 import { useAntispam, Honeypot, RecaptchaNotice } from '@/components/grommet/antispam';
+import { NoelProvider, NoelBadgeDecor } from './Noel';
 
 const BADGE = '/alatere-web-badge.webp';
+const HERO_POLES = ['ecom', 'forma', 'domo', 'cowo'] as const;
 
 const TITLE = {
   fr: "Alatere Web - Agence, formation Qualiopi & centre d'affaires à Antibes",
@@ -35,10 +39,14 @@ const TX: Dict = {
     fr: "Nous travaillons pour des dirigeants de PME et des entrepreneurs, avec un nombre limité de clients à la fois. La même personne suit votre dossier dans nos quatre activités.",
     en: 'We work for SME owners and entrepreneurs, with a limited number of clients at a time. The same person handles your file across all four of our activities.',
   },
+  hero_ecom: { fr: 'Boutiques en ligne et SEO', en: 'Online stores and SEO' },
+  hero_forma: { fr: 'Formation professionnelle', en: 'Professional training' },
+  hero_domo: { fr: "Domiciliation d'entreprise", en: 'Business address' },
+  hero_cowo: { fr: 'Coworking et salles', en: 'Coworking and meeting rooms' },
+  hero_reviews: { fr: 'avis Google, de 4,9 à 5 sur 5 selon la fiche', en: 'Google reviews, rated 4.9 to 5 out of 5 by listing' },
   hero_cta1: { fr: 'Voir nos activités', en: 'See our activities' },
   hero_cta2: { fr: 'Nous rencontrer', en: 'Meet us' },
   hero_baseline: { fr: '9 boulevard Albert 1er, Antibes', en: '9 Boulevard Albert 1er, Antibes' },
-  bento_eyebrow: { fr: 'ecoM · forMa · doMo · coWo', en: 'ecoM · forMa · doMo · coWo' },
   bento_title: { fr: 'Quatre activités sous le même toit, à Antibes.', en: 'Four activities under one roof in Antibes.' },
   bento_link: { fr: 'Nous écrire →', en: 'Write to us →' },
   ecom_tag: { fr: 'E-commerce', en: 'E-commerce' },
@@ -158,6 +166,7 @@ const TX: Dict = {
   form_company_ph: { fr: 'Votre société', en: 'Your company' },
   form_email: { fr: 'E-mail', en: 'Email' },
   form_subject: { fr: 'Sujet', en: 'Subject' },
+  form_opt0: { fr: 'Choisissez un sujet', en: 'Choose a subject' },
   form_opt1: { fr: 'E-commerce - Alatere ecoM', en: 'E-commerce - Alatere ecoM' },
   form_opt2: { fr: 'Formation - Alatere forMa', en: 'Training - Alatere forMa' },
   form_opt3: { fr: 'Domiciliation - Alatere doMo', en: 'Business address - Alatere doMo' },
@@ -193,7 +202,6 @@ const TX: Dict = {
   form_sending: { fr: 'Envoi…', en: 'Sending…' },
   form_again: { fr: 'Envoyer une autre demande', en: 'Send another request' },
 
-  faq_eyebrow: { fr: 'FAQ', en: 'FAQ' },
   faq_title: { fr: 'Questions fréquentes', en: 'Frequently asked questions' },
   ...homeFaqTx,
 };
@@ -202,9 +210,11 @@ export default function HomeGrommet() {
   return (
     <div className="g-home">
       <LangProvider titles={TITLE}>
-        <Header />
-        <Body />
-        <Footer />
+        <NoelProvider>
+          <Header />
+          <Body />
+          <Footer />
+        </NoelProvider>
       </LangProvider>
     </div>
   );
@@ -317,7 +327,7 @@ function Body() {
   return (
     <main id="top">
       {/* ===================== HERO (immersif — photo salle floutée + voile navy) ===================== */}
-      <section className="g-hero g-hero--immersive g-hero--salle">
+      <section className="g-hero g-hero--immersive g-hero--facade g-hero--net">
         <div className="g-hero__bg" />
         <div className="g-hero__veil" />
         <div className="g-hero__inner">
@@ -348,8 +358,12 @@ function Body() {
                 {t('hero_cta2')}
               </a>
             </div>
+            <a className="g-hero__reviews" href="#avis" data-reveal data-delay="3">
+              <Icon name="star" /> <span><strong>{REVIEWS_TOTAL}</strong> {t('hero_reviews')}</span>
+            </a>
           </div>
           <div className="g-hero__badge" data-reveal data-delay="3">
+            <NoelBadgeDecor />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={BADGE}
@@ -361,33 +375,28 @@ function Body() {
               decoding="async"
             />
             <p className="g-hero__baseline">{t('hero_baseline')}</p>
-            <div className="g-hero__chips">
-              <Link className="g-hero__chip" href="/alatere-ecom">
-                <BrandChip pole="ecom" />
-              </Link>
-              <Link className="g-hero__chip" href="/alatere-forma">
-                <BrandChip pole="forma" />
-              </Link>
-              <Link className="g-hero__chip" href="/alatere-domo">
-                <BrandChip pole="domo" />
-              </Link>
-              <Link className="g-hero__chip" href="/alatere-cowo">
-                <BrandChip pole="cowo" />
-              </Link>
-            </div>
           </div>
         </div>
+        {/* Les quatre pôles, nommés par ce qu'on y trouve : les noms de marque
+            seuls (ecoM, doMo…) ne disent rien à un nouveau visiteur. */}
+        <nav className="g-hero__poles" aria-label={t('bento_title')}>
+          <ul>
+            {HERO_POLES.map((pole) => (
+              <li key={pole}>
+                <Link href={`/alatere-${pole}`}>
+                  <BrandChip pole={pole} />
+                  <span>{t(`hero_${pole}`)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
 
       {/* ===================== BENTO ===================== */}
       <div className="g-wrap" id="bento">
         <div className="g-sechead">
           <div>
-            <span className="g-label">
-              <span className="g-tag g-tag--ok" style={{ padding: '2px 10px' }}>
-                {t('bento_eyebrow')}
-              </span>
-            </span>
             <h2 className="g-h2">{t('bento_title')}</h2>
           </div>
           <a href="#contact" className="g-anchor">
@@ -577,35 +586,42 @@ function Body() {
       {/* ===================== BANDE DE LOGOS CLIENTS ===================== */}
       <ClientStrip />
 
+      {/* ===================== AVIS GOOGLE ===================== */}
+      <HomeReviews />
+
       {/* ===================== MANIFESTO ===================== */}
       <section className="g-manifesto" id="manifesto">
         <div className="g-manifesto__pattern" />
         <div className="g-manifesto__inner">
-          <span className="g-label" style={{ color: 'var(--gold)' }}>
-            {t('mani_eyebrow')}
-          </span>
-          <h2 className="g-h2" style={{ marginTop: 8 }}>
+          <div className="g-manifesto__who">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photos/iveta.webp" alt="" width={64} height={64} loading="lazy" decoding="async" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photos/jean-gerard.webp" alt="" width={64} height={64} loading="lazy" decoding="async" />
+            <span>{t('mani_eyebrow')}</span>
+          </div>
+          <h2 className="g-h2">
             {t('mani_title')}
           </h2>
           <div className="g-pillars">
             <div>
               <ImgIcon name="contact" ext="svg" dir="home-icons" className="g-pillars__ic" />
-              <h4>{t('mani_p1t')}</h4>
+              <h3>{t('mani_p1t')}</h3>
               <p>{t('mani_p1d')}</p>
             </div>
             <div>
               <ImgIcon name="strates" ext="svg" dir="home-icons" className="g-pillars__ic" />
-              <h4>{t('mani_p2t')}</h4>
+              <h3>{t('mani_p2t')}</h3>
               <p>{t('mani_p2d')}</p>
             </div>
             <div>
               <ImgIcon name="localisation" ext="svg" dir="home-icons" className="g-pillars__ic" />
-              <h4>{t('mani_p3t')}</h4>
+              <h3>{t('mani_p3t')}</h3>
               <p>{t('mani_p3d')}</p>
             </div>
             <div>
               <ImgIcon name="croissance" ext="svg" dir="home-icons" className="g-pillars__ic" />
-              <h4>{t('mani_p4t')}</h4>
+              <h3>{t('mani_p4t')}</h3>
               <p>{t('mani_p4d')}</p>
             </div>
           </div>
@@ -616,11 +632,6 @@ function Body() {
       <section className="g-wrap g-faqwrap" id="faq">
         <div className="g-sechead">
           <div>
-            <span className="g-label">
-              <span className="g-tag g-tag--ok" style={{ padding: '2px 10px' }}>
-                {t('faq_eyebrow')}
-              </span>
-            </span>
             <h2 className="g-h2">{t('faq_title')}</h2>
           </div>
         </div>
@@ -710,8 +721,8 @@ function ContactSection() {
               Boulevard Albert 1er, 06600 Antibes
             </div>
             <div>
-              <ImgIcon name="telephone" ext="svg" dir="cowo-icons" className="g-contact__ic" /> 07 61
-              56 45 56
+              <ImgIcon name="telephone" ext="svg" dir="cowo-icons" className="g-contact__ic" />{' '}
+              <a href="tel:+33761564556">07 61 56 45 56</a>
             </div>
             <div>
               <ImgIcon name="email" ext="svg" dir="cowo-icons" className="g-contact__ic" />{' '}
@@ -749,20 +760,23 @@ function ContactSection() {
             <div className="row2">
               <label>
                 <span>{t('form_name')}</span>{' '}
-                <input type="text" name="nom" placeholder={t('form_name_ph')} required />
+                <input type="text" name="nom" autoComplete="name" placeholder={t('form_name_ph')} required />
               </label>
               <label>
                 <span>{t('form_company')}</span>{' '}
-                <input type="text" name="societe" placeholder={t('form_company_ph')} />
+                <input type="text" name="societe" autoComplete="organization" placeholder={t('form_company_ph')} />
               </label>
             </div>
             <label>
               <span>{t('form_email')}</span>{' '}
-              <input type="email" name="email" placeholder="vous@exemple.com" required />
+              <input type="email" name="email" autoComplete="email" placeholder="vous@exemple.com" required />
             </label>
             <label>
               <span>{t('form_subject')}</span>
-              <select name="sujet" defaultValue="ecom">
+              <select name="sujet" required defaultValue="">
+                <option value="" disabled>
+                  {t('form_opt0')}
+                </option>
                 {subjects.map(([key, tkey]) => (
                   <option key={key} value={key}>
                     {t(tkey)}
@@ -777,7 +791,7 @@ function ContactSection() {
             <label
               style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8, fontWeight: 400 }}
             >
-              <input type="checkbox" name="consent" required style={{ marginTop: 3 }} />
+              <input type="checkbox" name="consent" required />
               <span style={{ fontSize: 12.5, color: 'var(--dark-2)', lineHeight: 1.4 }}>
                 {t('form_consent')}
               </span>

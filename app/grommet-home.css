@@ -420,7 +420,7 @@ a.g-card:hover, .g-card--link:hover { box-shadow: var(--elev-l); transform: tran
 .g-pillars > div { display: flex; flex-direction: column; gap: 8px; }
 .g-pillars i { width: 28px; height: 28px; stroke-width: 1.6; color: var(--gold); margin-bottom: 4px; }
 .g-pillars img.g-pillars__ic { width: 36px; height: 36px; object-fit: contain; margin-bottom: 4px; }
-.g-pillars h4 { font-size: 17px; font-weight: 600; margin: 0; }
+.g-pillars h3 { font-size: 17px; font-weight: 600; margin: 0; }
 .g-pillars p { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.74); margin: 0; }
 
 /* =========================================================
@@ -813,4 +813,176 @@ a.g-strip__cell:hover img, a.g-strip__cell:focus-visible img { filter: none; opa
   [data-js] .g-hero [data-reveal] { animation: none; }
   [data-js] .g-poles [data-reveal] { opacity: 1; transform: none; transition: none; }
   [data-js] .g-pole__media::after { display: none; }
+}
+
+/* =========================================================
+   LIENS, SÉLECTION, FOCUS
+   `:where` = spécificité nulle : ces règles ne remplacent que le bleu par
+   défaut du navigateur (illisible sur le pied de page), jamais un style posé.
+   ========================================================= */
+:where(.g-home a) { color: var(--brand); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:where(.g-home .g-footer a, .g-home .d-cta a, .g-home .ap-cta a, .g-home .f-cta a) { color: inherit; }
+.g-home ::selection { background: var(--brand); color: #fff; }
+.g-home :where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.g-footer :where(a):focus-visible, .g-hero--immersive :where(a):focus-visible { outline-color: #fff; }
+.g-home input, .g-home textarea { caret-color: var(--brand); }
+.g-pole__meta-v, .g-hrev__score { font-variant-numeric: tabular-nums; }
+/* L'en-tête collant ne recouvre plus le titre visé par une ancre. */
+html { scroll-padding-top: 88px; }
+
+/* Case à cocher : elle héritait de la largeur 100 % des champs texte. */
+.g-form input[type='checkbox'] { width: 18px; height: 18px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--brand); }
+
+/* =========================================================
+   ACCUEIL - héros : La Caravelle, nette, à droite du texte
+   ========================================================= */
+.g-hero--net { background: #0b1a34; }
+.g-hero--net .g-hero__bg {
+  inset: 0 0 0 44%; filter: none; transform: none;
+  background: url('/photos/hero-facade-v2.webp') 50% 12% / cover no-repeat;
+}
+.g-hero--net .g-hero__veil {
+  background:
+    linear-gradient(90deg, #0b1a34 44%, rgba(11,26,52,0.86) 54%, rgba(11,26,52,0.34) 74%, rgba(11,26,52,0.2) 100%),
+    linear-gradient(180deg, rgba(11,26,52,0) 62%, rgba(11,26,52,0.8) 100%);
+}
+.g-hero--net .g-hero__inner { padding-top: 84px; padding-bottom: 64px; }
+.g-hero--net .g-hero__copy > .g-label { margin-bottom: 18px; }
+.g-hero--net .g-hero__badge { opacity: 1; }
+.g-hero--net .g-hero__baseline { padding: 8px 16px; border-radius: 999px; background: rgba(11,26,52,0.82); font-size: 15px; }
+.g-hero__reviews { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 15px; color: rgba(255,255,255,0.88); text-decoration: none; }
+.g-hero__reviews .g-ico { width: 18px; height: 18px; color: #e4c078; }
+.g-hero__reviews .g-ico svg { fill: currentColor; }
+.g-hero__reviews:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+.g-hero__poles { position: relative; z-index: 2; background: rgba(8,20,41,0.94); }
+.g-hero__poles ul { list-style: none; margin: 0 auto; padding: 0 40px; max-width: 1240px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.g-hero__poles a { display: flex; align-items: center; gap: 12px; padding: 18px 12px 18px 0; color: #fff; font-size: 15px; font-weight: 500; line-height: 1.25; text-decoration: none; }
+.g-hero__poles .g-marque--pastille { height: 32px; flex: none; transition: transform 180ms cubic-bezier(.2,.7,.2,1); }
+.g-hero__poles a:hover .g-marque--pastille { transform: translateY(-2px); }
+.g-hero__poles a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Respiration des sections de l'accueil */
+.g-home #bento { padding-top: 72px; padding-bottom: 72px; }
+.g-home #bento .g-h2, .g-home #faq .g-h2 { margin-top: 0; }
+.g-home #faq { padding-top: 80px; padding-bottom: 80px; }
+
+/* =========================================================
+   ACCUEIL - avis Google
+   ========================================================= */
+.g-hrev__in { max-width: 1240px; margin: 0 auto; padding: 80px 40px 72px; }
+.g-hrev__in > .g-h2 { margin-bottom: 40px; }
+.g-hrev__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.g-hrev__list li { display: flex; flex-direction: column; align-items: flex-start; padding: 4px 32px; border-left: 1px solid var(--border); }
+.g-hrev__list li:first-child { padding-left: 0; border-left: 0; }
+.g-hrev__list li:last-child { padding-right: 0; }
+.g-hrev__head { display: flex; align-items: center; gap: 12px; }
+.g-hrev__head .g-marque--pastille { height: 30px; }
+.g-hrev__score { font-size: 15px; color: var(--dark-2); }
+.g-hrev__score strong { font-size: 20px; color: var(--dark-1); }
+.g-hrev blockquote { margin: 18px 0 16px; font-size: 18px; line-height: 1.5; color: var(--dark-1); text-wrap: pretty; }
+.g-hrev__who { margin: auto 0 14px; font-size: 14px; line-height: 1.45; color: var(--dark-2); }
+.g-hrev__who b { display: block; color: var(--dark-1); }
+.g-hrev .g-anchor { font-size: 15px; }
+.g-hrev__legal { margin: 40px 0 0; max-width: 90ch; font-size: 12.5px; line-height: 1.5; color: #5d6877; }
+
+/* Portraits des dirigeants */
+.g-manifesto__who { display: flex; align-items: center; margin-bottom: 20px; font-weight: 600; color: #e4c078; }
+.g-manifesto__who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: #fff; border: 3px solid var(--brand); }
+.g-manifesto__who img + img { margin-left: -14px; }
+.g-manifesto__who span { margin-left: 16px; }
+
+/* =========================================================
+   BARRE D'ACTION MOBILE, TIROIR, PIED DE PAGE
+   ========================================================= */
+.g-drawer__close { position: absolute; top: 12px; right: 20px; width: 42px; height: 42px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--background); cursor: pointer; padding: 0; }
+.g-drawer__close span { position: absolute; left: 10px; top: 18px; width: 19px; height: 2px; background: var(--dark-1); border-radius: 2px; transform: rotate(45deg); }
+.g-drawer__close span + span { transform: rotate(-45deg); }
+.g-drawer__desc { font-size: 14px; font-weight: 500; color: var(--dark-2); margin-top: 4px; }
+.g-mobar { display: none; }
+@media (max-width: 760px) {
+  .g-mobar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: flex; gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--background); border-top: 1px solid var(--border);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform 260ms cubic-bezier(.2,.7,.2,1), visibility 0s 260ms;
+  }
+  .g-mobar.is-shown { transform: none; visibility: visible; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+  .g-mobar .g-btn { justify-content: center; min-width: 0; min-height: 46px; padding: 10px 12px; white-space: nowrap; }
+  .g-mobar .g-btn--primary { flex: 1 1 auto; }
+  .g-mobar .g-btn--secondary { flex: 1 1 0; min-width: max-content; }
+}
+@media (prefers-reduced-motion: reduce) { .g-mobar, .g-mobar.is-shown, .g-hero__poles .g-marque--pastille { transition: none; } }
+
+.g-footer__tel { font-weight: 600; color: #fff; text-decoration: none; }
+.g-footer__addr a { overflow-wrap: anywhere; }
+
+@media (max-width: 1080px) {
+  .g-hero--net .g-hero__poles ul { grid-template-columns: repeat(2, 1fr); padding-top: 8px; padding-bottom: 8px; }
+  .g-hero--net .g-hero__poles a { padding: 12px 12px 12px 0; }
+  .g-hero--net .g-hero__bg { inset: 38% 0 0; background-position: 50% 20%; }
+  .g-hero--net .g-hero__veil { background: linear-gradient(180deg, #0b1a34 40%, rgba(11,26,52,0.9) 56%, rgba(11,26,52,0.3) 82%, rgba(11,26,52,0.6) 100%); }
+}
+@media (max-width: 860px) {
+  .g-hrev__list { grid-template-columns: 1fr; }
+  .g-hrev__list li, .g-hrev__list li:first-child, .g-hrev__list li:last-child { padding: 28px 0; border-left: 0; border-top: 1px solid var(--border); }
+  .g-hrev__list li:first-child { border-top: 0; padding-top: 0; }
+  .g-hrev__legal { margin-top: 12px; }
+}
+@media (max-width: 640px) {
+  .g-hero--net .g-hero__inner { padding: 36px 22px 32px; gap: 36px; }
+  .g-hero--net .g-hero__eyebrow { font-size: 11px; letter-spacing: 0.04em; }
+  .g-hero--net .g-hero__reviews { align-items: flex-start; }
+  .g-hero--net .g-hero__badge { margin: 0; }
+  .g-hero--net .g-hero__poles ul { padding: 8px 22px; }
+  .g-hero--net .g-hero__poles a { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 14px; }
+  .g-home #bento, .g-home #faq { padding-top: 56px; padding-bottom: 56px; }
+  .g-hrev__in { padding: 56px 22px; }
+  .g-hrev__in > .g-h2 { margin-bottom: 28px; }
+  /* Trois colonnes ne tenaient pas : « Informations légales » sortait de l'écran. */
+  .g-footer { padding: 48px 22px 28px; }
+  .g-footer__cols { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .g-footer__cols > div:last-child { grid-column: 1 / -1; }
+  .g-footer__cols a { padding: 9px 0; }
+}
+
+/* `.g-hero` reprend 22 px de marge sur mobile : le héros immersif, lui, va d'un bord à l'autre. */
+.g-hero.g-hero--net { padding-left: 0; padding-right: 0; }
+.g-pole__body { padding-top: 14px; }
+
+/* =========================================================
+   « EN BREF », NOTE DE HÉROS, SUITE DES ARTICLES
+   ========================================================= */
+.g-facts { background: var(--background-back); }
+.g-facts__in { max-width: 1240px; margin: 0 auto; padding: 64px 40px; display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+.g-facts .g-h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); text-wrap: balance; }
+.g-facts table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.g-facts tr { border-bottom: 1px solid var(--border-strong); }
+.g-facts tr:last-child { border-bottom: 0; }
+.g-facts th { width: 34%; padding: 13px 24px 13px 0; text-align: left; vertical-align: top; font-weight: 600; color: var(--dark-1); }
+.g-facts td { padding: 13px 0; color: var(--dark-2); }
+.g-facts td a { color: var(--brand); font-weight: 600; }
+.g-hero-note { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: var(--dark-2); }
+.g-pagecta__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.g-related { max-width: 1240px; margin: 0 auto 88px; padding: 0 40px; }
+.g-related h2 { font-size: 24px; margin: 0 0 12px; }
+.g-related ul { list-style: none; margin: 0; padding: 0; }
+.g-related li { border-top: 1px solid var(--border); }
+.g-related a { display: block; padding: 15px 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--brand); text-decoration: none; }
+.g-related a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  .g-facts__in { grid-template-columns: 1fr; gap: 20px; padding: 48px 22px; }
+  .g-related { padding: 0 20px; }
+}
+@media (max-width: 560px) {
+  .g-facts th, .g-facts td { display: block; width: auto; padding: 0; }
+  .g-facts th { padding-top: 12px; }
+  .g-facts td { padding: 2px 0 12px; }
+}
+
+/* Titres longs (« professionnels », « communication ») sur très petit écran. */
+@media (max-width: 400px) {
+  .g-home h1.g-h1 { font-size: clamp(27px, 8.6vw, 34px); overflow-wrap: break-word; }
 }

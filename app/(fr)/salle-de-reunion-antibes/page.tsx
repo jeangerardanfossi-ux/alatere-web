@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import SalleReunionAntibesPage from '@/components/pages/SalleReunionAntibesPage';
 import JsonLd from '@/components/JsonLd';
 import { cowoLd, breadcrumbLd, faqLd } from '@/lib/jsonld';
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/salle-de-reunion-antibes' },
   openGraph: {
+    images: ogImages('cowo', 'fr'),
     title: 'Salle de réunion à Antibes pour 6 personnes',
     description:
       "Écran digital mural, 6 écrans de bureau, climatisation, au 9 bd Albert 1er à Antibes. Dès 80 € TTC.",

@@ -1,0 +1,60 @@
+/* Décoration de Noël de la page d'accueil (cf. Noel.tsx). */
+
+/* ---------- Neige, posée sur le hero ---------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(24px, 760px, 0); }
+}
+
+/* ---------- Guirlande autour du badge ----------
+   Même taille que l'image du badge (cf. grommet-home.css), plus une marge
+   pour que les ampoules tournent juste à l'extérieur du cercle. */
+.ring,
+.tree { --logo: clamp(150px, 15vw, 196px); position: absolute; z-index: 2; pointer-events: none; }
+.ring {
+  top: calc(var(--logo) * -0.12);
+  left: 50%;
+  width: calc(var(--logo) * 1.24);
+  height: calc(var(--logo) * 1.24);
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.bulb { animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.4; } }
+
+/* ---------- Petit sapin, en bas à gauche du badge ---------- */
+.tree {
+  top: calc(var(--logo) * 0.42);
+  left: calc(50% - var(--logo) * 0.5 - 76px);
+  width: 70px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+}
+.ball { animation: twinkle 2s ease-in-out infinite; }
+.star { animation: twinkle 3s ease-in-out infinite; }
+
+@media (max-width: 1080px) {
+  .ring,
+  .tree { --logo: 128px; }
+  .ring { left: calc(var(--logo) * -0.12); transform: none; }
+  .tree { left: calc(var(--logo) + 22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb, .ball, .star { animation: none; }
+  .flake { display: none; }
+}

@@ -54,6 +54,7 @@ const TX: Dict = {
   form_phone: { fr: 'Téléphone', en: 'Phone' },
   form_phone_ph: { fr: 'Optionnel', en: 'Optional' },
   form_subject: { fr: 'Sujet', en: 'Subject' },
+  form_opt0: { fr: 'Choisissez un sujet', en: 'Choose a subject' },
   form_opt1: { fr: 'E-commerce - Alatere ecoM', en: 'E-commerce - Alatere ecoM' },
   form_opt2: { fr: 'Formation - Alatere forMa', en: 'Training - Alatere forMa' },
   form_opt3: { fr: 'Domiciliation - Alatere doMo', en: 'Business address - Alatere doMo' },
@@ -80,6 +81,36 @@ const TX: Dict = {
     fr: "Je souhaite savoir si ma formation peut être prise en charge par mon OPCO ou mon FAF.\n\nN° SIRET de l'entreprise : \nFormation envisagée : \nNombre de personnes à former : ",
     en: 'I would like to know whether my training can be funded by my OPCO or FAF.\n\nCompany SIRET number: \nTraining considered: \nNumber of people to train: ',
   },
+  obj_domiciliation: {
+    fr: 'Je souhaite domicilier mon entreprise au 9 boulevard Albert 1er.\n\nForme juridique : \nCréation ou transfert de siège : \nDate souhaitée : ',
+    en: 'I would like to register my company at 9 Boulevard Albert 1er.\n\nLegal form: \nNew company or head-office transfer: \nPreferred start date: ',
+  },
+  obj_dropbox: {
+    fr: "Je souhaite l'offre Dropbox (boîte aux lettres, 25 € HT par mois).\n\nNom de l'entreprise : \nDate souhaitée : ",
+    en: 'I would like the Dropbox plan (mailbox, €25 excl. VAT per month).\n\nCompany name: \nPreferred start date: ',
+  },
+  obj_headquarters: {
+    fr: "Je souhaite l'offre Headquarters (siège social, 30 € HT par mois).\n\nForme juridique : \nCréation ou transfert de siège : \nDate souhaitée : ",
+    en: 'I would like the Headquarters plan (registered office, €30 excl. VAT per month).\n\nLegal form: \nNew company or head-office transfer: \nPreferred start date: ',
+  },
+  obj_forward: {
+    fr: "Je souhaite l'offre Forward (siège social, numérisation et réexpédition, 50 € HT par mois).\n\nForme juridique : \nCréation ou transfert de siège : \nDate souhaitée : ",
+    en: 'I would like the Forward plan (registered office, scanning and forwarding, €50 excl. VAT per month).\n\nLegal form: \nNew company or head-office transfer: \nPreferred start date: ',
+  },
+  obj_rappel: {
+    fr: 'Merci de me rappeler.\n\nMoment qui me convient : \nSujet : ',
+    en: 'Please call me back.\n\nBest time to reach me: \nSubject: ',
+  },
+  obj_bureau: {
+    fr: "Merci de me prévenir quand un bureau privatif se libère.\n\nNombre de personnes : \nDate souhaitée : ",
+    en: 'Please let me know when a private office becomes available.\n\nNumber of people: \nPreferred start date: ',
+  },
+  obj_projet: {
+    fr: 'Adresse de mon site ou de ma boutique : \nCe que je voudrais améliorer : \nÉchéance : ',
+    en: 'Address of my website or store: \nWhat I would like to improve: \nDeadline: ',
+  },
+  form_phone_req: { fr: 'Votre numéro', en: 'Your number' },
+  form_err_tel: { fr: 'Ou appelez le', en: 'Or call' },
   form_ok_sub: {
     fr: 'Merci, nous revenons vers vous sous 48 heures.',
     en: 'Thank you, we will reply within 48 hours.',
@@ -188,6 +219,9 @@ function Body() {
   );
 }
 
+/** Valeurs admises de ?objet=, chacune avec son message prérempli (clés obj_*). */
+const OBJETS = ['domiciliation', 'dropbox', 'headquarters', 'forward', 'rappel', 'bureau', 'projet'];
+
 const POLE_KEYS = ['ecom', 'forma', 'domo', 'cowo', 'todo', 'autre'];
 
 function ContactForm() {
@@ -195,10 +229,12 @@ function ContactForm() {
   const t = useT(TX);
   const { prime, getToken, elapsedMs } = useAntispam();
   const [status, setStatus] = useState<Status>('idle');
-  const [pole, setPole] = useState('ecom');
+  const [pole, setPole] = useState('');
   const [message, setMessage] = useState('');
   // Page du site d'où vient le visiteur (lien « Demander un devis » d'une page pôle).
   const [fromPage, setFromPage] = useState('');
+  // Demande de rappel : le numéro devient obligatoire.
+  const [callback, setCallback] = useState(false);
   // [clé de pôle stable, clé de traduction du libellé]
   const subjects: [string, string][] = [
     ['ecom', 'form_opt1'],
@@ -219,6 +255,10 @@ function ContactForm() {
       setPole('forma');
       setMessage(t('form_financement'));
     }
+    // Formule ou demande choisie sur une page de pôle : on ne la fait pas ressaisir.
+    const objet = q.get('objet');
+    if (objet && OBJETS.includes(objet)) setMessage(t(`obj_${objet}`));
+    setCallback(objet === 'rappel');
     try {
       const ref = document.referrer ? new URL(document.referrer) : null;
       if (ref && ref.host === window.location.host && ref.pathname !== window.location.pathname) {
@@ -302,27 +342,30 @@ function ContactForm() {
           <div className="row2">
             <label>
               <span>{t('form_name')}</span>{' '}
-              <input type="text" name="nom" placeholder={t('form_name_ph')} required />
+              <input type="text" name="nom" autoComplete="name" placeholder={t('form_name_ph')} required />
             </label>
             <label>
               <span>{t('form_company')}</span>{' '}
-              <input type="text" name="societe" placeholder={t('form_company_ph')} />
+              <input type="text" name="societe" autoComplete="organization" placeholder={t('form_company_ph')} />
             </label>
           </div>
           <div className="row2">
             <label>
               <span>{t('form_email')}</span>{' '}
-              <input type="email" name="email" placeholder="vous@exemple.com" required />
+              <input type="email" name="email" autoComplete="email" placeholder="vous@exemple.com" required />
             </label>
             <label>
               <span>{t('form_phone')}</span>{' '}
-              <input type="tel" name="telephone" placeholder={t('form_phone_ph')} />
+              <input type="tel" name="telephone" autoComplete="tel" placeholder={t(callback ? 'form_phone_req' : 'form_phone_ph')} required={callback} />
             </label>
           </div>
           <label>
             <span>{t('form_subject')}</span>
-            <select name="sujet" value={pole} onChange={(e) => setPole(e.target.value)}>
-              {subjects.map(([key, tkey]) => (
+            <select name="sujet" required value={pole} onChange={(e) => setPole(e.target.value)}>
+              <option value="" disabled>
+                  {t('form_opt0')}
+                </option>
+                {subjects.map(([key, tkey]) => (
                 <option key={key} value={key}>
                   {t(tkey)}
                 </option>
@@ -346,7 +389,7 @@ function ContactForm() {
           </label>
           {status === 'error' && (
             <span style={{ color: 'var(--clay-dark)', fontSize: 13, fontWeight: 600 }}>
-              {t('form_err')}
+              {t('form_err')} {t('form_err_tel')} <a href="tel:+33761564556">07 61 56 45 56</a>.
             </span>
           )}
           <button

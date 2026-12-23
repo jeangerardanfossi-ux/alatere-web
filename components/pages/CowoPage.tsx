@@ -7,6 +7,8 @@ import { LangProvider, useReservations, useT, type Dict } from '@/components/gro
 import { cowoFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
+import KeyFacts from '@/components/grommet/KeyFacts';
+import PhoneButton from '@/components/grommet/PhoneButton';
 import CuratedReviews from '@/components/grommet/CuratedReviews';
 import { Icon, ImageSlot } from '@/components/grommet/icons';
 import { ImgIcon } from '@/components/grommet/ImgIcon';
@@ -120,7 +122,7 @@ const TX: Dict = {
     fr: "Un bureau fermé pour une à plusieurs personnes, à l'année.",
     en: 'A closed office for one or more people, on a yearly basis.',
   },
-  plan3_cta: { fr: 'Nous consulter', en: 'Contact us' },
+  plan3_cta: { fr: 'Être prévenu', en: 'Get notified' },
   plan4_name: { fr: 'Salle de réunion', en: 'Meeting room' },
   plan4_p: {
     fr: 'Disponibilité limitée : la plupart de nos salles sont louées à l’année. Mieux vaut réserver quelques jours à l’avance.',
@@ -237,7 +239,6 @@ const TX: Dict = {
   },
   cta_b0: { fr: 'Réserver en ligne', en: 'Book online' },
   cta_b1: { fr: 'Nous contacter', en: 'Contact us' },
-  cta_b2: { fr: 'Voir la domiciliation', en: 'See business address service' },
 };
 
 export default function CowoPage() {
@@ -433,9 +434,9 @@ function Body() {
                 </div>
                 <span className="ap-plan__na">{t('plan_na')}</span>
                 <p>{t('plan3_p')}</p>
-                <a href="#contact" className="g-btn g-btn--secondary g-btn--sm">
+                <Link href="/contact?pole=cowo&objet=bureau" className="g-btn g-btn--secondary g-btn--sm">
                   {t('plan3_cta')}
-                </a>
+                </Link>
               </div>
               <div className="ap-plan">
                 <div className="ap-plan__name">{t('plan4_name')}</div>
@@ -497,7 +498,7 @@ function Body() {
             </a>
             <p className="ap-hero__note" style={{ marginTop: 14 }}>
               {t('rent_note')}{' '}
-              <Link href="/contact?pole=cowo">{t('plan3_cta')} →</Link>
+              <Link href="/contact?pole=cowo&objet=bureau">{t('plan3_cta')} →</Link>
               {' · '}
               <a href="/bureaux-a-louer-antibes">{t('rent_more')} →</a>
             </p>
@@ -565,6 +566,8 @@ function Body() {
             </div>
           </div>
         </section>
+
+        <KeyFacts pole="cowo" />
 
         {/* FAQ */}
         <section className="ap-section">
@@ -637,7 +640,8 @@ function Body() {
                   <div>
                     <ImgIcon name="telephone" ext="svg" dir="cowo-icons" className="ap-rows__ic" />
                     <span>
-                      <strong>{t('loc_phone_l')}</strong>07 61 56 45 56
+                      <strong>{t('loc_phone_l')}</strong>
+                      <a href="tel:+33761564556">07 61 56 45 56</a>
                     </span>
                   </div>
                   <div>
@@ -689,9 +693,7 @@ function Body() {
             <Link href="/contact?pole=cowo" className="g-btn g-btn--ghost-light g-btn--lg">
               {t('cta_b1')}
             </Link>
-            <Link href="/#domo" className="g-btn g-btn--ghost-light g-btn--lg">
-              {t('cta_b2')}
-            </Link>
+            <PhoneButton />
           </div>
         </div>
       </section>

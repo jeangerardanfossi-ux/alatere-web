@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useLang, useReservations, LangToggle, localizePath } from './lang';
+import MobileActions from './MobileActions';
 import { BrandChip, type PoleBrand } from './BrandName';
 
 const POLES = new Set<string>(['ecom', 'forma', 'domo', 'cowo']);
@@ -35,8 +36,16 @@ const NAV: NavItem[] = [
 
 const BADGE = '/alatere-web-badge.webp';
 
-/** `active` met en valeur le pôle courant (sur les sous-pages). */
-export default function Header({ active, frOnly }: { active?: string; frOnly?: boolean }) {
+/** Ce que recouvre chaque nom de pôle (tiroir mobile). */
+const POLE_DESC: Record<string, { fr: string; en: string }> = {
+  ecom: { fr: 'Boutiques en ligne et SEO', en: 'Online stores and SEO' },
+  forma: { fr: 'Formation professionnelle', en: 'Professional training' },
+  domo: { fr: "Domiciliation d'entreprise", en: 'Business address' },
+  cowo: { fr: 'Coworking et salles', en: 'Coworking and meeting rooms' },
+};
+
+/** `active` met en valeur le pôle courant (sur les sous-pages) ; `pole` oriente la barre mobile des articles. */
+export default function Header({ active, frOnly, pole }: { active?: string; frOnly?: boolean; pole?: PoleBrand }) {
   const { lang } = useLang();
   const resa = useReservations();
   const lp = (h: string) => localizePath(h, lang);
@@ -124,6 +133,15 @@ export default function Header({ active, frOnly }: { active?: string; frOnly?: b
         }}
       >
         <nav className="g-drawer__panel">
+          <button
+            type="button"
+            className="g-drawer__close"
+            aria-label={lang === 'en' ? 'Close menu' : 'Fermer le menu'}
+            onClick={() => setDrawer(false)}
+          >
+            <span />
+            <span />
+          </button>
           {NAV.map(([href, label, key]) => (
             <Link
               key={href}
@@ -134,6 +152,7 @@ export default function Header({ active, frOnly }: { active?: string; frOnly?: b
               <span className="g-nav__label">
                 {POLES.has(key) ? <BrandChip pole={key as PoleBrand} /> : LABELS[key]?.[lang] ?? label}
               </span>
+              {POLE_DESC[key] ? <span className="g-drawer__desc">{POLE_DESC[key][lang]}</span> : null}
             </Link>
           ))}
           <LangToggle extra="g-drawer__lang" frOnly={frOnly} />
@@ -147,6 +166,8 @@ export default function Header({ active, frOnly }: { active?: string; frOnly?: b
           </Link>
         </nav>
       </div>
+
+      <MobileActions pole={pole ?? (active && POLES.has(active) ? active : undefined)} />
     </>
   );
 }

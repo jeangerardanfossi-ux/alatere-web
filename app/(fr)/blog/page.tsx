@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import BlogIndex from '@/components/blog/BlogIndex';
 import JsonLd from '@/components/JsonLd';
 import { blogLd, breadcrumbLd } from '@/lib/jsonld';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     "Guides pratiques Alatere Web : domiciliation d'entreprise, financement de formation, coworking et e-commerce à Antibes.",
   alternates: pageAlternates('/blog', 'fr'),
   openGraph: {
+    images: ogImages('home', 'fr'),
     title: 'Ressources & guides - Alatere Web',
     description:
       "Guides pratiques sur la domiciliation, la formation, le coworking et l'e-commerce à Antibes.",

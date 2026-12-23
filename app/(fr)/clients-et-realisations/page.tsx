@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import ClientsRealisationsPage from '@/components/pages/ClientsRealisationsPage';
 import JsonLd from '@/components/JsonLd';
 import { organizationLd, breadcrumbLd } from '@/lib/jsonld';
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: pageAlternates(PATH, 'fr'),
-  openGraph: { title: TITLE, description: DESC, url: PATH },
+  openGraph: {
+    images: ogImages('home', 'fr'), title: TITLE, description: DESC, url: PATH },
   // Tant que les études de cas sont des gabarits, la page reste hors index.
   ...(REALISATIONS_READY ? {} : { robots: { index: false } }),
 };

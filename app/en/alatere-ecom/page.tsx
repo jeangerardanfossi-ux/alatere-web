@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import EcomPage from '@/components/pages/EcomPage';
 import JsonLd from '@/components/JsonLd';
-import { organizationLd, ecomFaqLd, breadcrumbLd } from '@/lib/jsonld';
+import { organizationLd, ecomServiceLd, ecomFaqLd, breadcrumbLd } from '@/lib/jsonld';
 import { pageAlternates } from '@/lib/i18n';
 import '../../grommet-home.css';
 import '../../grommet-activity.css';
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: pageAlternates(FR, 'en'),
-  openGraph: { title: TITLE, description: DESC, url: `/en${FR}`, locale: 'en_US' },
+  openGraph: {
+    images: ogImages('ecom', 'en'), title: TITLE, description: DESC, url: `/en${FR}`, locale: 'en_US' },
 };
 
 export default function Page() {
@@ -24,6 +26,7 @@ export default function Page() {
       <JsonLd
         data={[
           organizationLd,
+          ecomServiceLd('en'),
           ecomFaqLd('en'),
           breadcrumbLd([
             { name: 'Home', path: '/en' },

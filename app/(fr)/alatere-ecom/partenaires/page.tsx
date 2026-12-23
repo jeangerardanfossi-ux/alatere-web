@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogImages } from '@/lib/og';
 import EcomPartenairesPage from '@/components/pages/EcomPartenairesPage';
 import JsonLd from '@/components/JsonLd';
 import {
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: pageAlternates(PATH, 'fr'),
-  openGraph: { title: TITLE, description: DESC, url: PATH },
+  openGraph: {
+    images: ogImages('ecom', 'fr'), title: TITLE, description: DESC, url: PATH },
 };
 
 export default function Page() {

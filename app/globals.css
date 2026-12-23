@@ -20,13 +20,22 @@
   box-sizing: border-box;
 }
 
+/* Le débordement horizontal se règle sur body seul, sans hauteur fixe : posé
+   aussi sur html, body devenait la zone de défilement et window.scrollY restait à 0. */
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
 html,
 body {
-  height: 100%;
   margin: 0;
   padding: 0;
   max-width: 100vw;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
