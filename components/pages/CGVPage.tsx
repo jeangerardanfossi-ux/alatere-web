@@ -97,7 +97,10 @@ const TX: Dict = {
     en: 'Collected data is processed in accordance with the GDPR. To learn more, see our ',
   },
   s11_link: { fr: 'politique de confidentialité', en: 'privacy policy' },
-  s11_p_b: { fr: '.', en: '.' },
+  s11_p_b: {
+    fr: ". Le référent à la protection des données personnelles d'Alatere Web SAS est M. Jean-Gérard Anfossi, président, dont les coordonnées figurent dans la politique de confidentialité.",
+    en: '. The personal data protection contact person of Alatere Web SAS is Mr Jean-Gérard Anfossi, president, whose contact details are given in the privacy policy.',
+  },
 
   s12_t: { fr: '12. Réclamations et médiation', en: '12. Complaints and mediation' },
   s12_p_a: {

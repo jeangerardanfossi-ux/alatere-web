@@ -36,6 +36,22 @@ const TX: Dict = {
     fr: '.',
     en: '.',
   },
+  s1_p2_a: {
+    fr: "Alatere Web SAS n'est pas soumise à l'obligation de désigner un délégué à la protection des données (DPO). Elle a désigné un ",
+    en: 'Alatere Web SAS is not required to appoint a data protection officer (DPO). It has appointed a ',
+  },
+  s1_p2_strong: {
+    fr: 'référent à la protection des données personnelles : M. Jean-Gérard Anfossi',
+    en: 'personal data protection contact person: Mr Jean-Gérard Anfossi',
+  },
+  s1_p2_b: {
+    fr: ", président, qui veille au respect du RGPD et traite les demandes relatives à vos données. Il est joignable à l'adresse ",
+    en: ', president, who oversees GDPR compliance and handles requests about your data. He can be reached at ',
+  },
+  s1_p2_c: {
+    fr: ' (objet : « Données personnelles »).',
+    en: ' (subject: “Personal data”).',
+  },
 
   s2_t: { fr: 'Données collectées', en: 'Data collected' },
   s2_p: {
@@ -57,8 +73,16 @@ const TX: Dict = {
     en: 'Via a business-address request',
   },
   s2_l3_rest: {
-    fr: " : éléments d'identification de l'entreprise requis par la réglementation.",
-    en: ': company identification details required by regulation.',
+    fr: " puis d'un contrat de domiciliation : identité et coordonnées du dirigeant, copie de sa pièce d'identité, justificatif de son domicile, informations sur l'entreprise (Kbis, statuts, bénéficiaires effectifs, comptable), coordonnées bancaires, ainsi que le courrier reçu pour le compte de l'entreprise.",
+    en: ' and then a business-address agreement: identity and contact details of the manager, copy of their ID document, proof of their home address, company information (trade register extract, articles of association, beneficial owners, accountant), bank details, and the mail received on behalf of the company.',
+  },
+  s2_l5_strong: {
+    fr: 'Pour le coworking',
+    en: 'For coworking',
+  },
+  s2_l5_rest: {
+    fr: " : identité et coordonnées des membres, informations de facturation et données d'accès aux locaux (clé virtuelle).",
+    en: ': identity and contact details of members, billing information and premises access data (virtual key).',
   },
   s2_l4_strong: {
     fr: 'Par collecte indirecte, pour la prospection',
@@ -97,6 +121,10 @@ const TX: Dict = {
     en: ' in promoting our business (Article 6(1)(f) GDPR). The first message tells you where your data came from, and you may object to this processing at any time, through the unsubscribe link in every message or by writing to ',
   },
   s3_p2_c: { fr: '.', en: '.' },
+  s3_p3: {
+    fr: "Pour la domiciliation, certaines données sont traitées pour respecter nos obligations légales de domiciliataire agréé (articles L.123-11-3 et R.123-166-1 et suivants du Code de commerce) et de lutte contre le blanchiment des capitaux et le financement du terrorisme (articles L.561-1 et suivants du Code monétaire et financier) : vérification d'identité, connaissance du client, transmissions aux administrations, au greffe et, le cas échéant, à Tracfin.",
+    en: 'For business-address services, some data is processed to meet our legal obligations as an approved domiciliation provider (French Commercial Code, Articles L.123-11-3 and R.123-166-1 et seq.) and under anti-money-laundering and counter-terrorist-financing rules (French Monetary and Financial Code, Articles L.561-1 et seq.): identity verification, customer due diligence, reports to the authorities, the court registry and, where applicable, Tracfin.',
+  },
 
   s4_t: { fr: 'Durée de conservation', en: 'Retention period' },
   s4_p_a: {
@@ -107,6 +135,10 @@ const TX: Dict = {
   s4_p_b: {
     fr: " après le dernier contact. Les données contractuelles et comptables sont conservées conformément aux obligations légales (jusqu'à 10 ans pour les pièces comptables).",
     en: ' after the last contact. Contractual and accounting data is kept in accordance with legal obligations (up to 10 years for accounting records).',
+  },
+  s4_p2: {
+    fr: "Les pièces d'identification et documents relatifs aux entreprises domiciliées sont conservés pendant 5 ans à compter de la fin de la relation contractuelle, comme l'impose la réglementation anti-blanchiment. Le courrier non retiré est conservé le temps nécessaire à sa remise ou à sa réexpédition.",
+    en: 'Identification documents and records relating to domiciled companies are kept for 5 years from the end of the contractual relationship, as required by anti-money-laundering rules. Uncollected mail is kept only as long as needed to hand it over or forward it.',
   },
 
   s5_t: { fr: 'Destinataires', en: 'Recipients' },
@@ -150,8 +182,13 @@ const TX: Dict = {
 
   s7_t: { fr: 'Vos droits', en: 'Your rights' },
   s7_p: {
-    fr: "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Vous pouvez les exercer à tout moment :",
-    en: 'Under the GDPR, you have the right to access, rectify, erase, restrict, object to and port your data. You can exercise these rights at any time:',
+    fr: "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Vous pouvez les exercer à tout moment auprès de notre référent à la protection des données, M. Jean-Gérard Anfossi. Nous vous répondons dans un délai d'un mois à compter de la réception de votre demande :",
+    en: 'Under the GDPR, you have the right to access, rectify, erase, restrict, object to and port your data. You can exercise these rights at any time with our data protection contact person, Mr Jean-Gérard Anfossi. We reply within one month of receiving your request:',
+  },
+  kv_ref: { fr: 'Référent', en: 'Contact person' },
+  kv_ref_v: {
+    fr: 'M. Jean-Gérard Anfossi, référent à la protection des données personnelles',
+    en: 'Mr Jean-Gérard Anfossi, personal data protection contact person',
   },
   kv_email: { fr: 'E-mail', en: 'Email' },
   kv_post: { fr: 'Courrier', en: 'Mail' },
@@ -207,6 +244,13 @@ function Body() {
             <strong>{t('s1_p_strong')}</strong>
             {t('s1_p_b')}<Email user="contact" />{t('s1_p_c')}
           </p>
+          <p>
+            {t('s1_p2_a')}
+            <strong>{t('s1_p2_strong')}</strong>
+            {t('s1_p2_b')}
+            <Email user="contact" subject="Données personnelles" />
+            {t('s1_p2_c')}
+          </p>
         </section>
 
         <section>
@@ -231,6 +275,10 @@ function Body() {
               <strong>{t('s2_l4_strong')}</strong>
               {t('s2_l4_rest')}
             </li>
+            <li>
+              <strong>{t('s2_l5_strong')}</strong>
+              {t('s2_l5_rest')}
+            </li>
           </ul>
         </section>
 
@@ -250,6 +298,7 @@ function Body() {
             <strong>{t('s3_p2_strong')}</strong>
             {t('s3_p2_b')}<Email user="contact" />{t('s3_p2_c')}
           </p>
+          <p>{t('s3_p3')}</p>
         </section>
 
         <section>
@@ -261,6 +310,7 @@ function Body() {
             <strong>{t('s4_p_strong')}</strong>
             {t('s4_p_b')}
           </p>
+          <p>{t('s4_p2')}</p>
         </section>
 
         <section>
@@ -302,10 +352,12 @@ function Body() {
           </h2>
           <p>{t('s7_p')}</p>
           <dl className="g-kv">
+            <dt>{t('kv_ref')}</dt>
+            <dd>{t('kv_ref_v')}</dd>
             <dt>{t('kv_email')}</dt>
-            <dd><Email user="contact" /></dd>
+            <dd><Email user="contact" subject="Données personnelles" /></dd>
             <dt>{t('kv_post')}</dt>
-            <dd>Alatere Web SAS, 9 Bd Albert 1er, 06600 Antibes</dd>
+            <dd>Alatere Web SAS, à l&rsquo;attention du référent données personnelles, 9 Bd Albert 1er, 06600 Antibes</dd>
             <dt>{t('kv_cnil')}</dt>
             <dd>{t('kv_cnil_v')}</dd>
           </dl>
