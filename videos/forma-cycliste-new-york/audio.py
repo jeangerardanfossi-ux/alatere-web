@@ -81,8 +81,8 @@ add(crinkle(3.2,85),3.2,.24)
 for i in range(16): add(flap(),3.5+i*.19,.2,rng.uniform(-.8,.8))
 def whoosh(t0,g,pan):
     n=int(.42*SR); t=np.arange(n)/SR; add(nz(.42,300,2600)*np.sin(np.pi*t/.42)**2,t0-.12,g,pan)
-for i,(t,d) in enumerate(((7.7,1),(11.6,-1),(15.5,-1),(19.3,1),(24.7,1),(28.6,-1))):
-    whoosh(t,.3,d*.4); add(flap(),t+.3,.6,d*.5); add(crinkle(.55,120),t+.25,.3,d*.5); add(flap(),t+2.8,.35,d*.5); whoosh(t+3,.14,d*.7)
+for i,(t,d) in enumerate(((6.9,-1),(12.75,-1),(16.0,-1),(20.5,-1),(24.9,-1),(28.5,-1))):
+    whoosh(t,.3,d*.4); add(flap(),t+.3,.6,d*.5); add(crinkle(.55,120),t+.25,.3,d*.5); add(flap(),t+2.45,.35,d*.5); whoosh(t+2.65,.14,d*.7)
     for k,m in enumerate((77,81,84,89)): add(mal(m,1.2),t+.32+k*.055,.13)
 t=6.9; i=0
 while t<33: whoosh(t,.09,(1 if i%2 else -1)*.6); add(flap(),t+.95,.09,(1 if i%2 else -1)*.7); t+=.95+(i%3)*.17; i+=1
@@ -92,8 +92,8 @@ add(crinkle(1.3,70),38.2,.22)
 bell(5.05); bell(33.4,.12); bell(42.0,.12)
 # ville : rumeur, klaxons, foule
 city=nz(34,60,420); q=np.arange(len(city))/SR; add(city*np.minimum(1,q/3)*np.minimum(1,(34-q)/2),4,.05)
-for t,p in((8.5,-.6),(8.8,-.6),(17.3,.7),(27.9,-.6),(28.12,-.6)): add(horn([65,69],.17),t,.035,p)
-sea=nz(7,150,1200); q=np.arange(len(sea))/SR; add(sea*np.sin(np.pi*q/7)**1.3*(.6+.4*np.sin(2*np.pi*q/2.6)),20,.1,.3)
+for t,p in((8.0,-.6),(17.3,-.6),(17.55,-.6),(27.9,-.6),(28.12,-.6)): add(horn([65,69],.17),t,.035,p)
+sea=nz(7,150,1200); q=np.arange(len(sea))/SR; add(sea*np.sin(np.pi*q/7)**1.3*(.6+.4*np.sin(2*np.pi*q/2.6)),7.5,.11,.3)
 def crowd(t0,d,g,env):
     n=int(d*SR); t=np.arange(n)/SR; x=np.zeros(n)
     for _ in range(46):
@@ -101,7 +101,7 @@ def crowd(t0,d,g,env):
     x=bp(x,400,2600); x=x/np.abs(x).max()+.5*nz(d,700,3200); add(x*env(t/d),t0,g)
 crowd(27.5,6.8,.06,lambda u:u); crowd(MID-.05,5.4,.24,lambda u:np.minimum(1,u*22)*(1-u)**1.2)
 for n in range(5,0,-1): add(mal(72,.5),MID-n,.3); x=nz(.06,1500,7000); add(x*np.exp(-np.arange(len(x))/500),MID-n,.2)
-for t,p in((21.4,.4),(22.3,.5),(23.2,.3),(24.2,.5)): boom(t+.15,.16,p)
+for t,p in((10.7,.4),(11.6,.5),(22.8,.3),(23.8,.5)): boom(t+.15,.16,p)
 for k,t in enumerate((.05,.25,.7,1.1,1.35,1.8,2.2,2.6,3.0,3.4)): boom(MID+t,.42 if k<2 else .27,(-1)**k*.5)
 X=np.stack([L,Rr])
 rev=np.zeros_like(X)
