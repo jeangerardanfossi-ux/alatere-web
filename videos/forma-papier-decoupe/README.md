@@ -8,3 +8,8 @@
 - `musique-joy.py` : variante « Joy to the World » (domaine public), pour `alatere-forma-papier-decoupe-2027-joy-to-the-world.mp4`. Bruitages accordés en ré : `python3 audio.py musique.wav son.wav -5`.
 - `audio.py` : bruitages, mixés avec la musique : `python3 audio.py musique.wav son.wav` (numpy requis). Ses horaires suivent ceux de `scene.js`.
 - `render.mjs` : `node render.mjs <dossier contenant node_modules/@fontsource/poppins> <sortie> [--part i/n]`, puis assemblage avec ffmpeg.
+
+## Versions
+
+- `alatere-forma-papier-decoupe-2027-arrivee-usa.mp4` : version actuelle, avec l'arrivée en avion de papier au-dessus de New York (`arrival` dans `scene.js`) et « Joy to the World ». C'est elle que `scene.js` et `audio.py` produisent.
+- `...-joy-to-the-world.mp4` et `alatere-forma-papier-decoupe-2027.mp4` (« Jingle Bells ») : versions précédentes, sans l'arrivée. Leur code est dans l'historique git.

@@ -40,20 +40,22 @@ B=60/112
 # papier
 def whoosh(t0,g,pan):
     n=int(.42*SR); t=np.arange(n)/SR; add(nz(.42,300,2600)*np.sin(np.pi*t/.42)**2,t0-.12,g,pan)
-ST=[0]+[k*9*B for k in range(1,7)]+[72*B]
+ST=[0]+[k*60/140 for k in(10,19.5,29,38.5,48,58,68)]+[72*B]
 for k,t in enumerate(ST): # chaque tableau : la feuille se déplie, puis les couches se dressent
     if k: add(crinkle(.6,130),t-.45,.42); [add(flap(),t-.42+i*.075,.36,(i-2)*.3) for i in range(5)]
     add(crinkle(1.1,60),t+.3,.17); [add(flap(),t+.35+i*.1,.17,rng.uniform(-.8,.8)) for i in range(8)]
-for i,(t,h) in enumerate(zip([s+o for s,o in zip(ST,(1.6,1.4,1.4,1.4,1.4,1.4,1.05))],(2,2.1,2.1,2.1,2.1,2.1,2.2))):
+for i,(t,h) in enumerate(zip([s+o for s,o in zip(ST[1:8],(1.15,1.15,1.15,1.15,1.15,1.15,1.05))],(1.65,1.65,1.65,1.65,1.87,1.87,2.2))):
     d=1 if i%2==0 else -.4
     whoosh(t,.3,d*.4); add(flap(),t+.3,.6,d*.5); add(crinkle(.55,120),t+.25,.3,d*.5); whoosh(t+h+.45,.2,d*.4)
     for k,m in enumerate((86,91,95)): add(mal(m+TR,.8),t+h+.85+k*.05,.1,-.6)
     for k,m in enumerate((79,83,86,91)): add(mal(m+TR,1.2),t+.32+k*.055,.13)
-bell(.95); bell(10.75,.1); bell(40.2,.12)
+bell(.95); bell(9,.1); bell(40.2,.12)
 # ville : rumeur, klaxons, foule
 city=nz(34,60,420); q=np.arange(len(city))/SR; add(city*np.minimum(1,q/3)*np.minimum(1,(34-q)/2),.3,.05)
 for t,p in((12.9,-.6),(13.1,-.6),(22.9,.6)): add(horn([67+TR,71+TR],.17),t,.035,p)
-sea=nz(7,150,1200); q=np.arange(len(sea))/SR; add(sea*np.sin(np.pi*q/7)**1.3*(.6+.4*np.sin(2*np.pi*q/2.6)),4.6,.13,.3)
+wind=nz(4.6,180,1500); q=np.arange(len(wind))/SR; add(wind*np.sin(np.pi*np.clip(q/4.6,0,1))**.7*(.65+.35*np.sin(2*np.pi*q/1.5)),0,.2) # vol au-dessus de la baie
+whoosh(.35,.4,-.4); whoosh(3.75,.4,.3)
+sea=nz(5,150,1200); q=np.arange(len(sea))/SR; add(sea*np.sin(np.pi*q/5)**1.3*(.6+.4*np.sin(2*np.pi*q/2.6)),7.9,.13,.3)
 def crowd(t0,d,g,env):
     n=int(d*SR); t=np.arange(n)/SR; x=np.zeros(n)
     for _ in range(46):
