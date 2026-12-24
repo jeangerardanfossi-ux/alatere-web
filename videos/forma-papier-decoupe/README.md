@@ -4,5 +4,6 @@
 
 - `scene.js` : toute l'animation (`renderAt(t)`), titres des journaux dans `NEWS`, horaires dans `ST` et `TN`.
 - `art/` : pièces illustrées détourées (générées par IA, logo posé ensuite) et feuille de papier froissé.
-- `audio.py` : bande-son synthétisée (`python3 audio.py son.wav`, numpy requis). Ses horaires suivent ceux de `scene.js`.
+- `musique.py` : arrangement original de « Jingle Bells » puis, à minuit, de « We Wish You a Merry Christmas » (airs du domaine public), joué avec la banque de sons libre FluidR3 GM. `python3 musique.py musique.wav` (mido, fluidsynth et fluid-soundfont-gm requis).
+- `audio.py` : bruitages, mixés avec la musique : `python3 audio.py musique.wav son.wav` (numpy requis). Ses horaires suivent ceux de `scene.js`.
 - `render.mjs` : `node render.mjs <dossier contenant node_modules/@fontsource/poppins> <sortie> [--part i/n]`, puis assemblage avec ffmpeg.
