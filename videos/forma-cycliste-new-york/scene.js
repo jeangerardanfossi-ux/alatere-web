@@ -431,7 +431,7 @@ const bl=mk(480,270,()=>{}),bl2=mk(480,270,()=>{});
 window.renderAt=t=>{
  const s=sRide(t),q={...frame(s),p:rp(s)};for(const it of items)it.fn(it.raw?0:foldU(it,t),t);
  // carte
- const fl=ss(.9,2.7,t);city.visible=t<8;city.userData.set(fl,0,.12);{const k=ss(3.3,5.1,t);city.position.y=.02+k*(WY-1);tableG.position.y=-.03+k*(WY-1);tableG.visible=city.visible&&t<5.2;water.visible=quay.visible=t>3.3;}
+ const fl=ss(.9,2.7,t);city.visible=t<8;city.userData.set(fl,0,.12);{const k=ss(3.3,5.1,t);city.position.y=.02+k*(WY-1);tableG.position.y=-.03+k*(WY-1);tableG.visible=city.visible&&t<5.2;quay.visible=t>3.3;const o=ss(3.5,4.6,t);water.visible=o>0;water.position.y=Math.max(WY,city.position.y+.12);if(waterM.transparent!==o<1){waterM.transparent=o<1;waterM.needsUpdate=true}waterM.opacity=o;}
  // cycliste
  const ru=back((t-3.5)/1.0);rider.visible=t>3.5;rider.position.copy(q.p);rider.position.y=.02;rider.rotation.y=q.a;const kv=clamp((sRide(t+.05)-sRide(t-.05))/.1/SP);
  const c0=frame(s-2).a,c1=frame(s+2).a;const L=rider.userData.lean;L.rotation.x=(c1-c0)*-1.1*kv+Math.sin(s/1.25)*.022*kv+(1-ru)*1.5;L.scale.z=lerp(.06,1,ss(4.1,4.8,t));const stop=ss(33.1,33.8,t);rider.userData.beam.visible=t>4.8;rider.userData.pose(s,t,Math.max(stop,1-ss(4.9,5.3,t)),ss(MID-.05,MID+.35,t),throwing(t));
