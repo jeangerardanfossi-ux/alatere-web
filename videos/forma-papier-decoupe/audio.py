@@ -25,7 +25,7 @@ def crinkle(d,dens=60):
     x=bp(x,1400,8500); return x/np.abs(x).max()
 def flap(): # une page qui claque
     n=int(.2*SR); t=np.arange(n)/SR; return nz(.2,500,5000)*np.minimum(1,t/.05)*np.exp(-np.maximum(0,t-.05)*38)
-MID=16*4*60/112; SFX=.5 # niveau des bruitages
+MID=16*4*60/112; TR=int(sys.argv[3]) if len(sys.argv)>3 else 0; SFX=.5 # niveau des bruitages
 def bell(t0,g=.16):
     for k in range(2):
         t=np.arange(int(1.1*SR))/SR; x=sum(q2*np.sin(2*np.pi*q*t) for q,q2 in((2350,1),(3120,.5),(5480,.3)))*np.exp(-5.5*t)*(.75+.25*np.sign(np.sin(2*np.pi*24*t))); add(x,t0+k*.24,g*.5,.1)
@@ -47,12 +47,12 @@ for k,t in enumerate(ST): # chaque tableau : la feuille se déplie, puis les cou
 for i,(t,h) in enumerate(zip([s+o for s,o in zip(ST,(1.6,1.4,1.4,1.4,1.4,1.4,1.05))],(2,2.1,2.1,2.1,2.1,2.1,2.2))):
     d=1 if i%2==0 else -.4
     whoosh(t,.3,d*.4); add(flap(),t+.3,.6,d*.5); add(crinkle(.55,120),t+.25,.3,d*.5); whoosh(t+h+.45,.2,d*.4)
-    for k,m in enumerate((86,91,95)): add(mal(m,.8),t+h+.85+k*.05,.1,-.6)
-    for k,m in enumerate((79,83,86,91)): add(mal(m,1.2),t+.32+k*.055,.13)
+    for k,m in enumerate((86,91,95)): add(mal(m+TR,.8),t+h+.85+k*.05,.1,-.6)
+    for k,m in enumerate((79,83,86,91)): add(mal(m+TR,1.2),t+.32+k*.055,.13)
 bell(.95); bell(10.75,.1); bell(40.2,.12)
 # ville : rumeur, klaxons, foule
 city=nz(34,60,420); q=np.arange(len(city))/SR; add(city*np.minimum(1,q/3)*np.minimum(1,(34-q)/2),.3,.05)
-for t,p in((12.9,-.6),(13.1,-.6),(22.9,.6)): add(horn([67,71],.17),t,.035,p)
+for t,p in((12.9,-.6),(13.1,-.6),(22.9,.6)): add(horn([67+TR,71+TR],.17),t,.035,p)
 sea=nz(7,150,1200); q=np.arange(len(sea))/SR; add(sea*np.sin(np.pi*q/7)**1.3*(.6+.4*np.sin(2*np.pi*q/2.6)),4.6,.13,.3)
 def crowd(t0,d,g,env):
     n=int(d*SR); t=np.arange(n)/SR; x=np.zeros(n)
