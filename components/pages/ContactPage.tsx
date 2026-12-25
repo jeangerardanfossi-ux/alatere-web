@@ -77,9 +77,22 @@ const TX: Dict = {
   // Statuts d'envoi (alignés sur ContactSection de la home)
   form_sending: { fr: 'Envoi…', en: 'Sending…' },
   form_ok: { fr: 'Message envoyé.', en: 'Message sent.' },
+  form_siret: { fr: "N° SIRET de l'entreprise", en: 'Company SIRET number' },
+  form_siret_ph: { fr: 'Pour vérifier votre financement', en: 'To check your funding' },
+  form_people: { fr: 'Personnes à former', en: 'People to train' },
+  form_people_ph: { fr: 'Ex. 5', en: 'E.g. 5' },
+  form_need: { fr: 'Votre besoin', en: 'Your need' },
+  form_need_ph: {
+    fr: "Ex. : utiliser l'IA pour nos devis et nos e-mails",
+    en: 'E.g. using AI for our quotes and emails',
+  },
   form_financement: {
-    fr: "Je souhaite savoir si ma formation peut être prise en charge par mon OPCO ou mon FAF.\n\nN° SIRET de l'entreprise : \nFormation envisagée : \nNombre de personnes à former : ",
-    en: 'I would like to know whether my training can be funded by my OPCO or FAF.\n\nCompany SIRET number: \nTraining considered: \nNumber of people to train: ',
+    fr: 'Je souhaite savoir si ma formation peut être prise en charge par mon OPCO ou mon FAF.',
+    en: 'I would like to know whether my training can be funded by my OPCO or FAF.',
+  },
+  obj_intra: {
+    fr: 'Je souhaite organiser une journée de formation pour mon équipe. Sujet : ',
+    en: 'I would like to organise a training day for my team. Topic: ',
   },
   obj_domiciliation: {
     fr: 'Je souhaite domicilier mon entreprise au 9 boulevard Albert 1er.\n\nForme juridique : \nCréation ou transfert de siège : \nDate souhaitée : ',
@@ -220,7 +233,7 @@ function Body() {
 }
 
 /** Valeurs admises de ?objet=, chacune avec son message prérempli (clés obj_*). */
-const OBJETS = ['domiciliation', 'dropbox', 'headquarters', 'forward', 'rappel', 'bureau', 'projet'];
+const OBJETS = ['domiciliation', 'dropbox', 'headquarters', 'forward', 'rappel', 'bureau', 'projet', 'intra'];
 
 const POLE_KEYS = ['ecom', 'forma', 'domo', 'cowo', 'todo', 'autre'];
 
@@ -277,6 +290,10 @@ function ContactForm() {
     const fd = new FormData(form);
     const tel = (fd.get('telephone') as string)?.trim();
     let message = (fd.get('message') as string)?.trim() || '';
+    const siret = (fd.get('siret') as string)?.trim();
+    const personnes = (fd.get('personnes') as string)?.trim();
+    if (siret) message += `\n\nSIRET : ${siret}`;
+    if (personnes) message += `\n\nPersonnes à former : ${personnes}`;
     if (tel) message += `\n\nTéléphone : ${tel}`;
     setStatus('sending');
     try {
@@ -301,7 +318,12 @@ function ContactForm() {
         }),
       });
       if (!res.ok) throw new Error('bad status');
-      track('demande_envoyee', { pole: String(fd.get('sujet') || '') });
+      // Un envoi écarté par l'anti-spam reçoit aussi « ok », mais sans `notionOk` :
+      // on ne compte que les demandes réellement enregistrées.
+      const data = (await res.json().catch(() => ({}))) as { notionOk?: boolean };
+      if (data.notionOk !== undefined) {
+        track('demande_envoyee', { pole: String(fd.get('sujet') || '') });
+      }
       setStatus('success');
       form.reset();
       setMessage('');
@@ -372,12 +394,24 @@ function ContactForm() {
               ))}
             </select>
           </label>
+          {pole === 'forma' && (
+            <div className="row2">
+              <label>
+                <span>{t('form_siret')}</span>{' '}
+                <input type="text" name="siret" inputMode="numeric" maxLength={20} placeholder={t('form_siret_ph')} />
+              </label>
+              <label>
+                <span>{t('form_people')}</span>{' '}
+                <input type="number" name="personnes" min={1} max={500} placeholder={t('form_people_ph')} />
+              </label>
+            </div>
+          )}
           <label>
-            <span>{t('form_message')}</span>{' '}
+            <span>{t(pole === 'forma' ? 'form_need' : 'form_message')}</span>{' '}
             <textarea
               name="message"
-              rows={5}
-              placeholder={t('form_message_ph')}
+              rows={pole === 'forma' ? 3 : 5}
+              placeholder={t(pole === 'forma' ? 'form_need_ph' : 'form_message_ph')}
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}

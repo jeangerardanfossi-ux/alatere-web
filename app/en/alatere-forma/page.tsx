@@ -11,7 +11,7 @@ import '../../grommet-forma-pages.css';
 const FR = '/alatere-forma';
 const TITLE = 'AI, web marketing & business English training in Antibes | Alatere forMa';
 const DESC =
-  'Qualiopi-certified training provider in Antibes: AI training, web marketing, business English, real estate. OPCO or FAF funding: we prepare the file with you.';
+  'AI and digital marketing training for teams, in Antibes or at your premises: €1,000 excl. VAT per day, up to 6 people. Qualiopi-certified, OPCO funding possible.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

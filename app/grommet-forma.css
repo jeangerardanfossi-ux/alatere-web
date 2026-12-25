@@ -118,15 +118,33 @@
 .f-doc:hover { box-shadow: var(--elev-s); }
 .f-doc i { width: 17px; height: 17px; stroke-width: 1.8; }
 
+/* Hero : marque, promesse, prix de la journée intra */
+.f-hero__brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.f-hero__brand .g-marque--titre { height: 34px; width: auto; }
+.f-hero__h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin: 16px 0 14px; text-wrap: balance; }
+.f-hero__price { margin: 20px 0 0; padding: 14px 18px; background: var(--gold-soft); border-radius: 10px; font-size: 15px; line-height: 1.45; color: var(--dark-2); max-width: 620px; }
+.f-hero__price strong { font-size: 24px; color: var(--gold-dark); white-space: nowrap; margin-right: 6px; }
+
+/* Clients formés */
+.f-cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--m); }
+.f-case { background: var(--background); border-radius: var(--round-s); box-shadow: var(--elev-s); overflow: hidden; display: flex; flex-direction: column; }
+.f-case > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.f-case__txt { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.f-case h3 { font-size: 18px; font-weight: 700; margin: 0; }
+.f-case p { margin: 0; }
+.f-case__sect { font-size: 13px; color: var(--dark-3); }
+.f-case blockquote { margin: 4px 0; font-size: 14.5px; line-height: 1.55; color: var(--dark-2); }
+.f-case__who { font-size: 13px; color: var(--dark-2); margin-top: auto !important; }
+
 @media (max-width: 1080px) {
   .f-hero { grid-template-columns: 1fr; gap: var(--m); }
   .f-hero__stats { margin-top: 0; }
-  .f-domains, .f-mods, .f-steps { grid-template-columns: 1fr 1fr; }
+  .f-domains, .f-mods, .f-steps, .f-cases { grid-template-columns: 1fr 1fr; }
   .f-inds { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .f-hero, .f-section, .f-section--alt > .f-inner, .f-cta__in, .f-stripe__in { padding-left: 22px; padding-right: 22px; }
-  .f-domains, .f-mods, .f-steps, .f-inds, .f-statgrid { grid-template-columns: 1fr; }
+  .f-domains, .f-mods, .f-steps, .f-cases, .f-inds, .f-statgrid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .f-domain { transition: none !important; } }
 

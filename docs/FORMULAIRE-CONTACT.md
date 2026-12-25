@@ -20,7 +20,9 @@ serveur `app/api/contact/route.ts` exécute **3 actions** (en parallèle, best-e
 | **Autre** demande | contact@alatere-web.com |
 
 La pré-sélection du pôle est automatique quand on arrive depuis une page pôle
-(lien `/contact?pole=forma`, etc.).
+(lien `/contact?pole=forma`, etc.). Pour le pôle forMa, le formulaire ajoute deux champs
+facultatifs (SIRET, nombre de personnes à former), joints au message. Le lien
+`&objet=intra` préremplit une demande de journée intra.
 
 ## Mise en service (3 variables d'environnement)
 
