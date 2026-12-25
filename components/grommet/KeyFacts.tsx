@@ -129,8 +129,8 @@ const FACTS: Record<Pole, { title: Bi; rows: [Bi, Bi][] }> = {
       [
         { fr: 'Tarif', en: 'Price' },
         {
-          fr: 'Sur devis, selon le programme, le format et le nombre de participants',
-          en: 'On quote, depending on the program, format and number of participants',
+          fr: '1\u00a0000\u00a0€\u00a0HT la journée de 7 heures, pour un groupe de 6 personnes maximum de la même entreprise, déplacement compris. Agents immobiliers indépendants\u00a0: 245\u00a0€\u00a0HT par personne et par jour, à partir de 4 inscrits. Autres formats sur devis',
+          en: '€1,000 excl. VAT per 7-hour day, for a group of up to 6 people from the same company, travel included. Self-employed estate agents: €245 excl. VAT per person per day, from 4 participants. Other formats on quote',
         },
       ],
       ADDRESS,
