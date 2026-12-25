@@ -463,7 +463,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
     callout: {
       tag: { fr: 'Tarif', en: 'Price' },
       title: {
-        fr: 'Agents immobiliers indépendants : 245 € HT par personne et par jour',
+        fr: 'Agents immobiliers indépendants\u00a0: 245\u00a0€\u00a0HT par personne et par jour',
         en: 'Self-employed estate agents: €245 excl. VAT per person per day',
       },
       paras: [

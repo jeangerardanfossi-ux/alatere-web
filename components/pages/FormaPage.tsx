@@ -413,14 +413,16 @@ function Body() {
           </div>
           <div className="f-hero__side">
             <FundingForm />
-            <aside className="f-hero__stats">
-              <figure className="f-qualiopi">
-                <div className="f-qualiopi__logos">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/qualiopi.png" alt={t('qualiopi_alt')} />
-                </div>
-                <figcaption>{t('qualiopi_mention')}</figcaption>
-              </figure>
+          </div>
+          <aside className="f-hero__band">
+            <figure className="f-qualiopi">
+              <div className="f-qualiopi__logos">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/qualiopi.png" alt={t('qualiopi_alt')} />
+              </div>
+              <figcaption>{t('qualiopi_mention')}</figcaption>
+            </figure>
+            <div className="f-hero__inds">
               <span className="g-label">{t('stats_label')}</span>
               <div className="f-statgrid">
                 <div className="f-stat">
@@ -441,8 +443,8 @@ function Body() {
                 </div>
               </div>
               <p className="f-hero__note">{t('stats_note')}</p>
-            </aside>
-          </div>
+            </div>
+          </aside>
         </section>
 
         {/* JOURNÉE INTRA */}

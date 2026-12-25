@@ -11,6 +11,10 @@
 .fd-fact { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--dark-2); }
 .fd-fact i { width: 18px; height: 18px; stroke-width: 1.8; color: var(--gold-dark); flex-shrink: 0; margin-top: 2px; }
 .fd-fact strong { color: var(--dark-1); font-weight: 600; }
+/* « En bref » en bandeau, sur toute la largeur sous les deux colonnes du hero */
+.fd-band { grid-column: 1 / -1; background: var(--background); border-radius: var(--round-s); box-shadow: var(--elev-m); padding: 22px 28px; }
+.fd-band .g-label { color: var(--gold-dark); }
+.fd-band .fd-facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 24px; }
 .fd-hero__ic { width: 30px; height: 30px; stroke-width: 1.7; color: var(--gold-dark); margin-bottom: 6px; }
 
 /* ---- Split compétences / programmes ---- */
@@ -80,10 +84,28 @@
 @media (prefers-reduced-motion: reduce) { .fm-card, .fd-prog { transition: none !important; } }
 
 /* ---- Pages domaines riches : bloc éditorial + programmes par thème ---- */
-.fd-explainer > * { max-width: 860px; }
+/* Titre au-dessus, texte sur deux colonnes équilibrées : le bloc occupe toute la largeur */
+.fd-explainer__head .g-h2 { margin: 10px 0 0; text-wrap: balance; }
+.fd-explainer:not(.fd-callout) .fd-explainer__body { columns: 2; column-gap: 56px; margin-top: 24px; }
+.fd-explainer__body p, .fd-explainer__body ul { break-inside: avoid; }
+.fd-explainer__body > :first-child { margin-top: 0; }
+.fd-explainer__body > :last-child { margin-bottom: 0; }
+/* Encadré : titre à gauche, texte et boutons à droite */
+.fd-callout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: center; }
+.fd-callout .g-h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.fd-callout .g-tag--gold { background: var(--background); }
 .fd-callout { background: var(--gold-soft); border-radius: var(--round-s); padding: 32px 36px; }
 .fd-callout .f-hero__cta { margin-top: 8px; }
-@media (max-width: 640px) { .fd-callout { padding: 24px 20px; } }
+@media (max-width: 1080px) {
+  .fd-callout { grid-template-columns: 1fr; gap: 16px; }
+  .fd-band .fd-facts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) { .fd-explainer:not(.fd-callout) .fd-explainer__body { columns: 1; } }
+@media (max-width: 640px) {
+  .fd-callout { padding: 24px 20px; }
+  .fd-band { padding: 22px; }
+  .fd-band .fd-facts { grid-template-columns: 1fr; }
+}
 .fd-explainer p, .fd-explainer li { font-size: 16px; line-height: 1.65; color: var(--dark-2); }
 .fd-explainer ul { margin: 6px 0 16px; padding-left: 22px; }
 .fd-explainer li { margin-bottom: 6px; }

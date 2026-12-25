@@ -137,7 +137,7 @@ function Body({ domain }: { domain: FormaDomain }) {
             <span className="g-label">
               <span className="g-tag g-tag--gold">{L(domain.tag)}</span>
             </span>
-            <h1 className="g-h1" style={{ marginTop: 10 }}>
+            <h1 className="g-h1 f-hero__h1">
               {L(domain.h1 ?? domain.name)}
             </h1>
             <p className="g-lead">{L(domain.lead)}</p>
@@ -160,7 +160,8 @@ function Body({ domain }: { domain: FormaDomain }) {
           </div>
           <div className="f-hero__side">
             <FundingForm groupe={groupe} />
-            <aside className="fd-aside">
+          </div>
+          <aside className="fd-band">
               <span className="g-label">{t('enbref')}</span>
               <div className="fd-facts">
                 {domain.facts.map((f) => (
@@ -170,28 +171,31 @@ function Body({ domain }: { domain: FormaDomain }) {
                   </div>
                 ))}
               </div>
-            </aside>
-          </div>
+          </aside>
         </section>
 
         {/* ENCADRÉ (ex. agence ou formation ?) */}
         {domain.callout && (
           <section className="f-section">
             <div className="f-inner fd-explainer fd-callout">
-              <span className="g-label">
-                <span className="g-tag g-tag--gold">{L(domain.callout.tag)}</span>
-              </span>
-              <h2 className="g-h2">{L(domain.callout.title)}</h2>
-              {domain.callout.paras.map((p) => (
-                <p key={p.fr}>{L(p)}</p>
-              ))}
-              <div className="f-hero__cta">
-                <FundingButton className="g-btn g-btn--primary">
-                  {mainCta} <span className="g-arrow">→</span>
-                </FundingButton>
-                <Link href={teamLink} className="g-btn g-btn--secondary">
-                  {L(domain.cta)}
-                </Link>
+              <div className="fd-explainer__head">
+                <span className="g-label">
+                  <span className="g-tag g-tag--gold">{L(domain.callout.tag)}</span>
+                </span>
+                <h2 className="g-h2">{L(domain.callout.title)}</h2>
+              </div>
+              <div className="fd-explainer__body">
+                {domain.callout.paras.map((p) => (
+                  <p key={p.fr}>{L(p)}</p>
+                ))}
+                <div className="f-hero__cta">
+                  <FundingButton className="g-btn g-btn--primary">
+                    {mainCta} <span className="g-arrow">→</span>
+                  </FundingButton>
+                  <Link href={teamLink} className="g-btn g-btn--secondary">
+                    {L(domain.cta)}
+                  </Link>
+                </div>
               </div>
             </div>
           </section>
@@ -201,23 +205,27 @@ function Body({ domain }: { domain: FormaDomain }) {
         {domain.explainer && (
           <section className="f-section--alt">
             <div className="f-inner fd-explainer">
-              <span className="g-label">
-                <span className="g-tag g-tag--gold">{L(domain.explainer.tag)}</span>
-              </span>
-              <h2 className="g-h2">{L(domain.explainer.title)}</h2>
-              {domain.explainer.paras.map((p) => (
-                <p key={p.fr}>{L(p)}</p>
-              ))}
-              {domain.explainer.bullets && (
-                <ul>
-                  {domain.explainer.bullets.map((b) => (
-                    <li key={b.fr}>{L(b)}</li>
-                  ))}
-                </ul>
-              )}
-              {domain.explainer.after?.map((p) => (
-                <p key={p.fr}>{L(p)}</p>
-              ))}
+              <div className="fd-explainer__head">
+                <span className="g-label">
+                  <span className="g-tag g-tag--gold">{L(domain.explainer.tag)}</span>
+                </span>
+                <h2 className="g-h2">{L(domain.explainer.title)}</h2>
+              </div>
+              <div className="fd-explainer__body">
+                {domain.explainer.paras.map((p) => (
+                  <p key={p.fr}>{L(p)}</p>
+                ))}
+                {domain.explainer.bullets && (
+                  <ul>
+                    {domain.explainer.bullets.map((b) => (
+                      <li key={b.fr}>{L(b)}</li>
+                    ))}
+                  </ul>
+                )}
+                {domain.explainer.after?.map((p) => (
+                  <p key={p.fr}>{L(p)}</p>
+                ))}
+              </div>
             </div>
           </section>
         )}
