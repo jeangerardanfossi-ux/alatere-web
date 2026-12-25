@@ -1,0 +1,21 @@
+/* Formulaire court « Vérifier mon financement » (composant FundingForm) :
+   pages forMa et article sur le financement. */
+.f-fin { background: var(--background); border-radius: var(--round-s); box-shadow: var(--elev-m); border-top: 4px solid var(--gold); padding: 24px; scroll-margin-top: 100px; }
+.f-fin__h { font-size: 23px; font-weight: 700; line-height: 1.2; margin: 0 0 8px; }
+.f-fin__p { font-size: 15px; line-height: 1.5; color: var(--dark-2); margin: 0 0 16px; }
+.f-fin__note { font-size: 14px; line-height: 1.45; color: var(--dark-2); margin: 0; }
+.f-fin__legal { font-size: 12.5px; line-height: 1.45; color: var(--dark-3); margin: 0; }
+.f-fin__legal a { color: inherit; text-decoration: underline; }
+.f-fin__err { color: var(--clay-dark); font-size: 13px; font-weight: 600; }
+.f-fin__ok { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--green-dark); margin: 0 0 12px; }
+.f-fin__next { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: var(--dark-2); display: flex; flex-direction: column; gap: 8px; }
+.f-fin__rdv { font-size: 14px; line-height: 1.45; color: var(--dark-2); margin: 0; }
+.f-fin__rdv a { color: var(--brand); font-weight: 600; }
+.f-fin__done { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.f-fin__done .g-btn { margin-top: 8px; }
+/* Dans un article : les styles de .g-prose ne doivent pas l'emporter. */
+.g-prose .f-fin { margin: 24px 0; border: 1px solid var(--border); border-top: 4px solid var(--gold); }
+.g-prose .f-fin p { margin: 0; }
+.g-prose .f-fin .f-fin__p { margin: 0 0 16px; }
+.g-prose .f-fin .f-fin__note, .g-prose .f-fin .f-fin__rdv { font-size: 14px; line-height: 1.45; }
+.g-prose .f-fin .f-fin__legal { font-size: 12.5px; line-height: 1.45; color: var(--dark-3); }

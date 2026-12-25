@@ -31,7 +31,11 @@ export default function DomiciliationSophiaAntipolisMougins() {
         existent : votre domicile, un centre d&rsquo;affaires dans le parc, une société de
         domiciliation en ville, ou un bail. La domiciliation à Antibes centre convient à ceux
         qui veulent une adresse professionnelle simple, des services en ville et un lieu pour
-        recevoir, sans payer le prix d&rsquo;un bureau dans la technopole.
+        recevoir, sans payer le prix d&rsquo;un bureau dans la technopole. Elle coûte de 30 à 50 €
+        HT par mois chez Alatere doMo.{' '}
+        <Link href="/alatere-domo#formules" className="g-inline">
+          Voir les formules
+        </Link>
       </p>
 
       <section>
@@ -155,12 +159,12 @@ export default function DomiciliationSophiaAntipolisMougins() {
         </p>
         <ul>
           <li>
-            <strong>Vous voulez rester à Mougins sur votre Kbis</strong> : la domiciliation à
+            <strong>Vous voulez rester à Mougins sur votre Kbis</strong>{' '}: la domiciliation à
             votre domicile est la solution la plus simple, si votre bail et votre copropriété
             l&rsquo;autorisent et si vous acceptez que votre adresse personnelle soit publique.
           </li>
           <li>
-            <strong>Vous voulez une adresse professionnelle distincte</strong> : une société de
+            <strong>Vous voulez une adresse professionnelle distincte</strong>{' '}: une société de
             domiciliation agréée vous la fournit. Antibes centre est un choix logique si vos
             clients, votre banque ou vos rendez-vous sont plutôt côté Antibes et Sophia que côté
             Cannes.
@@ -202,17 +206,17 @@ export default function DomiciliationSophiaAntipolisMougins() {
         <h2>Trois vérifications avant de signer</h2>
         <ol>
           <li>
-            <strong>L&rsquo;agrément préfectoral.</strong> Seule une société de domiciliation
+            <strong>L&rsquo;agrément préfectoral.</strong>{' '}Seule une société de domiciliation
             agréée par le préfet peut héberger votre siège social. Exercer sans agrément est
             puni de six mois d&rsquo;emprisonnement et de 7 500 € d&rsquo;amende. Demandez le
             numéro : celui d&rsquo;Alatere doMo est le 2022/12.
           </li>
           <li>
-            <strong>Le contrat écrit.</strong> Il est conclu pour trois mois au moins,
+            <strong>Le contrat écrit.</strong>{' '}Il est conclu pour trois mois au moins,
             renouvelable par tacite reconduction, et doit mentionner le numéro d&rsquo;agrément.
           </li>
           <li>
-            <strong>La gestion du courrier.</strong> Réception seule, scan ou réexpédition : la
+            <strong>La gestion du courrier.</strong>{' '}Réception seule, scan ou réexpédition : la
             formule doit correspondre à la fréquence à laquelle vous passez en ville. Le
             domiciliataire signale au greffe une entreprise qui ne relève pas son courrier
             pendant trois mois.
@@ -280,7 +284,7 @@ export default function DomiciliationSophiaAntipolisMougins() {
         <ul>
           <li>
             <Link href="/blog/creer-son-entreprise-antibes" className="g-inline">
-              Créer son entreprise à Antibes : les 6 étapes et le choix du siège social
+              Création d&rsquo;entreprise à Antibes : les étapes, les coûts et le choix du siège
             </Link>
           </li>
           <li>

@@ -22,7 +22,18 @@ serveur `app/api/contact/route.ts` exécute **3 actions** (en parallèle, best-e
 La pré-sélection du pôle est automatique quand on arrive depuis une page pôle
 (lien `/contact?pole=forma`, etc.). Pour le pôle forMa, le formulaire ajoute deux champs
 facultatifs (SIRET, nombre de personnes à former), joints au message. Le lien
-`&objet=intra` préremplit une demande de journée intra.
+`&objet=intra` préremplit une demande de journée intra ; `&theme=<domaine>` y ajoute le sujet.
+
+## Formulaire court « Vérifier mon financement »
+
+`components/grommet/FundingForm.tsx`, ancre `#financement` : page forMa, pages de domaine et
+article OPCO / FAF. Trois champs (SIRET ou SIREN, e-mail, téléphone facultatif), envoyés à la même
+route avec le sujet forMa. Sans nom saisi, la fiche Notion s'appelle « SIRET … ». La page
+immobilier affiche la variante « Rejoindre un groupe à 245 € ».
+
+Sous le bouton et après l'envoi, un lien propose un appel de 15 minutes (Calendly,
+`company.rdvForma` dans `lib/site.ts`). C'est un lien sortant : rien n'est chargé depuis Calendly.
+Son nom et sa description dans Calendly doivent rester alignés sur les textes du formulaire.
 
 ## Mise en service (3 variables d'environnement)
 

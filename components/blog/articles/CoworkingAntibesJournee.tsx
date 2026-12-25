@@ -97,7 +97,7 @@ function Fr() {
         </p>
         <ul>
           <li>
-            <strong>La grande salle à bureau partagé</strong> (jusqu&rsquo;à 5 places) fait office de
+            <strong>La grande salle à bureau partagé</strong>{' '}(jusqu&rsquo;à 5 places) fait office de
             coin appels : on s&rsquo;y installe pour téléphoner ou suivre une visio. Prenez un casque
             audio, pour vos voisins de table.
           </li>
@@ -171,9 +171,9 @@ function Fr() {
       <section>
         <h2>À qui s&rsquo;adresse le pass journée</h2>
         <p>
-          Le pass à la journée s&rsquo;adresse aux <strong>freelances de passage</strong> sur la Côte
+          Le pass à la journée s&rsquo;adresse aux <strong>freelances de passage</strong>{' '}sur la Côte
           d&rsquo;Azur, aux <strong>télétravailleurs</strong> qui veulent sortir de chez eux, aux{' '}
-          <strong>salariés en déplacement</strong> à Antibes ou à Sophia Antipolis, et à tous ceux qui
+          <strong>salariés en déplacement</strong>{' '}à Antibes ou à Sophia Antipolis, et à tous ceux qui
           ont un rendez-vous dans le coin et quelques heures à occuper utilement entre deux.
         </p>
       </section>
@@ -181,7 +181,7 @@ function Fr() {
       <section>
         <h2>Venir travailler chez Alatere coWo</h2>
         <p>
-          L&rsquo;espace est au <strong>9 boulevard Albert 1er</strong> (immeuble La Caravelle), 06600
+          L&rsquo;espace est au <strong>9 boulevard Albert 1er</strong>{' '}(immeuble La Caravelle), 06600
           Antibes, à deux pas du port Vauban et à dix minutes à pied de la gare SNCF (700 m). Le pass est sans
           engagement : la date, le poste et le paiement se choisissent en ligne, et un appel au{' '}
           <strong>{company.phoneDisplay}</strong> ou un message à{' '}
@@ -357,7 +357,7 @@ function En() {
         </p>
         <ul>
           <li>
-            <strong>The large shared-desk room</strong> (up to 5 seats) acts as a
+            <strong>The large shared-desk room</strong>{' '}(up to 5 seats) acts as a
             call corner: you settle in there to make calls or join a video meeting. Bring
             headphones, for the sake of the people at the next desks.
           </li>
@@ -431,9 +431,9 @@ function En() {
       <section>
         <h2>Who the day pass is for</h2>
         <p>
-          The day pass is aimed at <strong>freelancers passing through</strong> on the Côte
+          The day pass is aimed at <strong>freelancers passing through</strong>{' '}on the Côte
           d&rsquo;Azur, <strong>remote workers</strong> who want to get out of the house,{' '}
-          <strong>employees on a business trip</strong> in Antibes or Sophia Antipolis, and anyone who
+          <strong>employees on a business trip</strong>{' '}in Antibes or Sophia Antipolis, and anyone who
           has a meeting in the area and a few hours to put to good use in between.
         </p>
       </section>
@@ -441,7 +441,7 @@ function En() {
       <section>
         <h2>Come and work at Alatere coWo</h2>
         <p>
-          The space is at <strong>9 boulevard Albert 1er</strong> (La Caravelle building), 06600
+          The space is at <strong>9 boulevard Albert 1er</strong>{' '}(La Caravelle building), 06600
           Antibes, a stone&rsquo;s throw from Port Vauban and a ten-minute walk (700 m) from the SNCF
           train station. The pass involves no commitment: a call to <strong>{company.phoneDisplay}</strong> or a message to{' '}
           <Email className="g-inline" user="coworking" /> is enough to secure a desk for the

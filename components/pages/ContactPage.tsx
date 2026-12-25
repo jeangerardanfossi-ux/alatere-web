@@ -94,6 +94,11 @@ const TX: Dict = {
     fr: 'Je souhaite organiser une journée de formation pour mon équipe. Sujet : ',
     en: 'I would like to organise a training day for my team. Topic: ',
   },
+  theme_webmarketing: { fr: 'webmarketing', en: 'web marketing' },
+  'theme_intelligence-artificielle': { fr: 'intelligence artificielle', en: 'artificial intelligence' },
+  theme_langues: { fr: 'langues', en: 'languages' },
+  'theme_communication-digitale': { fr: 'communication digitale', en: 'digital communication' },
+  theme_immobilier: { fr: 'immobilier', en: 'real estate' },
   obj_domiciliation: {
     fr: 'Je souhaite domicilier mon entreprise au 9 boulevard Albert 1er.\n\nForme juridique : \nCréation ou transfert de siège : \nDate souhaitée : ',
     en: 'I would like to register my company at 9 Boulevard Albert 1er.\n\nLegal form: \nNew company or head-office transfer: \nPreferred start date: ',
@@ -235,6 +240,9 @@ function Body() {
 /** Valeurs admises de ?objet=, chacune avec son message prérempli (clés obj_*). */
 const OBJETS = ['domiciliation', 'dropbox', 'headquarters', 'forward', 'rappel', 'bureau', 'projet', 'intra'];
 
+/** Domaines de formation admis dans ?theme= (clés theme_*). */
+const THEMES = ['webmarketing', 'intelligence-artificielle', 'langues', 'communication-digitale', 'immobilier'];
+
 const POLE_KEYS = ['ecom', 'forma', 'domo', 'cowo', 'todo', 'autre'];
 
 function ContactForm() {
@@ -270,7 +278,12 @@ function ContactForm() {
     }
     // Formule ou demande choisie sur une page de pôle : on ne la fait pas ressaisir.
     const objet = q.get('objet');
-    if (objet && OBJETS.includes(objet)) setMessage(t(`obj_${objet}`));
+    if (objet && OBJETS.includes(objet)) {
+      // Page de domaine forMa d'où vient la demande : le sujet est déjà connu.
+      const theme = q.get('theme');
+      const themeKey = theme && THEMES.includes(theme) ? t(`theme_${theme}`) : '';
+      setMessage(t(`obj_${objet}`) + (objet === 'intra' ? themeKey : ''));
+    }
     setCallback(objet === 'rappel');
     try {
       const ref = document.referrer ? new URL(document.referrer) : null;

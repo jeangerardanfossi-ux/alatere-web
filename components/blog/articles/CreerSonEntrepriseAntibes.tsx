@@ -7,8 +7,9 @@ import Link from '@/components/grommet/LocalizedLink';
  *
  * ⚠️ AVANT PUBLICATION : vérifier que les montants et démarches cités correspondent
  * bien à la réglementation en vigueur au moment de la mise en ligne (guichet unique
- * INPI, tarifs de greffe, annonces légales). Aucun montant chiffré n'est avancé ici :
- * si vous en ajoutez, sourcez-les.
+ * INPI, tarifs de greffe, annonces légales). Les montants de la section « Combien coûte »
+ * sont ceux de 2026, relevés le 25/12/2026 sur Service-Public (fiches F37688 et A18724) :
+ * à revoir à chaque début d'année.
  */
 export default function CreerSonEntrepriseAntibes() {
   return (
@@ -16,39 +17,47 @@ export default function CreerSonEntrepriseAntibes() {
       <p>
         Créer une entreprise à Antibes suit la même procédure nationale que partout en France,
         mais deux choses se décident localement : l&rsquo;<strong>adresse de votre siège
-        social</strong> et le <strong>greffe</strong> auprès duquel votre société sera
+        social</strong> et le <strong>greffe</strong>{' '}auprès duquel votre société sera
         immatriculée. L&rsquo;adresse est la décision qui engage le plus, et c&rsquo;est aussi
         celle que la plupart des créateurs règlent en dernier, souvent dans l&rsquo;urgence,
         parce qu&rsquo;elle bloque tout le reste.
+      </p>
+      <p className="g-callout">
+        Il vous manque l&rsquo;adresse ? Alatere doMo domicilie votre siège au 9 boulevard Albert
+        1er à Antibes dès 30 € HT par mois, avec une attestation sous 24 à 48 heures une fois le
+        dossier complet.{' '}
+        <Link href="/alatere-domo#formules" className="g-inline">
+          Voir les formules
+        </Link>
       </p>
 
       <section>
         <h2>Les six étapes, dans l&rsquo;ordre réel</h2>
         <ol>
           <li>
-            <strong>Choisir la forme juridique</strong> : micro-entreprise, entreprise
+            <strong>Choisir la forme juridique</strong>{' '}: micro-entreprise, entreprise
             individuelle, EURL, SASU, SARL, SAS. Ce choix détermine votre régime social, votre
             fiscalité et la lourdeur administrative des années suivantes.
           </li>
           <li>
-            <strong>Arrêter l&rsquo;adresse du siège social.</strong> Sans adresse valide, ni
+            <strong>Arrêter l&rsquo;adresse du siège social.</strong>{' '}Sans adresse valide, ni
             statuts ni immatriculation. C&rsquo;est l&rsquo;étape détaillée plus bas.
           </li>
           <li>
-            <strong>Rédiger les statuts</strong> (pour les sociétés) : objet social, capital,
+            <strong>Rédiger les statuts</strong>{' '}(pour les sociétés) : objet social, capital,
             gérance, exercice social, répartition des parts.
           </li>
           <li>
-            <strong>Déposer le capital social</strong> sur un compte bloqué, auprès d&rsquo;une
+            <strong>Déposer le capital social</strong>{' '}sur un compte bloqué, auprès d&rsquo;une
             banque, d&rsquo;un notaire ou de la Caisse des dépôts, et récupérer l&rsquo;attestation
             de dépôt.
           </li>
           <li>
-            <strong>Publier l&rsquo;avis de constitution</strong> dans un support habilité à
+            <strong>Publier l&rsquo;avis de constitution</strong>{' '}dans un support habilité à
             recevoir les annonces légales du département.
           </li>
           <li>
-            <strong>Déposer le dossier sur le guichet unique</strong> des formalités des
+            <strong>Déposer le dossier sur le guichet unique</strong>{' '}des formalités des
             entreprises, géré par l&rsquo;INPI, qui transmet au greffe compétent. Vous recevez
             ensuite votre extrait Kbis et votre numéro SIREN.
           </li>
@@ -56,6 +65,67 @@ export default function CreerSonEntrepriseAntibes() {
         <p>
           Pour une société dont le siège est à Antibes, le dossier est instruit par le{' '}
           <strong>greffe du tribunal de commerce d&rsquo;Antibes</strong>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Combien coûte la création d&rsquo;une société ?</h2>
+        <p>
+          Les frais obligatoires sont les mêmes à Antibes que dans le reste de la France
+          métropolitaine. Voici les montants de 2026 publiés par Service-Public.
+        </p>
+        <div style={{ overflowX: 'auto' }}>
+          <table>
+            <thead>
+              <tr>
+                <th>Forme</th>
+                <th>Annonce légale (HT)</th>
+                <th>Immatriculation</th>
+                <th>Bénéficiaires effectifs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>EURL</td><td>124 €</td><td>33,83 €</td><td>19,33 €</td></tr>
+              <tr><td>SASU</td><td>142 €</td><td>33,83 €</td><td>19,33 €</td></tr>
+              <tr><td>SARL</td><td>148 €</td><td>33,83 €</td><td>19,33 €</td></tr>
+              <tr><td>SAS</td><td>199 €</td><td>33,83 €</td><td>19,33 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Ces montants valent pour une activité commerciale ; une activité artisanale ajoute des
+          frais propres. S&rsquo;y ajoutent, si vous y faites appel, les honoraires d&rsquo;un
+          avocat ou d&rsquo;un expert-comptable pour les statuts, et le coût de votre adresse. Un
+          micro-entrepreneur ne publie pas d&rsquo;annonce légale et ne paie pas son
+          immatriculation au registre du commerce.
+        </p>
+        <p className="g-updated">
+          Sources :{' '}
+          <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F37688" target="_blank" rel="noopener noreferrer" className="g-inline">
+            coût des formalités de création
+          </a>{' '}
+          et{' '}
+          <a href="https://entreprendre.service-public.gouv.fr/actualites/A18724" target="_blank" rel="noopener noreferrer" className="g-inline">
+            tarifs 2026 des annonces légales
+          </a>
+          , Service-Public.
+        </p>
+      </section>
+
+      <section>
+        <h2>Où faire ses formalités à Antibes et Juan-les-Pins ?</h2>
+        <p>
+          Le dépôt se fait en ligne, sur le guichet unique de l&rsquo;INPI : vous n&rsquo;avez pas à
+          vous déplacer. Juan-les-Pins fait partie de la commune d&rsquo;Antibes, les démarches et
+          le greffe sont donc les mêmes.
+        </p>
+        <p>
+          Le greffe du tribunal de commerce d&rsquo;Antibes se trouve 60 bis, 2e Avenue, 06600
+          Antibes (téléphone 04 93 34 10 14, selon l&rsquo;
+          <a href="https://www.justice.gouv.fr/annuaire/fiche/tribunal-de-commerce-d-antibes" target="_blank" rel="noopener noreferrer" className="g-inline">
+            annuaire du ministère de la Justice
+          </a>
+          ).
         </p>
       </section>
 
@@ -75,6 +145,16 @@ export default function CreerSonEntrepriseAntibes() {
           personnelle soit publique : elle apparaîtra sur votre Kbis, consultable par n&rsquo;
           importe qui. Si vous recevez du public ou des livraisons, cette solution atteint vite
           ses limites.
+        </p>
+        <p>
+          Si vous êtes locataire, prévenez votre bailleur par lettre recommandée ; en copropriété,
+          prévenez le syndic. Depuis le 25 août 2025, un dirigeant de société peut demander que son
+          adresse personnelle soit masquée au registre. Cette protection ne couvre pas le siège : si
+          la société est domiciliée chez vous, l&rsquo;adresse reste visible (
+          <a href="https://www.infogreffe.fr/occultation-de-l-adresse-du-dirigeant-au-RCS" target="_blank" rel="noopener noreferrer" className="g-inline">
+            Infogreffe
+          </a>
+          ).
         </p>
 
         <h3>Prendre un bail commercial</h3>
@@ -98,7 +178,7 @@ export default function CreerSonEntrepriseAntibes() {
           l&rsquo;option la plus souple pour une création : quelques dizaines d&rsquo;euros par
           mois, sans engagement long, et vous changez de formule si votre situation évolue. Attention, il
           s&rsquo;agit d&rsquo;une activité réglementée : seule une société{' '}
-          <strong>agréée par la préfecture</strong> peut délivrer une attestation acceptée par le
+          <strong>agréée par la préfecture</strong>{' '}peut délivrer une attestation acceptée par le
           greffe.
         </p>
         <p>
@@ -115,19 +195,19 @@ export default function CreerSonEntrepriseAntibes() {
         <h2>Ce que le greffe vérifie sur votre adresse</h2>
         <ul>
           <li>
-            Que l&rsquo;adresse est <strong>justifiée</strong> : bail, titre de propriété, contrat
+            Que l&rsquo;adresse est <strong>justifiée</strong>{' '}: bail, titre de propriété, contrat
             de domiciliation ou attestation d&rsquo;hébergement.
           </li>
           <li>
-            Que le domiciliataire, le cas échéant, est <strong>agréé par la préfecture</strong> et
+            Que le domiciliataire, le cas échéant, est <strong>agréé par la préfecture</strong>{' '}et
             que son agrément est en cours de validité.
           </li>
           <li>
-            Que le <strong>contrat de domiciliation</strong> couvre une durée minimale de trois
+            Que le <strong>contrat de domiciliation</strong>{' '}couvre une durée minimale de trois
             mois, renouvelable par tacite reconduction.
           </li>
           <li>
-            Que l&rsquo;adresse relève bien du <strong>ressort du greffe</strong> saisi.
+            Que l&rsquo;adresse relève bien du <strong>ressort du greffe</strong>{' '}saisi.
           </li>
         </ul>
         <p>
@@ -143,17 +223,17 @@ export default function CreerSonEntrepriseAntibes() {
         </p>
         <ul>
           <li>
-            <strong>Antibes centre</strong> : une adresse que vos clients locaux situent
+            <strong>Antibes centre</strong>{' '}: une adresse que vos clients locaux situent
             immédiatement, à proximité des banques, des administrations et du port. Le greffe
             compétent est celui d&rsquo;Antibes.
           </li>
           <li>
-            <strong>Sophia Antipolis</strong> : le signal « technopole », pertinent pour une
+            <strong>Sophia Antipolis</strong>{' '}: le signal « technopole », pertinent pour une
             activité tech ou pour lever des fonds, moins pour un artisan ou un commerce de
             proximité.
           </li>
           <li>
-            <strong>Cannes, Grasse, Nice</strong> : une adresse hors du ressort d&rsquo;Antibes
+            <strong>Cannes, Grasse, Nice</strong>{' '}: une adresse hors du ressort d&rsquo;Antibes
             change le greffe compétent, ce qui n&rsquo;a aucune incidence sur vos droits mais
             change vos interlocuteurs.
           </li>
@@ -251,12 +331,17 @@ export default function CreerSonEntrepriseAntibes() {
           </li>
           <li>
             <Link href="/blog/domicilier-entreprise-antibes" className="g-inline">
-              Domicilier son entreprise à Antibes : les étapes
+              Domicilier son entreprise à Antibes : les étapes, les pièces et les prix
             </Link>
           </li>
           <li>
             <Link href="/blog/domiciliation-ou-bureau-antibes" className="g-inline">
               Domiciliation ou bureau : comment choisir
+            </Link>
+          </li>
+          <li>
+            <Link href="/blog/domiciliation-sophia-antipolis-mougins" className="g-inline">
+              Créer à Sophia Antipolis ou à Mougins : les options pour le siège
             </Link>
           </li>
         </ul>

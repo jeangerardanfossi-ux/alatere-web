@@ -40,7 +40,7 @@ function Fr() {
         <p>
           Une agence prend tout en charge : maquette, rédaction, développement, mise en ligne. Pour
           un site vitrine, la médiane observée en France est de <strong>3 500 €</strong>, et la
-          plupart des projets se situent <strong>entre 2 000 € et 8 000 €</strong> (
+          plupart des projets se situent <strong>entre 2 000 € et 8 000 €</strong>{' '}(
           <a className="g-inline" href={FABRIQUE_DU_NET} target="_blank" rel="noopener noreferrer">
             baromètre La Fabrique du Net, juillet 2026
           </a>
@@ -117,23 +117,23 @@ function Fr() {
         <h2>Ce que l&rsquo;IA fait très bien</h2>
         <ul>
           <li>
-            <strong>La structure</strong> : elle propose les pages utiles (accueil, services, à
+            <strong>La structure</strong>{' '}: elle propose les pages utiles (accueil, services, à
             propos, contact) et un menu cohérent.
           </li>
           <li>
-            <strong>Le premier jet des textes</strong> : à partir de quelques lignes sur votre
+            <strong>Le premier jet des textes</strong>{' '}: à partir de quelques lignes sur votre
             activité, elle rédige une base que vous n&rsquo;avez plus qu&rsquo;à corriger.
           </li>
           <li>
-            <strong>La mise en page</strong> : les modèles générés sont propres, lisibles sur mobile
+            <strong>La mise en page</strong>{' '}: les modèles générés sont propres, lisibles sur mobile
             et modifiables sans coder.
           </li>
           <li>
-            <strong>Les visuels</strong> : elle suggère des images libres de droits ou en génère, en
+            <strong>Les visuels</strong>{' '}: elle suggère des images libres de droits ou en génère, en
             attendant vos propres photos.
           </li>
           <li>
-            <strong>Le gain de temps</strong> : ce qui prenait des semaines se fait en un
+            <strong>Le gain de temps</strong>{' '}: ce qui prenait des semaines se fait en un
             après-midi.
           </li>
         </ul>
@@ -198,10 +198,10 @@ function Fr() {
 
         <h3>4. Les obligations légales</h3>
         <p>
-          Tout site professionnel doit afficher des <strong>mentions légales</strong> (identité de
+          Tout site professionnel doit afficher des <strong>mentions légales</strong>{' '}(identité de
           l&rsquo;entreprise, SIRET, hébergeur), exigées par la loi pour la confiance dans
           l&rsquo;économie numérique. S&rsquo;il dépose des cookies de mesure d&rsquo;audience ou de
-          publicité, il doit recueillir le <strong>consentement</strong> des visiteurs, selon les
+          publicité, il doit recueillir le <strong>consentement</strong>{' '}des visiteurs, selon les
           règles de la CNIL. Un formulaire de contact implique enfin une politique de
           confidentialité conforme au RGPD. Les assistants IA les oublient souvent.
         </p>
@@ -294,7 +294,7 @@ function Fr() {
         <p>
           Une PWA, ou <strong>application web progressive</strong>, est un site internet qui se
           comporte comme une application mobile. Vous l&rsquo;ouvrez dans votre navigateur, puis
-          vous pouvez l&rsquo;<strong>installer sur l&rsquo;écran d&rsquo;accueil</strong> de votre
+          vous pouvez l&rsquo;<strong>installer sur l&rsquo;écran d&rsquo;accueil</strong>{' '}de votre
           téléphone ou de votre ordinateur : elle apparaît alors avec sa propre icône et
           s&rsquo;ouvre en plein écran, sans barre d&rsquo;adresse, comme une application classique.
         </p>
@@ -304,19 +304,19 @@ function Fr() {
         </p>
         <ul>
           <li>
-            <strong>pas de boutique d&rsquo;applications</strong> : pas de validation par Apple ou
+            <strong>pas de boutique d&rsquo;applications</strong>{' '}: pas de validation par Apple ou
             Google, pas de commission, pas de compte développeur à payer ;
           </li>
           <li>
-            <strong>un seul développement</strong> : la même application fonctionne sur iPhone,
+            <strong>un seul développement</strong>{' '}: la même application fonctionne sur iPhone,
             Android et ordinateur ;
           </li>
           <li>
-            <strong>des mises à jour immédiates</strong> : une modification est en ligne pour tout
+            <strong>des mises à jour immédiates</strong>{' '}: une modification est en ligne pour tout
             le monde, sans que l&rsquo;utilisateur ait à mettre à jour quoi que ce soit ;
           </li>
           <li>
-            <strong>trouvable sur Google</strong> : comme c&rsquo;est un site, chacune de ses pages
+            <strong>trouvable sur Google</strong>{' '}: comme c&rsquo;est un site, chacune de ses pages
             peut être référencée, ce qu&rsquo;une application classique ne permet pas.
           </li>
         </ul>
@@ -401,12 +401,12 @@ function Fr() {
           </li>
           <li>
             <Link href="/blog/creer-son-entreprise-antibes" className="g-inline">
-              Créer son entreprise à Antibes : les 6 étapes
+              Création d&rsquo;entreprise à Antibes : les étapes et les coûts
             </Link>
           </li>
           <li>
             <Link href="/blog/financer-formation-opco-faf" className="g-inline">
-              Financer sa formation professionnelle : OPCO et FAF expliqués
+              Financement de formation : OPCO ou FAF, qui paie et comment faire la demande
             </Link>
           </li>
         </ul>
@@ -436,7 +436,7 @@ function En() {
         <p>
           An agency handles everything: design, copywriting, development and launch. For a brochure
           website, the median price in France is <strong>€3,500</strong>, and most projects fall{' '}
-          <strong>between €2,000 and €8,000</strong> (
+          <strong>between €2,000 and €8,000</strong>{' '}(
           <a className="g-inline" href={FABRIQUE_DU_NET} target="_blank" rel="noopener noreferrer" hrefLang="fr">
             La Fabrique du Net price survey, July 2026
           </a>
@@ -585,7 +585,7 @@ function En() {
 
         <h3>4. Legal requirements in France</h3>
         <p>
-          Every business website in France must display a <strong>legal notice</strong> (company
+          Every business website in France must display a <strong>legal notice</strong>{' '}(company
           details, SIRET number, web host), as required by the French law on confidence in the
           digital economy (LCEN). If it sets audience-measurement or advertising cookies, it must
           obtain visitors’ <strong>consent</strong>, under the rules of the CNIL, the French data
@@ -670,7 +670,7 @@ function En() {
         <p>
           A PWA, or <strong>progressive web app</strong>, is a website that behaves like a mobile
           app. You open it in your browser, then you can <strong>install it on the home
-          screen</strong> of your phone or computer: it then gets its own icon and opens full
+          screen</strong>{' '}of your phone or computer: it then gets its own icon and opens full
           screen, with no address bar, just like a regular app.
         </p>
         <p>For a small business, the difference with an App Store app is huge:</p>

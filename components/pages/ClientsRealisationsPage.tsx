@@ -95,8 +95,8 @@ const POLES: PoleDef[] = [
     tag: { fr: 'Formation professionnelle · Qualiopi', en: 'Professional training · Qualiopi' },
     anchorTag: { fr: 'Formation · Qualiopi', en: 'Training · Qualiopi' },
     baseline: {
-      fr: `Organisme certifié Qualiopi depuis ${company.qualiopiSince} (n° ${company.formationNumber}). Groupes de 1 à 8, à Antibes ou à distance, financement OPCO / FAF.`,
-      en: `Qualiopi-certified provider since ${company.qualiopiSince} (no. ${company.formationNumber}). Groups of 1 to 8, in Antibes or remote, OPCO / FAF funding.`,
+      fr: `Organisme certifié Qualiopi depuis ${company.qualiopiSince} (n° ${company.formationNumber}). Groupes de 1 à 6, à Antibes ou à distance, financement OPCO / FAF.`,
+      en: `Qualiopi-certified provider since ${company.qualiopiSince} (no. ${company.formationNumber}). Groups of 1 to 6, in Antibes or remote, OPCO / FAF funding.`,
     },
     href: '/alatere-forma',
     linkLabel: { fr: 'Les formations professionnelles', en: 'Professional training courses' },
@@ -115,8 +115,8 @@ const POLES: PoleDef[] = [
     ctaSecondaryHref: '/contact?pole=forma',
     convTitle: { fr: 'Former mes équipes', en: 'Train my team' },
     convLine: {
-      fr: 'Groupes de 1 à 8, prise en charge OPCO ou FAF.',
-      en: 'Groups of 1 to 8, OPCO or FAF funding.',
+      fr: 'Groupes de 1 à 6, prise en charge OPCO ou FAF.',
+      en: 'Groups of 1 to 6, OPCO or FAF funding.',
     },
   },
   {

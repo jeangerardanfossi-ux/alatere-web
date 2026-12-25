@@ -13,9 +13,21 @@ function Fr() {
   return (
     <>
       <p>
-        La <strong>domiciliation d&rsquo;entreprise</strong> consiste à attribuer à votre société
-        une adresse de <strong>siège social</strong>, distincte de votre domicile personnel. Voici les étapes, les pièces à fournir et nos
-        tarifs à Antibes.
+        La <strong>domiciliation d&rsquo;entreprise</strong>{' '}consiste à attribuer à votre société
+        une adresse de <strong>siège social</strong>, distincte de votre domicile personnel. À Antibes, elle coûte 30 € HT par mois chez Alatere
+        doMo, et l&rsquo;attestation est émise sous 24 à 48 heures une fois le dossier complet. Voici
+        les étapes, les pièces à fournir et le détail des tarifs.
+      </p>
+      <p className="g-callout">
+        Vous avez déjà choisi ?{' '}
+        <Link className="g-inline" href="/contact?pole=domo&objet=domiciliation">
+          Demander ma domiciliation
+        </Link>
+        , ou{' '}
+        <Link className="g-inline" href="/alatere-domo#formules">
+          comparer les trois formules
+        </Link>
+        .
       </p>
 
       <section>
@@ -46,6 +58,28 @@ function Fr() {
       </section>
 
       <section>
+        <h2>Chez soi ou dans une société de domiciliation ?</h2>
+        <p>
+          Le dirigeant peut installer le siège à son domicile si son bail et son règlement de
+          copropriété ne l&rsquo;interdisent pas. Un locataire doit prévenir son bailleur par lettre
+          recommandée, un copropriétaire son syndic (
+          <a className="g-inline" href="https://entreprendre.service-public.gouv.fr/vosdroits/F37412" target="_blank" rel="noopener noreferrer">
+            Service-Public
+          </a>
+          ).
+        </p>
+        <p>
+          Depuis le 25 août 2025, un dirigeant peut demander que son adresse personnelle soit
+          masquée au registre du commerce. L&rsquo;adresse du siège, elle, reste publique (
+          <a className="g-inline" href="https://www.infogreffe.fr/occultation-de-l-adresse-du-dirigeant-au-RCS" target="_blank" rel="noopener noreferrer">
+            Infogreffe
+          </a>
+          ) : si le siège est chez vous, votre adresse le reste aussi. Une société de domiciliation
+          évite ce cas.
+        </p>
+      </section>
+
+      <section>
         <h2>Les étapes pour domicilier son entreprise</h2>
         <ol>
           <li>Choisir une société de domiciliation <strong>agréée préfecture</strong>.</li>
@@ -53,12 +87,12 @@ function Fr() {
           <li>Transmettre les <strong>pièces justificatives</strong> demandées.</li>
           <li>Recevoir votre <strong>attestation de domiciliation</strong>.</li>
           <li>
-            Déclarer l&rsquo;adresse au <strong>greffe</strong> (lors de la création ou du transfert
+            Déclarer l&rsquo;adresse au <strong>greffe</strong>{' '}(lors de la création ou du transfert
             de siège).
           </li>
         </ol>
         <p>
-          Chez Alatere doMo, l&rsquo;attestation est émise <strong>sous 24 à 48 heures</strong> une
+          Chez Alatere doMo, l&rsquo;attestation est émise <strong>sous 24 à 48 heures</strong>{' '}une
           fois le dossier complet.
         </p>
       </section>
@@ -75,19 +109,36 @@ function Fr() {
       </section>
 
       <section>
+        <h2>Vos obligations une fois domicilié</h2>
+        <ul>
+          <li>Nous signaler tout changement : activité, forme juridique, dirigeant, domicile personnel.</li>
+          <li>Nous donner mandat pour recevoir les notifications en votre nom.</li>
+          <li>Relever votre courrier régulièrement, ou choisir la formule avec réexpédition.</li>
+        </ul>
+        <p>
+          Les deux premières figurent dans la{' '}
+          <a className="g-inline" href="https://bpifrance-creation.fr/encyclopedie/locaux-lentreprise/quels-locaux-jeune-entreprise/domiciliation-collective" target="_blank" rel="noopener noreferrer">
+            réglementation de la domiciliation (Bpifrance Création)
+          </a>
+          . Avant de signer avec un prestataire, demandez aussi son numéro d&rsquo;agrément : le
+          nôtre est le 2022/12, du 20 septembre 2022.
+        </p>
+      </section>
+
+      <section>
         <h2>Combien coûte une domiciliation à Antibes ?</h2>
         <p>Nos tarifs chez Alatere doMo :</p>
         <ul>
           <li>
-            <strong>Offre Dropbox (25 € HT / mois)</strong> : boîte aux lettres (réception et
+            <strong>Offre Dropbox (25 € HT / mois)</strong>{' '}: boîte aux lettres (réception et
             stockage du courrier), sans utilisation comme siège social ;
           </li>
           <li>
-            <strong>Offre Headquarters (30 € HT / mois)</strong> : adresse de siège social +
+            <strong>Offre Headquarters (30 € HT / mois)</strong>{' '}: adresse de siège social +
             réception du courrier ;
           </li>
           <li>
-            <strong>Offre Forward (50 € HT / mois)</strong> : numérisation et réexpédition incluses ;
+            <strong>Offre Forward (50 € HT / mois)</strong>{' '}: numérisation et réexpédition incluses ;
           </li>
           <li>
             <strong>Frais de dossier (50 € HT)</strong>, une seule fois, à l&rsquo;ouverture du dossier.
@@ -107,7 +158,7 @@ function Fr() {
         <h2>Domiciliation et transfert de siège social</h2>
         <p>
           Vous avez déjà une entreprise ? La domiciliation s&rsquo;accompagne d&rsquo;un{' '}
-          <strong>transfert de siège</strong> : nous vous aidons pour les formalités auprès du greffe
+          <strong>transfert de siège</strong>{' '}: nous vous aidons pour les formalités auprès du greffe
           et la mise à jour de vos statuts. L&rsquo;adresse est utilisable dès l&rsquo;attestation
           émise.
         </p>
@@ -179,8 +230,20 @@ function En() {
     <>
       <p>
         <strong>Company address registration (domiciliation)</strong> means giving your company a{' '}
-        <strong>registered office</strong> address, separate from your personal home. Here are the steps, the documents
-        to provide and our prices in Antibes.
+        <strong>registered office</strong>{' '}address, separate from your personal home. In Antibes, it costs €30 excl. VAT per month at Alatere
+        doMo, and the certificate is issued within 24 to 48 hours once the file is complete. Here
+        are the steps, the documents to provide and the detailed prices.
+      </p>
+      <p className="g-callout">
+        Already decided?{' '}
+        <Link className="g-inline" href="/contact?pole=domo&objet=domiciliation">
+          Request my business address
+        </Link>
+        , or{' '}
+        <Link className="g-inline" href="/alatere-domo#formules">
+          compare the three plans
+        </Link>
+        .
       </p>
 
       <section>
@@ -188,7 +251,7 @@ function En() {
         <p>
           Registering a company&rsquo;s address means giving it an official administrative and tax
           address. This address appears on the Kbis, invoices and legal documents. The service is
-          regulated: only a <strong>business-address company approved by the préfecture</strong> can
+          regulated: only a <strong>business-address company approved by the préfecture</strong>{' '}can
           issue a <strong>business-address certificate</strong>, required by the commercial court
           registry and the RCS.
         </p>
@@ -207,22 +270,44 @@ function En() {
       </section>
 
       <section>
+        <h2>At home or with a business-address company?</h2>
+        <p>
+          A director can set the registered office at home if the lease and the co-ownership rules do
+          not forbid it. A tenant must notify the landlord by registered letter, a co-owner the
+          building manager (
+          <a className="g-inline" href="https://entreprendre.service-public.gouv.fr/vosdroits/F37412?lang=en" target="_blank" rel="noopener noreferrer">
+            Service-Public
+          </a>
+          ).
+        </p>
+        <p>
+          Since 25 August 2025, a director can ask for their personal address to be hidden in the
+          trade register. The registered office address stays public (
+          <a className="g-inline" href="https://www.infogreffe.fr/occultation-de-l-adresse-du-dirigeant-au-RCS" target="_blank" rel="noopener noreferrer">
+            Infogreffe
+          </a>
+          ): if the office is at your home, so does your address. A business-address company avoids
+          this.
+        </p>
+      </section>
+
+      <section>
         <h2>The steps to register your company&rsquo;s address</h2>
         <ol>
           <li>Choose a <strong>préfecture-approved</strong> business-address company.</li>
           <li>
-            Sign the <strong>business-address agreement</strong> (3 months minimum, renewable).
+            Sign the <strong>business-address agreement</strong>{' '}(3 months minimum, renewable).
           </li>
           <li>Submit the <strong>supporting documents</strong> requested.</li>
           <li>Receive your <strong>business-address certificate</strong>.</li>
           <li>
-            Declare the address to the <strong>commercial court registry</strong> (when setting up or
+            Declare the address to the <strong>commercial court registry</strong>{' '}(when setting up or
             transferring the head office).
           </li>
         </ol>
         <p>
           At Alatere doMo, the certificate is issued{' '}
-          <strong>within 24 to 48 hours</strong> once the file is complete.
+          <strong>within 24 to 48 hours</strong>{' '}once the file is complete.
         </p>
       </section>
 
@@ -235,6 +320,23 @@ function En() {
           <li>Bank details (RIB) for the direct-debit mandate.</li>
         </ul>
         <p>The exact list may vary with the legal form and your situation.</p>
+      </section>
+
+      <section>
+        <h2>Your obligations once registered</h2>
+        <ul>
+          <li>Tell us about any change: activity, legal form, director, personal address.</li>
+          <li>Authorise us to receive notifications on your behalf.</li>
+          <li>Collect your mail regularly, or choose the plan with forwarding.</li>
+        </ul>
+        <p>
+          The first two come from the{' '}
+          <a className="g-inline" href="https://bpifrance-creation.fr/encyclopedie/locaux-lentreprise/quels-locaux-jeune-entreprise/domiciliation-collective" target="_blank" rel="noopener noreferrer">
+            rules on business addresses (Bpifrance Création, in French)
+          </a>
+          . Before signing with a provider, also ask for its approval number: ours is 2022/12, dated
+          20 September 2022.
+        </p>
       </section>
 
       <section>

@@ -42,11 +42,11 @@ export default function LouerBureauAntibesBail() {
             un <strong>dépôt de garantie</strong>, d&rsquo;un à trois mois de loyer ;
           </li>
           <li>
-            des <strong>honoraires d&rsquo;agence</strong> à la charge du locataire ;
+            des <strong>honoraires d&rsquo;agence</strong>{' '}à la charge du locataire ;
           </li>
           <li>
             des <strong>charges locatives</strong> et, très souvent, la{' '}
-            <strong>taxe foncière</strong> refacturée au locataire ;
+            <strong>taxe foncière</strong>{' '}refacturée au locataire ;
           </li>
           <li>
             l&rsquo;électricité, internet, l&rsquo;assurance, le ménage et le mobilier, que vous

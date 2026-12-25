@@ -32,6 +32,8 @@ export type FormaDomain = {
   h1?: Bi;
   /** Bloc éditorial affiché après le hero. */
   explainer?: FormaExplainer;
+  /** Bouton « former mon équipe » propre au domaine. */
+  cta: Bi;
   /** Encadré placé entre le hero et le bloc éditorial. */
   callout?: FormaCallout;
   /** Si présent : programmes par thème, à la place de la liste simple. */
@@ -59,6 +61,7 @@ const CAT = 'https://alatere-web.catalogueformpro.com';
 export const FORMA_DOMAINS: FormaDomain[] = [
   {
     slug: 'webmarketing',
+    cta: { fr: "Former mon équipe au webmarketing", en: "Train my team in web marketing" },
     icon: 'bar-chart-3',
     metaTitle: {
       fr: "Formation SEO à Antibes, plutôt qu'une agence | Alatere forMa",
@@ -100,7 +103,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
     facts: [
       { fr: '11 programmes au catalogue', en: '11 programs in the catalog' },
       { fr: 'Présentiel à Antibes, en intra ou en format mixte', en: 'In person in Antibes, in-house or blended' },
-      { fr: 'Individuel ou petit groupe (1 à 8)', en: 'One-to-one or small group (1–8)' },
+      { fr: 'Individuel ou petit groupe (1 à 6)', en: 'One-to-one or small group (1–6)' },
       { fr: 'Finançable OPCO ou FAF', en: 'OPCO or FAF funding' },
       { fr: 'Exercices sur votre propre site', en: 'Exercises on your own website' },
     ],
@@ -188,6 +191,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
 
   {
     slug: 'intelligence-artificielle',
+    cta: { fr: "Former mon équipe à l'IA", en: "Train my team in AI" },
     icon: 'sparkles',
     metaTitle: {
       fr: 'Formation IA à Antibes : ChatGPT, Claude, Copilot | Alatere forMa',
@@ -290,6 +294,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
 
   {
     slug: 'langues',
+    cta: { fr: "Former mon équipe en langues", en: "Language training for my team" },
     icon: 'languages',
     metaTitle: {
       fr: 'Formation anglais professionnel à Antibes | Alatere forMa',
@@ -306,7 +311,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
     facts: [
       { fr: '6 programmes au catalogue', en: '6 programs in the catalog' },
       { fr: 'Test de positionnement initial', en: 'Initial placement test' },
-      { fr: 'Individuel ou petit groupe (1 à 8)', en: 'One-to-one or small group (1–8)' },
+      { fr: 'Individuel ou petit groupe (1 à 6)', en: 'One-to-one or small group (1–6)' },
       { fr: 'Finançable OPCO ou FAF', en: 'OPCO or FAF funding' },
       { fr: 'Présentiel à Antibes ou en visio', en: 'In person in Antibes or video' },
     ],
@@ -345,6 +350,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
 
   {
     slug: 'communication-digitale',
+    cta: { fr: "Former mon équipe à la communication", en: "Train my team in communication" },
     icon: 'megaphone',
     metaTitle: {
       fr: 'Formation communication digitale à Antibes | Alatere forMa',
@@ -365,7 +371,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
     facts: [
       { fr: '10 programmes au catalogue', en: '10 programs in the catalog' },
       { fr: 'Présentiel à Antibes, en intra ou en format mixte', en: 'In person in Antibes, in-house or blended' },
-      { fr: 'Individuel ou petit groupe (1 à 8)', en: 'One-to-one or small group (1–8)' },
+      { fr: 'Individuel ou petit groupe (1 à 6)', en: 'One-to-one or small group (1–6)' },
       { fr: 'Finançable OPCO ou FAF', en: 'OPCO or FAF funding' },
       { fr: 'Travail sur vos propres réseaux', en: 'Work on your own channels' },
     ],
@@ -440,6 +446,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
 
   {
     slug: 'immobilier',
+    cta: { fr: "Former les salariés de mon agence", en: "Train my agency's employees" },
     icon: 'building-2',
     metaTitle: {
       fr: 'Formation loi ALUR et droit immobilier à Antibes | Alatere forMa',
@@ -695,8 +702,8 @@ export const FORMA_FAQ: Record<string, { q: Bi; a: Bi }[]> = {
         en: 'How is my starting level determined?',
       },
       a: {
-        fr: "Par un test de positionnement initial. Aucun niveau minimum n'est imposé : le rythme et le contenu sont adaptés à votre niveau et à vos objectifs, en individuel ou en petit groupe (1 à 8).",
-        en: 'Through an initial placement test. No minimum level is required: the pace and content are adapted to your level and goals, one-to-one or in a small group (1–8).',
+        fr: "Par un test de positionnement initial. Aucun niveau minimum n'est imposé : le rythme et le contenu sont adaptés à votre niveau et à vos objectifs, en individuel ou en petit groupe (1 à 6).",
+        en: 'Through an initial placement test. No minimum level is required: the pace and content are adapted to your level and goals, one-to-one or in a small group (1–6).',
       },
     },
     {

@@ -6,6 +6,7 @@ import Link from '@/components/grommet/LocalizedLink';
 import { LangProvider, useLang, useT, type Dict } from '@/components/grommet/lang';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
+import FundingForm, { FundingButton } from '@/components/grommet/FundingForm';
 import { Icon } from '@/components/grommet/icons';
 import { ImgIcon } from '@/components/grommet/ImgIcon';
 
@@ -34,7 +35,6 @@ const TX: Dict = {
   bc_forma: { fr: 'Alatere forMa', en: 'Alatere forMa' },
 
   hero_cta1: { fr: 'Voir les programmes au catalogue', en: 'View the programs in the catalog' },
-  hero_cta2: { fr: 'Demander un devis', en: 'Request a quote' },
   enbref: { fr: 'En bref', en: 'In brief' },
 
   comp_tag: { fr: 'Compétences', en: 'Skills' },
@@ -85,12 +85,8 @@ const TX: Dict = {
     fr: 'Comment fonctionne le financement OPCO et FAF',
     en: 'How OPCO and FAF funding works',
   },
-  cta_b1: { fr: 'Demander un devis', en: 'Request a quote' },
 
-  fin_line: {
-    fr: 'Vous ne savez pas si votre OPCO ou votre FAF prendra la formation en charge ? Donnez-nous votre numéro SIRET, nous vérifions sous 48 heures.',
-    en: 'Not sure whether your OPCO or FAF will fund the training? Give us your SIRET number and we will check within 48 hours.',
-  },
+  groupe_link: { fr: 'Rejoindre un groupe à 245 €', en: 'Join a group at €245' },
   fin_link: { fr: 'Vérifier mon financement', en: 'Check my funding' },
   tel_line: { fr: 'Ou appelez-nous au ', en: 'Or call us on ' },
   cta_cat: {
@@ -118,6 +114,10 @@ function Body({ domain }: { domain: FormaDomain }) {
   const { lang } = useLang();
   const L = (b: Bi) => b[lang];
   const faqs = FORMA_FAQ[domain.slug] ?? [];
+  // Immobilier : les agents indépendants s'inscrivent à un groupe (245 € par personne).
+  const groupe = domain.slug === 'immobilier';
+  const mainCta = t(groupe ? 'groupe_link' : 'fin_link');
+  const teamLink = `/contact?pole=forma&objet=intra&theme=${domain.slug}`;
 
   return (
     <>
@@ -142,39 +142,36 @@ function Body({ domain }: { domain: FormaDomain }) {
             </h1>
             <p className="g-lead">{L(domain.lead)}</p>
             <div className="f-hero__cta">
-              <Link href="/contact?pole=forma" className="g-btn g-btn--primary g-btn--lg">
-                {t('hero_cta2')} <span className="g-arrow">→</span>
+              <FundingButton className="g-btn g-btn--primary g-btn--lg f-only-stack">
+                {mainCta} <span className="g-arrow">→</span>
+              </FundingButton>
+              <Link href={teamLink} className="g-btn g-btn--secondary g-btn--lg">
+                {L(domain.cta)} <span className="g-arrow">→</span>
               </Link>
-              <a
-                href={CATALOG}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="g-btn g-btn--secondary g-btn--lg"
-              >
-                {t('hero_cta1')} <span className="g-arrow">↗</span>
-              </a>
             </div>
             <p className="f-hero__fin">
-              {t('fin_line')}{' '}
-              <Link href="/contact?pole=forma&objet=financement">
-                {t('fin_link')} <span className="g-arrow">→</span>
-              </Link>
-              <br />
               {t('tel_line')}
               <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phoneDisplay}</a>
+              <br />
+              <a href={CATALOG} target="_blank" rel="noopener noreferrer">
+                {t('hero_cta1')} ↗
+              </a>
             </p>
           </div>
-          <aside className="fd-aside">
-            <span className="g-label">{t('enbref')}</span>
-            <div className="fd-facts">
-              {domain.facts.map((f) => (
-                <div className="fd-fact" key={f.fr}>
-                  <Icon name="info" />
-                  <span>{L(f)}</span>
-                </div>
-              ))}
-            </div>
-          </aside>
+          <div className="f-hero__side">
+            <FundingForm groupe={groupe} />
+            <aside className="fd-aside">
+              <span className="g-label">{t('enbref')}</span>
+              <div className="fd-facts">
+                {domain.facts.map((f) => (
+                  <div className="fd-fact" key={f.fr}>
+                    <Icon name="info" />
+                    <span>{L(f)}</span>
+                  </div>
+                ))}
+              </div>
+            </aside>
+          </div>
         </section>
 
         {/* ENCADRÉ (ex. agence ou formation ?) */}
@@ -189,11 +186,11 @@ function Body({ domain }: { domain: FormaDomain }) {
                 <p key={p.fr}>{L(p)}</p>
               ))}
               <div className="f-hero__cta">
-                <Link href="/contact?pole=forma" className="g-btn g-btn--primary">
-                  {t('hero_cta2')} <span className="g-arrow">→</span>
-                </Link>
-                <Link href="/contact?pole=forma&objet=financement" className="g-btn g-btn--secondary">
-                  {t('fin_link')}
+                <FundingButton className="g-btn g-btn--primary">
+                  {mainCta} <span className="g-arrow">→</span>
+                </FundingButton>
+                <Link href={teamLink} className="g-btn g-btn--secondary">
+                  {L(domain.cta)}
                 </Link>
               </div>
             </div>
@@ -427,14 +424,11 @@ function Body({ domain }: { domain: FormaDomain }) {
             </p>
           </div>
           <div className="f-cta__btns">
-            <Link href="/contact?pole=forma" className="g-btn g-btn--light g-btn--lg">
-              {t('cta_b1')} <span className="g-arrow">→</span>
-            </Link>
-            <Link
-              href="/contact?pole=forma&objet=financement"
-              className="g-btn g-btn--ghost-light g-btn--lg"
-            >
-              {t('fin_link')}
+            <FundingButton className="g-btn g-btn--light g-btn--lg">
+              {mainCta} <span className="g-arrow">→</span>
+            </FundingButton>
+            <Link href={teamLink} className="g-btn g-btn--ghost-light g-btn--lg">
+              {L(domain.cta)}
             </Link>
           </div>
         </div>

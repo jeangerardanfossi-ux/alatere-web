@@ -169,21 +169,21 @@ export const posts: Post[] = [
     slug: 'financer-formation-opco-faf',
     pole: 'forma',
     title: {
-      fr: 'Financer sa formation professionnelle : OPCO et FAF expliqués',
-      en: 'Funding your professional training: OPCO and FAF explained',
+      fr: 'Financement de formation : OPCO ou FAF, qui paie et comment faire la demande',
+      en: 'Training funding in France: OPCO or FAF, who pays and how to apply',
     },
     metaTitle: {
-      fr: 'OPCO ou FAF : qui finance votre formation selon votre statut (2026)',
-      en: 'Funding your training: OPCO and FAF (2026 guide)',
+      fr: 'Financement de formation : OPCO ou FAF, qui paie ?',
+      en: 'Training funding in France: OPCO or FAF, who pays?',
     },
     excerpt: {
-      fr: 'Salarié, dirigeant, libéral, artisan, micro-entrepreneur : le tableau pour savoir si votre formation relève d’un OPCO, du FIFPL, de l’AGEFICE ou du FAFCEA.',
-      en: 'OPCO for employees, FAF for the self-employed: what each scheme is for, who qualifies, and how to get your training funded with nothing to pay out of pocket.',
+      fr: 'Salarié : l’OPCO de votre entreprise. Indépendant ou dirigeant non salarié : AGEFICE, FIFPL ou FAFCEA. Le tableau par profil, les 11 OPCO et les étapes.',
+      en: 'Employees: your company’s OPCO. Self-employed: AGEFICE, FIFPL or FAFCEA. Who pays in each situation, the 11 OPCOs and the steps to apply.',
     },
     keyword: { fr: 'financer sa formation professionnelle', en: 'funding professional training' },
     category: { fr: 'Formation', en: 'Training' },
     date: '2026-06-17',
-    updated: '2026-11-09',
+    updated: '2026-12-25',
     readingMin: 6,
     author: {
       name: 'Jean-Gérard Anfossi',
@@ -259,16 +259,16 @@ export const posts: Post[] = [
     slug: 'domicilier-entreprise-antibes',
     pole: 'domo',
     title: {
-      fr: "Comment domicilier son entreprise à Antibes : le guide complet",
-      en: "How to register your company's address in Antibes: the complete guide",
+      fr: "Domicilier son entreprise à Antibes : étapes, pièces à fournir et prix",
+      en: "Registering your company's address in Antibes: steps, documents and prices",
     },
     metaTitle: {
-      fr: "Domicilier son entreprise à Antibes : guide complet (2026)",
-      en: 'Registering your company address in Antibes: complete guide (2026)',
+      fr: 'Domicilier son entreprise à Antibes : étapes, pièces, prix',
+      en: 'Registering your company address in Antibes: steps and prices',
     },
     excerpt: {
-      fr: "Étapes, documents, prix et avantages : comment domicilier le siège social de votre entreprise à Antibes.",
-      en: "Steps, documents, prices and benefits: how to register your company's head office address in Antibes.",
+      fr: "Siège social à Antibes dès 30 € HT par mois, attestation sous 24 à 48 heures : les étapes, les pièces à fournir, vos obligations et la comparaison avec le domicile.",
+      en: "Registered office in Antibes from €30 excl. VAT per month, certificate within 24 to 48 hours: the steps, documents, your obligations and how it compares with using your home.",
     },
     keyword: {
       fr: "domicilier son entreprise à Antibes",
@@ -276,7 +276,7 @@ export const posts: Post[] = [
     },
     category: { fr: 'Domiciliation', en: 'Business address' },
     date: '2026-06-17',
-    updated: '2026-06-17',
+    updated: '2026-12-25',
     readingMin: 6,
     author: {
       name: 'Jean-Gérard Anfossi',
@@ -357,15 +357,15 @@ export const posts: Post[] = [
     pole: 'domo',
     frOnly: true,
     title: {
-      fr: 'Créer son entreprise à Antibes : les 6 étapes et le choix du siège social',
+      fr: 'Création d’entreprise à Antibes : les 6 étapes, les coûts et le choix du siège',
       en: 'Starting a business in Antibes: the 6 steps and choosing your registered office',
     },
     metaTitle: {
-      fr: 'Créer son entreprise à Antibes : les 6 étapes (guide 2026)',
+      fr: 'Création d’entreprise à Antibes : étapes, coûts, siège social',
       en: 'Starting a business in Antibes: the 6 steps (2026 guide)',
     },
     excerpt: {
-      fr: 'Forme juridique, siège social, statuts, capital, annonce légale, guichet unique : le parcours réel de la création d’entreprise à Antibes, et pourquoi l’adresse se décide en premier.',
+      fr: 'Les 6 étapes pour créer votre société à Antibes ou Juan-les-Pins, les frais obligatoires par forme juridique, l’adresse du greffe et les quatre options de siège social.',
       en: 'Legal form, registered office, articles, capital, legal notice, one-stop shop: the real path to starting a business in Antibes.',
     },
     keyword: {
@@ -374,7 +374,7 @@ export const posts: Post[] = [
     },
     category: { fr: 'Création d’entreprise', en: 'Starting a business' },
     date: '2026-11-03',
-    updated: '2026-11-03',
+    updated: '2026-12-25',
     readingMin: 9,
     author: {
       name: 'Jean-Gérard Anfossi',
@@ -390,11 +390,11 @@ export const posts: Post[] = [
     pole: 'domo',
     frOnly: true,
     title: {
-      fr: 'Domicilier son entreprise à Sophia Antipolis ou à Mougins : pourquoi choisir une adresse à Antibes',
+      fr: 'Domiciliation d’entreprise à Sophia Antipolis ou Mougins : les options et l’alternative à Antibes',
       en: 'Registering your business in Sophia Antipolis or Mougins: why choose an Antibes address',
     },
     metaTitle: {
-      fr: 'Domiciliation Sophia Antipolis ou Mougins : l’option Antibes',
+      fr: 'Domiciliation à Sophia Antipolis ou Mougins : options et prix',
       en: 'Business address in Sophia Antipolis or Mougins: the Antibes option',
     },
     excerpt: {
@@ -407,7 +407,7 @@ export const posts: Post[] = [
     },
     category: { fr: 'Domiciliation', en: 'Business address' },
     date: '2026-11-06',
-    updated: '2026-11-06',
+    updated: '2026-12-25',
     readingMin: 7,
     author: {
       name: 'Jean-Gérard Anfossi',

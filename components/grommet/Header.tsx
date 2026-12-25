@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useLang, useReservations, LangToggle, localizePath } from './lang';
 import MobileActions from './MobileActions';
+import { company } from '@/lib/site';
 import { BrandChip, type PoleBrand } from './BrandName';
 
 const POLES = new Set<string>(['ecom', 'forma', 'domo', 'cowo']);
@@ -74,13 +75,16 @@ export default function Header({ active, frOnly, pole }: { active?: string; frOn
 
   // Sur une page pôle, « Prendre rendez-vous » pré-sélectionne le sujet
   // correspondant dans le formulaire (/contact lit ?pole=). Ailleurs → #contact accueil.
-  // Sur coWo, il mène directement à l'application de réservation.
+  // Sur coWo, il mène directement à l'application de réservation ; sur forMa, à l'agenda
+  // de l'appel de 15 minutes.
   const ctaHref =
     active === 'cowo'
       ? resa()
+      : active === 'forma'
+      ? company.rdvForma
       : lp(active && POLES.has(active) ? `/contact?pole=${active}` : '/#contact');
-  // L'application de réservation s'ouvre dans un nouvel onglet.
-  const ctaCible = active === 'cowo' ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  // Ces deux applications s'ouvrent dans un nouvel onglet.
+  const ctaCible = active === 'cowo' || active === 'forma' ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
   return (
     <>
