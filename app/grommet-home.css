@@ -986,3 +986,25 @@ html { scroll-padding-top: 88px; }
 @media (max-width: 400px) {
   .g-home h1.g-h1 { font-size: clamp(27px, 8.6vw, 34px); overflow-wrap: break-word; }
 }
+
+/* =========================================================
+   ACCUEIL - preuve formation (cas AXEO Services)
+   ========================================================= */
+.g-proof { padding-top: 0; padding-bottom: 72px; }
+.g-proof__card { display: grid; grid-template-columns: 5fr 7fr; background: var(--paper); border-radius: var(--round-m); overflow: hidden; }
+.g-proof__img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 53% 50%; display: block; }
+.g-proof__body { padding: 44px 48px; }
+.g-proof__body > p { margin: 0; max-width: 60ch; }
+.g-proof__body > .g-proof__eyebrow { margin-bottom: 10px; font-size: 15px; font-weight: 600; color: var(--clay-dark); }
+.g-proof__body .g-h2 { font-size: clamp(28px, 2.9vw, 38px); margin-bottom: 14px; }
+.g-proof blockquote { margin: 22px 0 26px; color: var(--dark-1); }
+.g-proof blockquote p { margin: 0 0 6px; font-size: 20px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+.g-proof blockquote footer { font-size: 15px; color: var(--dark-2); }
+.g-proof__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+.g-proof__body > .g-proof__note { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--dark-2); }
+@media (max-width: 1100px) {
+  .g-proof { padding-bottom: 48px; }
+  .g-proof__card { grid-template-columns: 1fr; }
+  .g-proof__img { height: auto; min-height: 0; aspect-ratio: 5 / 2; }
+  .g-proof__body { padding: 28px 22px 30px; }
+}

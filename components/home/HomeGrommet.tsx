@@ -32,12 +32,12 @@ const TITLE = {
 const TX: Dict = {
   hero_eyebrow: { fr: 'Fondée en 2002 · à Antibes depuis 2008', en: 'Founded 2002 · in Antibes since 2008' },
   hero_title: {
-    fr: "E-commerce, formations et centre d'affaires",
-    en: 'E-commerce, training and business center',
+    fr: "E-commerce, formation et bureaux pour les TPE et PME",
+    en: 'E-commerce, training and offices for small businesses',
   },
   hero_lead: {
-    fr: "Nous travaillons pour des dirigeants de PME et des entrepreneurs, avec un nombre limité de clients à la fois. La même personne suit votre dossier dans nos quatre activités.",
-    en: 'We work for SME owners and entrepreneurs, with a limited number of clients at a time. The same person handles your file across all four of our activities.',
+    fr: "Artisans, commerçants, dirigeants : nous vous aidons à vendre en ligne, à vous former et à installer votre entreprise à Antibes. La même personne suit votre dossier dans nos quatre activités.",
+    en: 'Tradespeople, shop owners, managers: we help you sell online, train and set up your business in Antibes. The same person handles your file across all four of our activities.',
   },
   hero_ecom: { fr: 'Boutiques en ligne et SEO', en: 'Online stores and SEO' },
   hero_forma: { fr: 'Formation professionnelle', en: 'Professional training' },
@@ -125,6 +125,35 @@ const TX: Dict = {
   cowo_alt: {
     fr: "Illustration : plusieurs personnes au travail dans l'espace de coworking",
     en: 'Illustration: several people working in the coworking space',
+  },
+  /* Preuve forMa : chiffres et verbatim du cas AXEO de lib/realisations.ts
+     (à modifier aux deux endroits). */
+  proof_eyebrow: { fr: 'Formation · AXEO Services, Cagnes-sur-Mer', en: 'Training · AXEO Services, Cagnes-sur-Mer' },
+  proof_title: {
+    fr: '11 600 € de formation, 0 € de reste à charge',
+    en: '€11,600 of training, €0 left to pay',
+  },
+  proof_copy: {
+    fr: "Cette agence de services à domicile et aux entreprises a formé son équipe au webmarketing, aux réseaux sociaux et aux langues. Son OPCO, AKTO, a tout financé en 2025-2026.",
+    en: 'This home and business services agency trained its team in digital marketing, social media and languages. Its OPCO (training fund), AKTO, covered the full cost in 2025-2026.',
+  },
+  proof_quote: {
+    fr: "« On pensait que c'était compliqué… en réalité, on a juste suivi le rythme. »",
+    en: '“We thought it would be complicated… in the end, we just followed the pace.”',
+  },
+  proof_who: {
+    fr: 'Alexandre Bry, président de Neatworks (AXEO Services)',
+    en: 'Alexandre Bry, President of Neatworks (AXEO Services)',
+  },
+  proof_note: {
+    fr: "La prise en charge dépend de votre OPCO ou FAF, de votre situation et des budgets disponibles.",
+    en: 'Funding depends on your OPCO or FAF, your situation and the budgets available.',
+  },
+  proof_cta1: { fr: 'Vérifier mon financement', en: 'Check my funding' },
+  proof_cta2: { fr: 'Voir nos réalisations', en: 'See our case studies' },
+  proof_alt: {
+    fr: "L'agence AXEO Services de Cagnes-sur-Mer",
+    en: 'The AXEO Services agency in Cagnes-sur-Mer',
   },
   clients_aria: { fr: 'Nos clients', en: 'Our clients' },
   clients_prev: { fr: 'Logos précédents', en: 'Previous logos' },
@@ -582,6 +611,40 @@ function Body() {
           </article>
         </div>
       </div>
+
+      {/* ===================== PREUVE FORMATION ===================== */}
+      <section className="g-wrap g-proof" aria-labelledby="proof-title">
+        <div className="g-proof__card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="g-proof__img"
+            src="/photos/forma-axeo-services.webp"
+            alt={t('proof_alt')}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="g-proof__body">
+            <p className="g-proof__eyebrow">{t('proof_eyebrow')}</p>
+            <h2 className="g-h2" id="proof-title">
+              {t('proof_title')}
+            </h2>
+            <p>{t('proof_copy')}</p>
+            <blockquote>
+              <p>{t('proof_quote')}</p>
+              <footer>{t('proof_who')}</footer>
+            </blockquote>
+            <div className="g-proof__cta">
+              <Link href="/alatere-forma#financement" className="g-btn g-btn--gold">
+                {t('proof_cta1')}
+              </Link>
+              <Link href="/clients-et-realisations" className="g-anchor">
+                {t('proof_cta2')} →
+              </Link>
+            </div>
+            <p className="g-proof__note">{t('proof_note')}</p>
+          </div>
+        </div>
+      </section>
 
       {/* ===================== BANDE DE LOGOS CLIENTS ===================== */}
       <ClientStrip />
