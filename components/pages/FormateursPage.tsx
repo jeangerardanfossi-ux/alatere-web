@@ -41,16 +41,15 @@ const FORMATEURS: Formateur[] = [
         <>
           Fondateur d&apos;Alatere Web, Jean-Gérard forme depuis plus de vingt ans dirigeants et
           équipes à la communication digitale, au webmarketing et à l&apos;intelligence artificielle
-          appliquée à leur métier. Certifié Google Ads et Meta Blueprint, il privilégie des
-          formations concrètes, du référencement à l&apos;usage quotidien des outils IA.
+          appliquée à leur métier. Il privilégie des formations concrètes, du référencement à
+          l&apos;usage quotidien des outils IA.
         </>
       ),
       en: (
         <>
           Founder of Alatere Web, Jean-Gérard has spent over twenty years training leaders and teams
-          in digital communication, web marketing and AI applied to their business. Google Ads and
-          Meta Blueprint certified, he favours hands-on courses, from SEO to the everyday use of AI
-          tools.
+          in digital communication, web marketing and AI applied to their business. He favours
+          hands-on courses, from SEO to the everyday use of AI tools.
         </>
       ),
     },
