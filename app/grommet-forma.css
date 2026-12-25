@@ -16,7 +16,7 @@
 .f-stripe a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 2px; }
 
 /* HERO forMa */
-.f-hero { max-width: 1240px; margin: 0 auto; padding: 64px 40px 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+.f-hero { max-width: 1240px; margin: 0 auto; padding: 64px 40px 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px 56px; align-items: start; }
 /* Bloc Qualiopi (logo + mention catégorie d'action) - au-dessus des indicateurs */
 .f-qualiopi { margin: 0 0 20px; padding: 0 0 18px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .f-qualiopi__logos { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
@@ -34,9 +34,11 @@
 .f-hero__switch a { color: var(--gold-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .f-hero__switch a:hover { text-decoration: none; }
 
-.f-hero__stats { background: var(--background); border-radius: var(--round-s); box-shadow: var(--elev-m); padding: 22px; margin-top: 48px; }
-.f-hero__stats .g-label { color: var(--gold-dark); }
-.f-statgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+/* Bandeau Qualiopi + indicateurs, sur toute la largeur sous les deux colonnes */
+.f-hero__band { grid-column: 1 / -1; display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center; background: var(--background); border-radius: var(--round-s); box-shadow: var(--elev-m); padding: 24px 28px; }
+.f-hero__band .g-label { color: var(--gold-dark); }
+.f-hero__band .f-qualiopi { margin: 0; padding: 0 32px 0 0; border-bottom: 0; border-right: 1px solid var(--border); }
+.f-statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px; }
 .f-stat { background: var(--gold-soft); border-radius: 10px; padding: 14px; }
 .f-stat strong { display: block; font-size: 30px; font-weight: 700; color: var(--gold-dark); line-height: 1; }
 .f-stat span { font-size: 12px; color: var(--dark-2); }
@@ -138,13 +140,15 @@
 
 @media (max-width: 1080px) {
   .f-hero { grid-template-columns: 1fr; gap: var(--m); }
-  .f-hero__stats { margin-top: 0; }
   .f-domains, .f-mods, .f-steps, .f-cases { grid-template-columns: 1fr 1fr; }
   .f-inds { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .f-hero, .f-section, .f-section--alt > .f-inner, .f-cta__in, .f-stripe__in { padding-left: 22px; padding-right: 22px; }
-  .f-domains, .f-mods, .f-steps, .f-cases, .f-inds, .f-statgrid { grid-template-columns: 1fr; }
+  .f-domains, .f-mods, .f-steps, .f-cases, .f-inds { grid-template-columns: 1fr; }
+  .f-inds, .f-statgrid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .f-hero__band { grid-template-columns: 1fr; gap: 20px; padding: 22px; }
+  .f-hero__band .f-qualiopi { padding: 0 0 18px; border-right: 0; border-bottom: 1px solid var(--border); }
 }
 @media (prefers-reduced-motion: reduce) { .f-domain { transition: none !important; } }
 
@@ -158,6 +162,5 @@ img.f-domain__icon { width: auto; height: 46px; max-width: 72px; object-fit: con
 
 /* Colonne droite du héros : formulaire (grommet-funding.css) puis indicateurs */
 .f-hero__side { display: flex; flex-direction: column; gap: var(--m); min-width: 0; }
-.f-hero__side .f-hero__stats { margin-top: 0; }
 /* Sur grand écran le formulaire est déjà à côté du titre : pas de bouton pour y aller. */
 @media (min-width: 1081px) { .f-hero__cta .f-only-stack { display: none; } }
