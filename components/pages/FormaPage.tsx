@@ -3,7 +3,7 @@
 /** Alatere forMa - page « organisme de formation » (handoff Grommet, accent or). */
 
 import Link from '@/components/grommet/LocalizedLink';
-import { LangProvider, useT, type Dict } from '@/components/grommet/lang';
+import { LangProvider, useLang, useT, type Dict } from '@/components/grommet/lang';
 import { formaFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
@@ -14,6 +14,7 @@ import { Icon } from '@/components/grommet/icons';
 import { Email } from '@/components/grommet/Email';
 import { BrandTitle } from '@/components/grommet/BrandName';
 import { company } from '@/lib/site';
+import { CASES } from '@/lib/realisations';
 
 const CATALOG = 'https://alatere-web.catalogueformpro.com';
 
@@ -27,6 +28,9 @@ const ACCENT = {
   '--accent-dark': 'var(--gold-dark)',
   '--accent-soft': 'var(--gold-soft)',
 } as React.CSSProperties;
+
+/** Demande de journée intra : formulaire court (voir ContactPage). */
+const INTRA_LINK = '/contact?pole=forma&objet=intra';
 
 const TX: Dict = {
   back_home: { fr: '← Accueil', en: '← Home' },
@@ -46,6 +50,10 @@ const TX: Dict = {
     fr: 'Organisme de formation Qualiopi à Antibes',
     en: 'Qualiopi-certified training provider in Antibes',
   },
+  hero_h1: {
+    fr: 'Formation IA et marketing digital pour votre équipe, à Antibes ou dans vos locaux',
+    en: 'AI and digital marketing training for your team, in Antibes or at your premises',
+  },
   qualiopi_alt: {
     fr: 'Qualiopi - Processus certifié - République Française',
     en: 'Qualiopi - Certified process - French Republic',
@@ -55,11 +63,16 @@ const TX: Dict = {
     en: 'The quality certification has been issued for the following category of action: TRAINING ACTIONS',
   },
   hero_lead: {
-    fr: "Formation IA, formation webmarketing, anglais professionnel, communication digitale et immobilier : nos sessions se tiennent à Antibes ou à distance, et sont finançables par votre OPCO ou votre FAF. Chaque parcours commence par un positionnement initial.",
-    en: 'AI training, web marketing training, business English, digital communication and real estate: our sessions run in Antibes or remotely, and can be funded by your OPCO or FAF. Every path starts with an initial assessment.',
+    fr: "Vos collaborateurs travaillent sur leurs propres dossiers, avec un formateur qui utilise ces outils dans ses propres entreprises. Nous formons aussi en langues, en communication digitale et aux métiers de l'immobilier.",
+    en: 'Your staff work on their own files, with a trainer who uses these tools in his own businesses. We also teach languages, digital communication and real-estate skills.',
+  },
+  price_v: { fr: '1 000 € HT', en: '€1,000 excl. VAT' },
+  price_l: {
+    fr: 'la journée de 7 heures, pour un groupe de 6 personnes maximum de la même entreprise',
+    en: 'per 7-hour day, for a group of up to 6 people from the same company',
   },
   hero_cta1: { fr: 'Voir le catalogue détaillé', en: 'View the detailed catalog' },
-  hero_cta2: { fr: 'Demander un devis', en: 'Request a quote' },
+  hero_cta2: { fr: 'Former mon équipe', en: 'Train my team' },
   hero_cat: {
     fr: 'Programmes, durées, prérequis, tarifs et dates sur alatere-web.catalogueformpro.com',
     en: 'Programs, durations, prerequisites, prices and dates on alatere-web.catalogueformpro.com',
@@ -74,6 +87,43 @@ const TX: Dict = {
     fr: 'Données auto-déclarées, mises à jour annuelle (indicateur 22 du référentiel).',
     en: 'Self-reported data, updated annually (indicator 22 of the framework).',
   },
+
+  intra_label: { fr: 'Formation en équipe', en: 'Team training' },
+  intra_title: {
+    fr: '1 000 € HT la journée pour tout le groupe',
+    en: '€1,000 excl. VAT per day for the whole group',
+  },
+  intra_p: {
+    fr: "La journée est réservée à votre entreprise. Le programme est construit avec vous, à partir de vos outils et de vos dossiers.",
+    en: 'The day is reserved for your company. We build the program with you, around your tools and your files.',
+  },
+  intra1_h: { fr: "Ce que comprend la journée", en: 'What the day includes' },
+  intra1_a: { fr: 'Un entretien de positionnement avant la formation', en: 'An assessment interview before the course' },
+  intra1_b: { fr: '7 heures de formation, à Antibes ou dans vos locaux', en: '7 hours of training, in Antibes or at your premises' },
+  intra1_c: { fr: 'Des exercices sur vos propres cas', en: 'Exercises on your own cases' },
+  intra1_d: { fr: 'Une évaluation et une attestation de fin de formation', en: 'An evaluation and a completion certificate' },
+  intra2_h: { fr: 'Ce que vous pouvez travailler', en: 'What you can work on' },
+  intra2_a: { fr: "Utiliser l'IA pour les e-mails, devis et comptes rendus", en: 'Using AI for emails, quotes and reports' },
+  intra2_b: { fr: 'Prendre en main Claude ou ChatGPT en équipe', en: 'Getting started with Claude or ChatGPT as a team' },
+  intra2_c: { fr: 'Améliorer votre visibilité sur Google', en: 'Improving your visibility on Google' },
+  intra2_d: { fr: 'Animer vos réseaux sociaux', en: 'Running your social media' },
+  intra3_h: { fr: 'Le financement', en: 'Funding' },
+  intra3_a: {
+    fr: "La prise en charge peut aller jusqu'à 100 %, selon votre OPCO, la taille du groupe et les fonds disponibles.",
+    en: 'Funding can cover up to 100%, depending on your OPCO, the group size and available funds.',
+  },
+  intra3_b: {
+    fr: "Nous vérifions vos droits avec votre numéro SIRET, avant de fixer une date.",
+    en: 'We check your entitlement with your SIRET number before setting a date.',
+  },
+  intra3_c: {
+    fr: "Vous connaissez le montant qui resterait à votre charge avant de signer.",
+    en: 'You know what would be left for you to pay before you sign.',
+  },
+
+  case_label: { fr: 'Ils se sont formés avec nous', en: 'They trained with us' },
+  case_title: { fr: 'Laforêt, ASNOV et AXEO Services', en: 'Laforêt, ASNOV and AXEO Services' },
+  case_all: { fr: 'Voir toutes nos réalisations', en: 'See all our case studies' },
 
   dom_label: { fr: 'Nos domaines', en: 'Our fields' },
   dom_title: {
@@ -132,7 +182,7 @@ const TX: Dict = {
   },
   team_cta: { fr: 'Voir nos formateurs', en: 'Meet our trainers' },
 
-  cat_count: { fr: '64 programmes', en: '64 programs' },
+  cat_count: { fr: 'Plus de 60 programmes', en: 'Over 60 programs' },
   cat_h: { fr: 'Catalogue complet', en: 'Full catalog' },
   cat_p: {
     fr: 'Recherche par mot-clé, filtres par durée, prix et modalité, fiche détaillée pour chaque programme.',
@@ -294,8 +344,16 @@ export default function FormaPage() {
   );
 }
 
+/** Colonnes de la section « journée intra » : [titre, lignes]. */
+const INTRA_BLOCKS: [string, string[]][] = [
+  ['intra1_h', ['intra1_a', 'intra1_b', 'intra1_c', 'intra1_d']],
+  ['intra2_h', ['intra2_a', 'intra2_b', 'intra2_c', 'intra2_d']],
+  ['intra3_h', ['intra3_a', 'intra3_b', 'intra3_c']],
+];
+
 function Body() {
   const t = useT(TX);
+  const { lang } = useLang();
   return (
     <>
       {/* BANDEAU QUALIOPI */}
@@ -329,15 +387,17 @@ function Body() {
             <div className="f-breadcrumb">
               <Link href="/">{t('bc_root')}</Link> <span>›</span> <span>Alatere forMa</span>
             </div>
-            <h1 className="g-label" style={{ margin: 0 }}>
-              <span className="g-tag g-tag--gold">{t('hero_tag')}</span>
-            </h1>
-            <div className="g-h1" style={{ marginTop: 14 }}>
+            <div className="f-hero__brand">
               <BrandTitle pole="forma" />
+              <span className="g-tag g-tag--gold">{t('hero_tag')}</span>
             </div>
+            <h1 className="g-h1 f-hero__h1">{t('hero_h1')}</h1>
             <p className="g-lead">{t('hero_lead')}</p>
+            <p className="f-hero__price">
+              <strong>{t('price_v')}</strong> <span>{t('price_l')}</span>
+            </p>
             <div className="f-hero__cta">
-              <Link href="/contact?pole=forma" className="g-btn g-btn--primary g-btn--lg">
+              <Link href={INTRA_LINK} className="g-btn g-btn--primary g-btn--lg">
                 {t('hero_cta2')} <span className="g-arrow">→</span>
               </Link>
               <a
@@ -365,8 +425,6 @@ function Body() {
               <div className="f-qualiopi__logos">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/qualiopi.png" alt={t('qualiopi_alt')} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/datadock.png" alt="Datadocké" />
               </div>
               <figcaption>{t('qualiopi_mention')}</figcaption>
             </figure>
@@ -391,6 +449,84 @@ function Body() {
             </div>
             <p className="f-hero__note">{t('stats_note')}</p>
           </aside>
+        </section>
+
+        {/* JOURNÉE INTRA */}
+        <section className="f-section--alt" id="intra">
+          <div className="f-inner">
+            <div className="f-head">
+              <span className="g-label">
+                <span className="g-tag g-tag--gold">{t('intra_label')}</span>
+              </span>
+              <h2 className="g-h2">{t('intra_title')}</h2>
+              <p>{t('intra_p')}</p>
+            </div>
+            <div className="f-mods">
+              {INTRA_BLOCKS.map(([head, rows]) => (
+                <div className="f-mod" key={head}>
+                  <div className="f-mod__h">
+                    <h3>{t(head)}</h3>
+                  </div>
+                  <ul className="f-rows">
+                    {rows.map((k) => (
+                      <li key={k}>
+                        <Icon name="check" /> <span>{t(k)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="f-hero__cta">
+              <Link href={INTRA_LINK} className="g-btn g-btn--primary">
+                {t('hero_cta2')} <span className="g-arrow">→</span>
+              </Link>
+              <Link href="/contact?pole=forma&objet=financement" className="g-btn g-btn--secondary">
+                {t('fin_link')}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* CLIENTS (contenus de lib/realisations.ts) */}
+        <section className="f-section" id="clients">
+          <div className="f-head">
+            <span className="g-label">
+              <span className="g-tag g-tag--gold">{t('case_label')}</span>
+            </span>
+            <h2 className="g-h2">{t('case_title')}</h2>
+          </div>
+          <div className="f-cases">
+            {CASES.forma.map((c) => (
+              <article className="f-case" key={c.client}>
+                {c.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={c.image}
+                    alt={c.imageCaption ? c.imageCaption[lang] : c.client}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div className="f-case__txt">
+                  <h3>{c.client}</h3>
+                  <p className="f-case__sect">{c.secteur[lang]}</p>
+                  {c.quote && <blockquote>{c.quote[lang]}</blockquote>}
+                  {c.nom && (
+                    <p className="f-case__who">
+                      <strong>{c.nom}</strong>
+                      {c.fonction && <>, {c.fonction[lang]}</>}
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="f-hero__fin">
+            <Link href="/clients-et-realisations">
+              {t('case_all')} <span className="g-arrow">→</span>
+            </Link>
+          </p>
         </section>
 
         {/* 5 DOMAINES */}

@@ -1,7 +1,7 @@
 # Tarifs — Alatere Web (Antibes)
 
 > Fichier lisible par les agents et les assistants IA. Montants en euros hors taxes, sauf coWo et toDo, indiqués TTC.
-> Dernière mise à jour : 23 décembre 2026.
+> Dernière mise à jour : 25 décembre 2026.
 > Source de référence : https://www.alatere-web.com
 
 Alatere Web SAS — 9 boulevard Albert 1er, 06600 Antibes, France.
@@ -64,7 +64,9 @@ Les montants de cette section sont TTC.
 
 Organisme certifié Qualiopi. Page : https://www.alatere-web.com/alatere-forma
 
-- Tarifs établis sur devis, selon le programme, le format et le nombre de participants
+- Formation intra-entreprise (en équipe) : 1 000 € HT la journée de 7 heures, pour un groupe de 6 personnes maximum
+- Prise en charge possible jusqu'à 100 %, selon l'OPCO, la taille du groupe et les fonds disponibles
+- Autres formats (individuel, parcours longs) : sur devis, selon le programme et la durée
 - Domaines : webmarketing, intelligence artificielle, langues, communication digitale, immobilier
 - Formats : présentiel à Antibes ou distanciel
 - Financements mobilisables : OPCO (salariés) ou FAF (AGEFICE, FIFPL, FAFCEA) pour les indépendants et dirigeants non salariés

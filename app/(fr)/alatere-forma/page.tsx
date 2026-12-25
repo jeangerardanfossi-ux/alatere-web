@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     absolute: 'Formation IA, webmarketing et anglais à Antibes | Alatere forMa',
   },
   description:
-    'Organisme de formation Qualiopi à Antibes : formation IA, webmarketing, anglais professionnel, immobilier. Financement OPCO ou FAF : nous montons le dossier avec vous.',
+    "Formation IA et marketing digital en équipe, à Antibes ou dans vos locaux : 1 000 € HT la journée, jusqu'à 6 personnes. Certifié Qualiopi, financement OPCO possible.",
   alternates: { canonical: '/alatere-forma' },
   openGraph: {
     images: ogImages('forma', 'fr'),
