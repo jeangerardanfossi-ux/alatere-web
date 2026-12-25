@@ -40,11 +40,11 @@ B=60/112
 # papier
 def whoosh(t0,g,pan):
     n=int(.42*SR); t=np.arange(n)/SR; add(nz(.42,300,2600)*np.sin(np.pi*t/.42)**2,t0-.12,g,pan)
-ST=[0]+[k*60/140 for k in(10,19.5,29,38.5,48,58,68)]+[72*B]
+ST=[0]+[k*60/140 for k in(10,19.5,29,38.5,48,57.5,68)]+[72*B]
 for k,t in enumerate(ST): # chaque tableau : la feuille se déplie, puis les couches se dressent
     if k: add(crinkle(.6,130),t-.45,.42); [add(flap(),t-.42+i*.075,.36,(i-2)*.3) for i in range(5)]
     add(crinkle(1.1,60),t+.3,.17); [add(flap(),t+.35+i*.1,.17,rng.uniform(-.8,.8)) for i in range(8)]
-for i,(t,h) in enumerate(zip([s+o for s,o in zip(ST[1:8],(1.15,1.15,1.15,1.15,1.15,1.15,1.05))],(1.65,1.65,1.65,1.65,1.87,1.87,2.2))):
+for i,(t,h) in enumerate([(ST[k+1]+o,h) for k,o,h in((0,1.15,1.65),(1,1.15,1.65),(2,1.15,1.65),(3,1.15,1.65),(4,1.15,1.65),(5,.95,2.03),(5,1.3,1.78),(6,1.05,2.2))]):
     d=1 if i%2==0 else -.4
     whoosh(t,.3,d*.4); add(flap(),t+.3,.6,d*.5); add(crinkle(.55,120),t+.25,.3,d*.5); whoosh(t+h+.45,.2,d*.4)
     for k,m in enumerate((86,91,95)): add(mal(m+TR,.8),t+h+.85+k*.05,.1,-.6)
