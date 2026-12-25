@@ -16,7 +16,7 @@ export default function OrganismeQualiopiFormationOpco() {
     <>
       <p>
         Avant de comparer des programmes de formation pour un salarié, vérifiez une chose :
-        l&rsquo;organisme est-il <strong>certifié Qualiopi</strong> ? Sans cette certification,
+        l&rsquo;organisme est-il <strong>certifié Qualiopi</strong>{' '}? Sans cette certification,
         votre OPCO ne peut pas financer la formation, quelle que soit sa qualité. C&rsquo;est la
         première question à poser, avant même le prix.
       </p>
@@ -173,7 +173,7 @@ export default function OrganismeQualiopiFormationOpco() {
         <ul>
           <li>
             <Link href="/blog/financer-formation-opco-faf" className="g-inline">
-              Financer sa formation professionnelle : OPCO et FAF expliqués
+              Financement de formation : OPCO ou FAF, qui paie et comment faire la demande
             </Link>
           </li>
           <li>

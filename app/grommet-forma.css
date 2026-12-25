@@ -155,3 +155,9 @@ img.f-domain__icon { width: auto; height: 46px; max-width: 72px; object-fit: con
 .fm-avatar.f-avatar--color { background: #fff; box-shadow: var(--elev-s); }
 .fm-avatar.f-avatar--color img { width: 66%; height: auto; }
 .f-step__img { display: block; height: 46px; width: auto; margin-bottom: 8px; }
+
+/* Colonne droite du héros : formulaire (grommet-funding.css) puis indicateurs */
+.f-hero__side { display: flex; flex-direction: column; gap: var(--m); min-width: 0; }
+.f-hero__side .f-hero__stats { margin-top: 0; }
+/* Sur grand écran le formulaire est déjà à côté du titre : pas de bouton pour y aller. */
+@media (min-width: 1081px) { .f-hero__cta .f-only-stack { display: none; } }

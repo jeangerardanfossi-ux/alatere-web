@@ -3,6 +3,7 @@ import { poleFromKey, saveToNotion, sendInternal, sendAck, type Demande } from '
 
 type Payload = {
   nom?: string;
+  siret?: string; // formulaire court « financement » : remplace le nom
   societe?: string;
   email?: string;
   sujet?: string; // clé de pôle stable : ecom | forma | domo | cowo | todo | autre
@@ -66,7 +67,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const nom = body.nom?.trim();
+  const siret = (body.siret || '').replace(/\D/g, '').slice(0, 14);
+  const nom = body.nom?.trim() || (siret ? `SIRET ${siret}` : '');
   const email = body.email?.trim();
   const message = body.message?.trim();
 
@@ -96,6 +98,7 @@ export async function POST(request: Request) {
     lang: body.lang === 'en' ? 'en' : 'fr',
     page: (body.page || '').slice(0, 200),
     consent: !!body.consent,
+    anonyme: !body.nom?.trim(),
     pole: poleFromKey(body.sujet),
     now: new Date().toISOString(),
   };

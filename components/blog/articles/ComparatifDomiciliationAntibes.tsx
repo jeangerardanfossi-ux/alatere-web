@@ -379,7 +379,7 @@ function Fr() {
   return (
     <>
       <p>
-        Choisir une <strong>société de domiciliation</strong> autour d&rsquo;Antibes, c&rsquo;est
+        Choisir une <strong>société de domiciliation</strong>{' '}autour d&rsquo;Antibes, c&rsquo;est
         arbitrer entre l&rsquo;emplacement, l&rsquo;accès au quotidien et le prix mensuel. Nous exploitons nous-mêmes un service de domiciliation en centre-ville,
         et nous avons relevé l&rsquo;offre de quinze prestataires du secteur (Antibes centre,
         Fontonne, Saint-Claude, Sophia Antipolis, Vallauris et Villeneuve-Loubet). Voici ce que
@@ -408,30 +408,30 @@ function Fr() {
         </p>
         <ul>
           <li>
-            <strong>L&rsquo;emplacement et l&rsquo;image</strong> : une adresse en centre-ville, en
+            <strong>L&rsquo;emplacement et l&rsquo;image</strong>{' '}: une adresse en centre-ville, en
             technopole ou en zone d&rsquo;activités ne produit pas le même effet sur votre
             Kbis, vos devis et vos factures.
           </li>
           <li>
-            <strong>L&rsquo;accessibilité</strong> : y passerez-vous chercher votre courrier ?
+            <strong>L&rsquo;accessibilité</strong>{' '}: y passerez-vous chercher votre courrier ?
             Alors le bus, la gare, l&rsquo;A8 et le stationnement comptent. Si tout passe par la réexpédition, elle ne compte plus.
           </li>
           <li>
-            <strong>L&rsquo;environnement immédiat</strong> : recevoir un client dans un quartier
+            <strong>L&rsquo;environnement immédiat</strong>{' '}: recevoir un client dans un quartier
             avec restaurants et commerces n&rsquo;est pas la même expérience qu&rsquo;au fond
             d&rsquo;une zone d&rsquo;entreprises.
           </li>
           <li>
-            <strong>Les services associés</strong> : réception du courrier, boîte accessible en
+            <strong>Les services associés</strong>{' '}: réception du courrier, boîte accessible en
             dehors des horaires, numérisation, réexpédition, permanence téléphonique, salles de
             réunion, coworking, secrétariat.
           </li>
           <li>
-            <strong>Les tarifs et les conditions</strong> : le prix mensuel HT, mais aussi les
+            <strong>Les tarifs et les conditions</strong>{' '}: le prix mensuel HT, mais aussi les
             frais de dossier, la durée d&rsquo;engagement et ce qui est facturé en supplément.
           </li>
           <li>
-            <strong>La réputation et la réactivité</strong> : un domiciliataire lent à transmettre
+            <strong>La réputation et la réactivité</strong>{' '}: un domiciliataire lent à transmettre
             un recommandé de l&rsquo;URSSAF ou du greffe vous coûtera bien plus que la différence
             de quelques euros mensuels.
           </li>
@@ -442,15 +442,15 @@ function Fr() {
         <h2>Ce que la loi impose au domiciliataire</h2>
         <p>
           La domiciliation d&rsquo;entreprise est une activité réglementée. Seule une société{' '}
-          <strong>agréée par la préfecture</strong> peut vous délivrer l&rsquo;
-          <strong>attestation de domiciliation</strong> exigée par le greffe du tribunal de
+          <strong>agréée par la préfecture</strong>{' '}peut vous délivrer l&rsquo;
+          <strong>attestation de domiciliation</strong>{' '}exigée par le greffe du tribunal de
           commerce. Le contrat porte sur une durée minimale de trois mois, renouvelable par tacite
           reconduction, et le domiciliataire est tenu de conserver vos justificatifs et de vous
           transmettre le courrier de l&rsquo;administration.
         </p>
         <p>
           Demandez toujours le <strong>numéro d&rsquo;agrément
-          préfectoral</strong> avant de signer. Une adresse fournie par un prestataire non agréé
+          préfectoral</strong>{' '}avant de signer. Une adresse fournie par un prestataire non agréé
           sera refusée au greffe, et vous perdrez des semaines sur votre immatriculation.
         </p>
       </section>
@@ -479,7 +479,7 @@ function Fr() {
           que les écarts de prix sont les plus faibles.
         </p>
         <p>
-          <strong>Alatere doMo</strong> occupe le 9 boulevard Albert 1er, dans La Caravelle,
+          <strong>Alatere doMo</strong>{' '}occupe le 9 boulevard Albert 1er, dans La Caravelle,
           immeuble bourgeois de style Art déco méditerranéen de l&rsquo;entre-deux-guerres, à cent mètres de la place de Gaulle et à un quart d&rsquo;heure à
           pied de la gare. Trois formules sans engagement : 25 &euro; HT pour une boîte aux
           lettres seule, 30 &euro; HT pour une adresse de siège social avec réception du courrier,
@@ -504,9 +504,9 @@ function Fr() {
         </p>
         <p>
           Deux centres d&rsquo;affaires se partagent le boulevard du Président Wilson sans être
-          liés : le <strong>Centre d&rsquo;Affaires Wilson</strong> au 82, qui ajoute au courrier
+          liés : le <strong>Centre d&rsquo;Affaires Wilson</strong>{' '}au 82, qui ajoute au courrier
           des services de secrétariat, de traduction et de démarches en ligne dans des locaux
-          accessibles PMR, et <strong>SelfBuro</strong> au 92, dont l&rsquo;atout est un parc
+          accessibles PMR, et <strong>SelfBuro</strong>{' '}au 92, dont l&rsquo;atout est un parc
           d&rsquo;environ huit salles de réunion modulables. Ni l&rsquo;un ni l&rsquo;autre ne
           publie sa grille de domiciliation.
         </p>
@@ -558,7 +558,7 @@ function Fr() {
           voisinage de grands groupes, avec parking gratuit.
         </p>
         <p>
-          À noter : <strong>Na&amp;Co</strong> dispose d&rsquo;une seconde implantation chemin de
+          À noter : <strong>Na&amp;Co</strong>{' '}dispose d&rsquo;une seconde implantation chemin de
           Saint-Bernard à Vallauris, en lisière de Sophia, qui permet une adresse technopole sur
           une grille tarifaire économique et publique.
         </p>
@@ -594,33 +594,33 @@ function Fr() {
         </p>
         <ul>
           <li>
-            <strong>Le budget avant tout, à Antibes</strong> : le Centre d&rsquo;Affaires Antibes,
+            <strong>Le budget avant tout, à Antibes</strong>{' '}: le Centre d&rsquo;Affaires Antibes,
             à 25 &euro; HT, est moins cher que notre formule siège social. Nous ne pouvons pas
             prétendre l&rsquo;inverse.
           </li>
           <li>
-            <strong>Vous êtes véhiculé et le budget prime</strong> : Na&amp;Co à la Fontonne ou
+            <strong>Vous êtes véhiculé et le budget prime</strong>{' '}: Na&amp;Co à la Fontonne ou
             Mail Boxes Etc. à Saint-Claude. Parking, accès autoroutier, tarif serré. Nous ne
             serons ni moins chers ni plus commodes en voiture.
           </li>
           <li>
-            <strong>Vous voulez l&rsquo;adresse Sophia Antipolis</strong> : Baya, Pearl Partner ou
+            <strong>Vous voulez l&rsquo;adresse Sophia Antipolis</strong>{' '}: Baya, Pearl Partner ou
             Starter selon le niveau de services attendu, Na&amp;Co Sophia si le budget commande.
             Une adresse antiboise ne produira pas le même signal auprès d&rsquo;un investisseur ou
             d&rsquo;un donneur d&rsquo;ordre tech.
           </li>
           <li>
-            <strong>Votre besoin est autant administratif que postal</strong> : Riviera
+            <strong>Votre besoin est autant administratif que postal</strong>{' '}: Riviera
             Secrétariat, le Centre d&rsquo;Affaires Wilson ou le Centre d&rsquo;Affaires du Loup,
             dont c&rsquo;est le métier principal.
           </li>
           <li>
-            <strong>Vous organisez régulièrement des sessions de formation</strong> : SelfBuro,
+            <strong>Vous organisez régulièrement des sessions de formation</strong>{' '}: SelfBuro,
             avec son parc de salles, ou Baya à Sophia.
           </li>
           <li>
             <strong>Vous voulez une adresse en centre-ville, sans engagement, et pouvoir
-            travailler sur place</strong> : c&rsquo;est notre créneau, et là, nous sommes les mieux
+            travailler sur place</strong>{' '}: c&rsquo;est notre créneau, et là, nous sommes les mieux
             placés à Antibes.
           </li>
         </ul>
@@ -634,16 +634,16 @@ function Fr() {
             date ?
           </li>
           <li>
-            Quelle est la <strong>durée d&rsquo;engagement</strong> réelle, et que se passe-t-il si
+            Quelle est la <strong>durée d&rsquo;engagement</strong>{' '}réelle, et que se passe-t-il si
             je transfère mon siège avant l&rsquo;échéance ?
           </li>
           <li>
             Que couvre exactement le tarif mensuel, et qu&rsquo;est-ce qui est{' '}
-            <strong>facturé en supplément</strong> : scan, réexpédition, recommandés, colis
+            <strong>facturé en supplément</strong>{' '}: scan, réexpédition, recommandés, colis
             volumineux ?
           </li>
           <li>
-            Sous quel <strong>délai</strong> obtenez-vous l&rsquo;attestation de domiciliation, et
+            Sous quel <strong>délai</strong>{' '}obtenez-vous l&rsquo;attestation de domiciliation, et
             sous quel délai un recommandé de l&rsquo;administration m&rsquo;est-il signalé ?
           </li>
           <li>
@@ -669,7 +669,7 @@ function Fr() {
           compris lorsqu&rsquo;un concurrent est moins cher que nous : un comparatif qui conclurait
           invariablement en notre faveur n&rsquo;aurait aucune valeur pour vous. Si vous constatez
           une information inexacte concernant votre établissement,{' '}
-          <Link href="/contact" className="g-inline">écrivez-nous</Link> et nous la corrigerons.
+          <Link href="/contact" className="g-inline">écrivez-nous</Link>{' '}et nous la corrigerons.
         </p>
         <Sources lang="fr" />
       </section>
@@ -734,7 +734,7 @@ function Fr() {
             </Link>
           </li>
           {/* À rétablir le 3 novembre 2026, date de diffusion de l'article :
-              <Link href="/blog/creer-son-entreprise-antibes">Créer son entreprise à Antibes : les 6 étapes</Link> */}
+              <Link href="/blog/creer-son-entreprise-antibes">Créer son entreprise à Antibes : les 6 étapes</Link>{' '}*/}
           <li>
             <Link href="/alatere-domo" className="g-inline">
               Notre service de domiciliation au 9 bd Albert 1er
@@ -750,7 +750,7 @@ function En() {
   return (
     <>
       <p>
-        Choosing a <strong>registered-office provider</strong> around Antibes means weighing
+        Choosing a <strong>registered-office provider</strong>{' '}around Antibes means weighing
         location, day-to-day access and the monthly price. We run a
         town-centre business-address service ourselves, and we surveyed fifteen providers across
         the area (central Antibes, La Fontonne, Saint-Claude, Sophia Antipolis, Vallauris and
@@ -759,7 +759,7 @@ function En() {
       </p>
 
       <p>
-        <strong>In short.</strong> Fifteen providers offer a registered business address in Antibes
+        <strong>In short.</strong>{' '}Fifteen providers offer a registered business address in Antibes
         and within about fifteen kilometres. Among those that publish their rates, a registered
         office costs between &euro;25 and &euro;43 excl. VAT per month depending on the package and
         your legal form, and up to &euro;45 for a foreign company; plain mailbox plans start at around
@@ -811,12 +811,12 @@ function En() {
         <p>
           Providing a registered business address is a regulated activity in France. Only a company{' '}
           <strong>approved by the préfecture</strong> can issue the{' '}
-          <strong>certificate of domiciliation</strong> required by the commercial court registry.
+          <strong>certificate of domiciliation</strong>{' '}required by the commercial court registry.
           The contract runs for a minimum of three months, renewable by tacit agreement, and the
           provider must keep your supporting documents and pass on official correspondence.
         </p>
         <p>
-          Always ask for the <strong>prefectural approval number</strong> before you
+          Always ask for the <strong>prefectural approval number</strong>{' '}before you
           sign. An address supplied by an unapproved provider will be rejected by the registry, and
           you will lose weeks on your registration.
         </p>
@@ -844,7 +844,7 @@ function En() {
           offer the most on-site services, and where price gaps are narrowest.
         </p>
         <p>
-          <strong>Alatere doMo</strong> occupies 9 boulevard Albert 1er, in La Caravelle, an Art
+          <strong>Alatere doMo</strong>{' '}occupies 9 boulevard Albert 1er, in La Caravelle, an Art
           Deco building with neoclassical and Mediterranean influences, a hundred metres from place de Gaulle and fifteen minutes&rsquo; walk
           from the station. Three plans, no commitment: &euro;25 excl. VAT for a mailbox only,
           &euro;30 for a registered office address with mail reception, &euro;50 with scanning and
@@ -868,9 +868,9 @@ function En() {
         </p>
         <p>
           Two unrelated business centres share boulevard du Président Wilson:{' '}
-          <strong>Centre d&rsquo;Affaires Wilson</strong> at no. 82, which adds secretarial work,
+          <strong>Centre d&rsquo;Affaires Wilson</strong>{' '}at no. 82, which adds secretarial work,
           translation and online formalities to mail handling in step-free premises, and{' '}
-          <strong>SelfBuro</strong> at no. 92, whose strength is a set of around eight modular
+          <strong>SelfBuro</strong>{' '}at no. 92, whose strength is a set of around eight modular
           meeting rooms. Neither publishes its business-address rates.
         </p>
       </section>
@@ -920,7 +920,7 @@ function En() {
           corporate neighbours, with free parking.
         </p>
         <p>
-          Worth noting: <strong>Na&amp;Co</strong> has a second site on chemin de Saint-Bernard in
+          Worth noting: <strong>Na&amp;Co</strong>{' '}has a second site on chemin de Saint-Bernard in
           Vallauris, on the edge of Sophia, which gives you a technology-park address on a low,
           published price list.
         </p>
@@ -941,7 +941,7 @@ function En() {
           depending on whether you pay annually or quarterly), with scanning included, secretarial
           services, call answering, company-formation support and office rental, beside the RN7 and
           close to the A8. <strong>Acceptis</strong> and{' '}
-          <strong>Azur Secrétariat Services</strong> also operate in Villeneuve-Loubet and
+          <strong>Azur Secrétariat Services</strong>{' '}also operate in Villeneuve-Loubet and
           Cagnes-sur-Mer, useful if your business gravitates towards Nice.
         </p>
       </section>
@@ -1024,7 +1024,7 @@ function En() {
           name the cases where another provider answers a given need better, including where a
           competitor is cheaper than we are: a comparison that always concluded in our favour would
           be worthless to you. If you spot inaccurate information about your own business,{' '}
-          <Link href="/contact" className="g-inline">write to us</Link> and we will correct it.
+          <Link href="/contact" className="g-inline">write to us</Link>{' '}and we will correct it.
         </p>
         <Sources lang="en" />
       </section>

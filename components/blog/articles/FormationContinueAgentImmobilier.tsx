@@ -53,10 +53,10 @@ export default function FormationContinueAgentImmobilier() {
         <ul>
           <li>
             <strong>14 heures par an</strong>, ou <strong>42 heures sur trois années
-            consécutives</strong> d&rsquo;exercice ;
+            consécutives</strong>{' '}d&rsquo;exercice ;
           </li>
           <li>
-            dont <strong>au moins 2 heures de déontologie</strong> sur la période de trois ans ;
+            dont <strong>au moins 2 heures de déontologie</strong>{' '}sur la période de trois ans ;
           </li>
           <li>
             et, depuis le 1er janvier 2021 (décret n° 2020-1259 du 14 octobre 2020),{' '}
@@ -80,19 +80,19 @@ export default function FormationContinueAgentImmobilier() {
         </p>
         <ol>
           <li>
-            <strong>Réglementation et déontologie</strong> : code de déontologie,
+            <strong>Réglementation et déontologie</strong>{' '}: code de déontologie,
             non-discrimination, lutte contre le blanchiment et Tracfin.
           </li>
           <li>
-            <strong>Droit immobilier et transaction</strong> : mandats et avant-contrats, vente,
+            <strong>Droit immobilier et transaction</strong>{' '}: mandats et avant-contrats, vente,
             VEFA, viager, démembrement, succession, diagnostics, urbanisme.
           </li>
           <li>
-            <strong>Gestion locative, copropriété et contentieux</strong> : impayés de loyer,
+            <strong>Gestion locative, copropriété et contentieux</strong>{' '}: impayés de loyer,
             procédure d&rsquo;expulsion, litiges de copropriété, recouvrement des charges.
           </li>
           <li>
-            <strong>Compétences commerciales</strong> : prospection, marketing digital, langues à
+            <strong>Compétences commerciales</strong>{' '}: prospection, marketing digital, langues à
             usage professionnel, outils et logiciels métier.
           </li>
         </ol>
@@ -126,12 +126,12 @@ export default function FormationContinueAgentImmobilier() {
         <p>Le financement dépend de votre statut :</p>
         <ul>
           <li>
-            <strong>Salariés d&rsquo;agence</strong> : la branche de l&rsquo;immobilier relève de
+            <strong>Salariés d&rsquo;agence</strong>{' '}: la branche de l&rsquo;immobilier relève de
             l&rsquo;<strong>OPCO EP</strong>. L&rsquo;employeur dépose la demande de prise en charge
             avant le début de la formation.
           </li>
           <li>
-            <strong>Dirigeants non salariés et agents commerciaux indépendants</strong> : la prise
+            <strong>Dirigeants non salariés et agents commerciaux indépendants</strong>{' '}: la prise
             en charge passe par le fonds d&rsquo;assurance formation (FAF) auquel vous cotisez via
             l&rsquo;URSSAF, souvent l&rsquo;AGEFICE. Votre attestation de contribution à la
             formation professionnelle (CFP) indique lequel.
@@ -241,7 +241,7 @@ export default function FormationContinueAgentImmobilier() {
           </li>
           <li>
             <Link href="/blog/financer-formation-opco-faf" className="g-inline">
-              Financer sa formation professionnelle : OPCO et FAF expliqués
+              Financement de formation : OPCO ou FAF, qui paie et comment faire la demande
             </Link>
           </li>
           <li>

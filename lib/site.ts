@@ -23,6 +23,8 @@ export const company = {
   domiciliationAgrement: '2022/12',
   domiciliationAgrementDate: '20/09/2022',
   domiciliatedCount: '+50 entreprises domiciliées',
+  // Appel de 15 minutes sur la formation et son financement (agenda de Jean-Gérard)
+  rdvForma: 'https://calendly.com/alatere-web/30min?utm_source=alatere-web.com&utm_medium=site',
   linkedin: 'https://www.linkedin.com/company/alatere-web/',
   facebook: 'https://www.facebook.com/alatereweb',
   // Réseaux Alatere doMo · coWo

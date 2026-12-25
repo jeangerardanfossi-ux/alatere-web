@@ -141,6 +141,11 @@ const TX: Dict = {
     fr: ' : MailerLite Limited, 88 Harcourt Street, Dublin 2, D02 DK18, Irlande.',
     en: ': MailerLite Limited, 88 Harcourt Street, Dublin 2, D02 DK18, Ireland.',
   },
+  s5_l4_strong: { fr: 'Prise de rendez-vous', en: 'Appointment booking' },
+  s5_l4_rest: {
+    fr: ' : Calendly LLC, États-Unis (calendly.com), uniquement si vous réservez un appel depuis le lien proposé sur le site.',
+    en: ': Calendly LLC, United States (calendly.com), only if you book a call from the link on the site.',
+  },
 
   s6_t: { fr: 'Cookies', en: 'Cookies' },
   s6_p: {
@@ -285,6 +290,10 @@ function Body() {
             <li>
               <strong>{t('s5_l3_strong')}</strong>
               {t('s5_l3_rest')}
+            </li>
+            <li>
+              <strong>{t('s5_l4_strong')}</strong>
+              {t('s5_l4_rest')}
             </li>
           </ul>
         </section>

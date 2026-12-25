@@ -17,6 +17,8 @@ const TX = {
   aria: { fr: 'Nous joindre', en: 'Reach us' },
   call: { fr: 'Appeler', en: 'Call' },
   write: { fr: 'Nous écrire', en: 'Write to us' },
+  funding: { fr: 'Vérifier mon financement', en: 'Check my funding' },
+  group: { fr: 'Rejoindre un groupe à 245 €', en: 'Join a group at €245' },
   book: { fr: 'Réserver un poste', en: 'Book a desk' },
 } as const;
 
@@ -40,13 +42,19 @@ export default function MobileActions({ pole }: { pole?: string }) {
       entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
       setCovered(visible.size > 0);
     });
-    document.querySelectorAll('#contact, .g-footer').forEach((el) => io.observe(el));
+    document.querySelectorAll('#contact, #financement, .g-footer').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [pathname]);
 
   // La page Contact affiche déjà le téléphone et le formulaire.
   if (/^(\/en)?\/contact$/.test(pathname)) return null;
   const shown = past && !covered;
+  // Pages qui contiennent le formulaire « financement » : forMa, ses domaines et l'article OPCO / FAF.
+  const hasForm =
+    /\/alatere-forma(\/[^/]+)?$|\/blog\/financer-formation-opco-faf$/.test(pathname) &&
+    !/\/(formateurs|trainers)$/.test(pathname);
+  const fundingHref = hasForm ? '#financement' : `${localizePath('/alatere-forma', lang)}#financement`;
+  const immo = /\/alatere-forma\/(immobilier|real-estate)$/.test(pathname);
 
   return (
     <div className={`g-mobar${shown ? ' is-shown' : ''}`} role="group" aria-label={TX.aria[lang]} inert={!shown}>
@@ -56,6 +64,10 @@ export default function MobileActions({ pole }: { pole?: string }) {
       {pole === 'cowo' ? (
         <a className="g-btn g-btn--primary" href={resa()} target="_blank" rel="noopener noreferrer">
           {TX.book[lang]}
+        </a>
+      ) : pole === 'forma' ? (
+        <a className="g-btn g-btn--primary" href={fundingHref}>
+          {immo ? TX.group[lang] : TX.funding[lang]}
         </a>
       ) : (
         <Link

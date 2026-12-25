@@ -13,7 +13,7 @@ function Fr() {
   return (
     <>
       <p>
-        Le <strong>coworking</strong> permet de travailler dans un vrai bureau sans signer de bail.
+        Le <strong>coworking</strong>{' '}permet de travailler dans un vrai bureau sans signer de bail.
         Voici pour qui c&rsquo;est fait, ce que ça coûte à Antibes, près du port Vauban, et comment
         choisir son espace.
       </p>
@@ -21,7 +21,7 @@ function Fr() {
       <section>
         <h2>Qu&rsquo;est-ce que le coworking ?</h2>
         <p>
-          Le coworking est un <strong>espace de travail partagé</strong> : vous louez un poste, un
+          Le coworking est un <strong>espace de travail partagé</strong>{' '}: vous louez un poste, un
           bureau ou une salle, à la journée ou au mois, avec les services inclus (wifi fibre, café,
           impression, salles de réunion). C&rsquo;est une alternative souple au bureau classique et au
           travail à domicile.
@@ -129,7 +129,7 @@ function Fr() {
       <section>
         <h2>Coworking et domiciliation au même endroit</h2>
         <p>
-          Vous pouvez aussi <strong>domicilier votre entreprise</strong> à l&rsquo;adresse où vous
+          Vous pouvez aussi <strong>domicilier votre entreprise</strong>{' '}à l&rsquo;adresse où vous
           travaillez. Les membres du
           coworking bénéficient de conditions avantageuses sur la{' '}
           <Link className="g-inline" href="/alatere-domo">
@@ -195,7 +195,7 @@ function En() {
   return (
     <>
       <p>
-        <strong>Coworking</strong> lets you work in a proper office without signing a lease. Here is
+        <strong>Coworking</strong>{' '}lets you work in a proper office without signing a lease. Here is
         who it suits, what it costs in Antibes, near Port Vauban, and how to choose a space.
       </p>
 
@@ -302,7 +302,7 @@ function En() {
       <section>
         <h2>Coworking and a business address in one place</h2>
         <p>
-          You can also <strong>register your company&rsquo;s address</strong> where you work.
+          You can also <strong>register your company&rsquo;s address</strong>{' '}where you work.
           Coworking members enjoy favourable terms on the{' '}
           <Link className="g-inline" href="/alatere-domo">
             business address

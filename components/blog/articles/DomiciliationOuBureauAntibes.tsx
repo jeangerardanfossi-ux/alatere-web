@@ -13,7 +13,7 @@ function Fr() {
   return (
     <>
       <p>
-        Faut-il <strong>domicilier</strong> son entreprise ou <strong>louer un bureau</strong> ? Pour
+        Faut-il <strong>domicilier</strong> son entreprise ou <strong>louer un bureau</strong>{' '}? Pour
         une création, un transfert de siège ou une activité qui démarre à Antibes, le bon choix dépend
         surtout de votre budget et du nombre de jours où vous avez besoin d&rsquo;un lieu de
         travail.
@@ -22,10 +22,10 @@ function Fr() {
       <section>
         <h2>Domiciliation et bureau : quelle différence ?</h2>
         <p>
-          La <strong>domiciliation</strong> fournit une <strong>adresse de siège social</strong> (et
+          La <strong>domiciliation</strong> fournit une <strong>adresse de siège social</strong>{' '}(et
           la gestion du courrier) sans espace de travail dédié. La <strong>location de bureau</strong>{' '}
           fournit un espace physique, mais avec un bail, des charges et un engagement. Le{' '}
-          <strong>coworking</strong> se situe entre les deux : un poste flexible, sans bail long.
+          <strong>coworking</strong>{' '}se situe entre les deux : un poste flexible, sans bail long.
         </p>
       </section>
 
@@ -55,16 +55,16 @@ function Fr() {
         <p>Les prix à Antibes :</p>
         <ul>
           <li>
-            <strong>Domiciliation</strong> : à partir de <strong>25 € HT/mois</strong> (boîte aux
-            lettres) ou <strong>30 € HT/mois</strong> pour une adresse de siège social, plus 50 € HT de
+            <strong>Domiciliation</strong> : à partir de <strong>25 € HT/mois</strong>{' '}(boîte aux
+            lettres) ou <strong>30 € HT/mois</strong>{' '}pour une adresse de siège social, plus 50 € HT de
             frais de dossier une seule fois. Aucune charge, aucun bail.
           </li>
           <li>
             <strong>Coworking</strong> : <strong>30 € TTC la journée</strong> ou{' '}
-            <strong>360 € TTC/mois</strong> en open-space illimité, sans engagement long.
+            <strong>360 € TTC/mois</strong>{' '}en open-space illimité, sans engagement long.
           </li>
           <li>
-            <strong>Location de bureau</strong> : un loyer mensuel (souvent plusieurs centaines
+            <strong>Location de bureau</strong>{' '}: un loyer mensuel (souvent plusieurs centaines
             d&rsquo;euros), auquel s&rsquo;ajoutent les charges, l&rsquo;assurance, l&rsquo;internet et
             un bail (généralement 3-6-9).
           </li>
@@ -82,7 +82,7 @@ function Fr() {
           Choisissez la domiciliation si vous <strong>travaillez de chez vous ou en déplacement</strong>,
           que vous démarrez votre activité, ou que vous voulez une <strong>adresse professionnelle</strong>{' '}
           séparée de votre domicile à moindre coût. Elle convient aussi à un{' '}
-          <strong>transfert de siège</strong> vers Antibes.
+          <strong>transfert de siège</strong>{' '}vers Antibes.
         </p>
       </section>
 
@@ -102,7 +102,7 @@ function Fr() {
         <h2>Combiner domiciliation et coworking</h2>
         <p>
           Vous pouvez <strong>combiner les deux</strong> au même endroit : domicilier votre siège{' '}
-          <em>et</em> prendre un poste de coworking les jours où vous en avez besoin. À Antibes,
+          <em>et</em>{' '}prendre un poste de coworking les jours où vous en avez besoin. À Antibes,
           Alatere propose{' '}
           <Link className="g-inline" href="/alatere-domo">
             domiciliation
@@ -111,7 +111,7 @@ function Fr() {
         </p>
         <p>
           Si vous penchez pour la domiciliation, notre{' '}
-          <Link className="g-inline" href="/blog/comparatif-domiciliation-antibes">comparatif des prestataires de domiciliation à Antibes</Link> passe en revue quinze prestataires du secteur, adresses et tarifs
+          <Link className="g-inline" href="/blog/comparatif-domiciliation-antibes">comparatif des prestataires de domiciliation à Antibes</Link>{' '}passe en revue quinze prestataires du secteur, adresses et tarifs
           affichés à l&rsquo;appui.
         </p>
         <p>
@@ -171,7 +171,7 @@ function En() {
         <h2>Business address and office: what&rsquo;s the difference?</h2>
         <p>
           A <strong>business address</strong> provides a <strong>registered head-office address</strong>{' '}
-          (and mail handling) with no dedicated workspace. <strong>Renting an office</strong> provides
+          (and mail handling) with no dedicated workspace. <strong>Renting an office</strong>{' '}provides
           a physical space, but with a lease, charges and a commitment. <strong>Coworking</strong>{' '}
           sits in between: a flexible desk, without a long lease.
         </p>
@@ -204,12 +204,12 @@ function En() {
         <ul>
           <li>
             <strong>Business address</strong>: from <strong>€25 excl. VAT/month</strong> (mailbox) or{' '}
-            <strong>€30 excl. VAT/month</strong> for a registered head-office address, plus a one-off
+            <strong>€30 excl. VAT/month</strong>{' '}for a registered head-office address, plus a one-off
             €50 excl. VAT set-up fee. No charges, no lease.
           </li>
           <li>
             <strong>Coworking</strong>: <strong>€30 incl. VAT per day</strong> or{' '}
-            <strong>€360 incl. VAT/month</strong> for unlimited open-space access, with no long-term
+            <strong>€360 incl. VAT/month</strong>{' '}for unlimited open-space access, with no long-term
             commitment.
           </li>
           <li>
@@ -228,8 +228,8 @@ function En() {
         <h2>When should you choose a business address?</h2>
         <p>
           Choose a business address if you <strong>work from home or on the move</strong>, are just
-          starting out, or want a <strong>professional address</strong> separate from your home at low
-          cost. It also suits a <strong>head-office transfer</strong> to Antibes.
+          starting out, or want a <strong>professional address</strong>{' '}separate from your home at low
+          cost. It also suits a <strong>head-office transfer</strong>{' '}to Antibes.
         </p>
       </section>
 
@@ -257,7 +257,7 @@ function En() {
         </p>
         <p>
           If you are leaning towards a business address, our{' '}
-          <Link className="g-inline" href="/blog/comparatif-domiciliation-antibes">comparison of business-address providers in Antibes</Link> reviews fifteen providers in the area,
+          <Link className="g-inline" href="/blog/comparatif-domiciliation-antibes">comparison of business-address providers in Antibes</Link>{' '}reviews fifteen providers in the area,
           with their addresses and published prices.
         </p>
         <p>

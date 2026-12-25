@@ -7,6 +7,7 @@ import { LangProvider, useLang, useT, type Dict } from '@/components/grommet/lan
 import { formaFaqTx } from '@/lib/faq';
 import Header from '@/components/grommet/Header';
 import Footer from '@/components/grommet/Footer';
+import FundingForm, { FundingButton } from '@/components/grommet/FundingForm';
 import KeyFacts from '@/components/grommet/KeyFacts';
 import CuratedReviews from '@/components/grommet/CuratedReviews';
 import { ImgIcon } from '@/components/grommet/ImgIcon';
@@ -73,10 +74,6 @@ const TX: Dict = {
   },
   hero_cta1: { fr: 'Voir le catalogue détaillé', en: 'View the detailed catalog' },
   hero_cta2: { fr: 'Former mon équipe', en: 'Train my team' },
-  hero_cat: {
-    fr: 'Programmes, durées, prérequis, tarifs et dates sur alatere-web.catalogueformpro.com',
-    en: 'Programs, durations, prerequisites, prices and dates on alatere-web.catalogueformpro.com',
-  },
 
   stats_label: { fr: 'Indicateurs publiés', en: 'Published indicators' },
   stat1: { fr: 'Satisfaction stagiaires', en: 'Trainee satisfaction' },
@@ -216,8 +213,8 @@ const TX: Dict = {
   },
   mod1_r3_b: { fr: 'Individualisé', en: 'Individualized' },
   mod1_r3_t: {
-    fr: ': positionnement initial, rythme adapté, groupes de 1 à 8.',
-    en: 'with an initial assessment, adapted pace, groups of 1 to 8.',
+    fr: ': positionnement initial, rythme adapté, groupes de 1 à 6.',
+    en: 'with an initial assessment, adapted pace, groups of 1 to 6.',
   },
 
   mod2_h: { fr: "Délais d'accès", en: 'Access times' },
@@ -309,10 +306,6 @@ const TX: Dict = {
     en: 'Final review, completion certificate, six-month follow-up.',
   },
 
-  fin_line: {
-    fr: 'Vous ne savez pas si votre OPCO ou votre FAF prendra la formation en charge ? Donnez-nous votre numéro SIRET, nous vérifions sous 48 heures.',
-    en: 'Not sure whether your OPCO or FAF will fund the training? Give us your SIRET number and we will check within 48 hours.',
-  },
   fin_link: { fr: 'Vérifier mon financement', en: 'Check my funding' },
   tel_line: { fr: 'Ou appelez-nous au ', en: 'Or call us on ' },
   cta_cat: {
@@ -324,7 +317,6 @@ const TX: Dict = {
     fr: 'Devis sous 48 heures, démarrage sous 14 jours. Nous montons avec vous le dossier de financement OPCO.',
     en: 'Quote within 48 hours, start within 14 days. We prepare the OPCO funding file with you.',
   },
-  cta_b1: { fr: 'Demander un devis', en: 'Request a quote' },
 
   faq_label: { fr: 'FAQ', en: 'FAQ' },
   faq_title: {
@@ -403,58 +395,54 @@ function Body() {
               <strong>{t('price_v')}</strong> <span>{t('price_l')}</span>
             </p>
             <div className="f-hero__cta">
-              <Link href={INTRA_LINK} className="g-btn g-btn--primary g-btn--lg">
+              <FundingButton className="g-btn g-btn--primary g-btn--lg f-only-stack">
+                {t('fin_link')} <span className="g-arrow">→</span>
+              </FundingButton>
+              <Link href={INTRA_LINK} className="g-btn g-btn--secondary g-btn--lg">
                 {t('hero_cta2')} <span className="g-arrow">→</span>
               </Link>
-              <a
-                href={CATALOG}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="g-btn g-btn--secondary g-btn--lg"
-              >
-                {t('hero_cta1')} <span className="g-arrow">↗</span>
-              </a>
             </div>
             <p className="f-hero__fin">
-              {t('fin_line')}{' '}
-              <Link href="/contact?pole=forma&objet=financement">
-                {t('fin_link')} <span className="g-arrow">→</span>
-              </Link>
-              <br />
               {t('tel_line')}
               <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phoneDisplay}</a>
+              <br />
+              <a href={CATALOG} target="_blank" rel="noopener noreferrer">
+                {t('hero_cta1')} ↗
+              </a>
             </p>
-            <div className="f-hero__cat">{t('hero_cat')}</div>
           </div>
-          <aside className="f-hero__stats">
-            <figure className="f-qualiopi">
-              <div className="f-qualiopi__logos">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/qualiopi.png" alt={t('qualiopi_alt')} />
+          <div className="f-hero__side">
+            <FundingForm />
+            <aside className="f-hero__stats">
+              <figure className="f-qualiopi">
+                <div className="f-qualiopi__logos">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/qualiopi.png" alt={t('qualiopi_alt')} />
+                </div>
+                <figcaption>{t('qualiopi_mention')}</figcaption>
+              </figure>
+              <span className="g-label">{t('stats_label')}</span>
+              <div className="f-statgrid">
+                <div className="f-stat">
+                  <strong>94 %</strong>
+                  <span>{t('stat1')}</span>
+                </div>
+                <div className="f-stat">
+                  <strong>91 %</strong>
+                  <span>{t('stat2')}</span>
+                </div>
+                <div className="f-stat">
+                  <strong>14 j</strong>
+                  <span>{t('stat3')}</span>
+                </div>
+                <div className="f-stat">
+                  <strong>2022</strong>
+                  <span>{t('stat4')}</span>
+                </div>
               </div>
-              <figcaption>{t('qualiopi_mention')}</figcaption>
-            </figure>
-            <span className="g-label">{t('stats_label')}</span>
-            <div className="f-statgrid">
-              <div className="f-stat">
-                <strong>94 %</strong>
-                <span>{t('stat1')}</span>
-              </div>
-              <div className="f-stat">
-                <strong>91 %</strong>
-                <span>{t('stat2')}</span>
-              </div>
-              <div className="f-stat">
-                <strong>14 j</strong>
-                <span>{t('stat3')}</span>
-              </div>
-              <div className="f-stat">
-                <strong>2022</strong>
-                <span>{t('stat4')}</span>
-              </div>
-            </div>
-            <p className="f-hero__note">{t('stats_note')}</p>
-          </aside>
+              <p className="f-hero__note">{t('stats_note')}</p>
+            </aside>
+          </div>
         </section>
 
         {/* JOURNÉE INTRA */}
@@ -484,11 +472,11 @@ function Body() {
               ))}
             </div>
             <div className="f-hero__cta">
-              <Link href={INTRA_LINK} className="g-btn g-btn--primary">
-                {t('hero_cta2')} <span className="g-arrow">→</span>
-              </Link>
-              <Link href="/contact?pole=forma&objet=financement" className="g-btn g-btn--secondary">
-                {t('fin_link')}
+              <FundingButton className="g-btn g-btn--primary">
+                {t('fin_link')} <span className="g-arrow">→</span>
+              </FundingButton>
+              <Link href={INTRA_LINK} className="g-btn g-btn--secondary">
+                {t('hero_cta2')}
               </Link>
             </div>
             <p className="f-hero__fin">
@@ -880,14 +868,11 @@ function Body() {
             </p>
           </div>
           <div className="f-cta__btns">
-            <Link href="/contact?pole=forma" className="g-btn g-btn--light g-btn--lg">
-              {t('cta_b1')} <span className="g-arrow">→</span>
-            </Link>
-            <Link
-              href="/contact?pole=forma&objet=financement"
-              className="g-btn g-btn--ghost-light g-btn--lg"
-            >
-              {t('fin_link')}
+            <FundingButton className="g-btn g-btn--light g-btn--lg">
+              {t('fin_link')} <span className="g-arrow">→</span>
+            </FundingButton>
+            <Link href={INTRA_LINK} className="g-btn g-btn--ghost-light g-btn--lg">
+              {t('hero_cta2')}
             </Link>
           </div>
         </div>

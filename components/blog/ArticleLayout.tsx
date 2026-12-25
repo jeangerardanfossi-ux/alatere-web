@@ -38,7 +38,7 @@ const NEXT: Record<Post['pole'], { title: Bi; text: Bi; cta: Bi; href: string }>
       en: 'Give us your SIRET number: within 48 hours we check whether your OPCO or FAF can cover it.',
     },
     cta: { fr: 'Vérifier mon financement', en: 'Check my funding' },
-    href: '/contact?pole=forma&objet=financement',
+    href: '/alatere-forma#financement',
   },
   ecom: {
     title: { fr: 'Un projet de site ou de boutique en ligne ?', en: 'A website or online store project?' },

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from '@/components/grommet/LocalizedLink';
+import FundingForm from '@/components/grommet/FundingForm';
 import { useLang } from '@/components/grommet/lang';
 
 const CATALOG = 'https://alatere-web.catalogueformpro.com';
@@ -15,56 +16,15 @@ function Fr() {
   return (
     <>
       <p>
-        Pour faire financer votre <strong>formation professionnelle</strong>, deux dispositifs
-        principaux existent selon votre statut : l&rsquo;<strong>OPCO</strong> si vous êtes
-        salarié, le <strong>FAF</strong> si vous êtes travailleur non-salarié. Voici comment ils
-        fonctionnent et comment les mobiliser, idéalement sans reste à charge.
+        Si vous êtes salarié, votre formation est financée par l&rsquo;<strong>OPCO</strong>{' '}de
+        votre entreprise. Si vous êtes indépendant ou dirigeant non salarié, elle l&rsquo;est par
+        un <strong>FAF</strong>{' '}: l&rsquo;AGEFICE, le FIFPL ou le FAFCEA selon votre activité. Dans
+        les deux cas, la demande se dépose <strong>avant</strong>{' '}le début de la formation. La
+        prise en charge peut aller jusqu&rsquo;à 100 %, selon votre financeur, la taille du groupe
+        et les fonds disponibles.
       </p>
 
-      <section>
-        <h2>L&rsquo;OPCO, pour les salariés</h2>
-        <p>
-          L&rsquo;<strong>OPCO</strong> (opérateur de compétences) finance la formation des salariés.
-          Chaque branche professionnelle dépend d&rsquo;un OPCO qui prend en charge tout ou partie des
-          coûts pédagogiques, dans le cadre du <strong>plan de développement des compétences</strong>{' '}
-          de l&rsquo;entreprise. C&rsquo;est l&rsquo;employeur qui dépose la demande, <strong>avant</strong>{' '}
-          le début de la formation. Pour identifier l&rsquo;OPCO de votre branche, utilisez l&rsquo;outil
-          officiel{' '}
-          <a
-            className="g-inline"
-            href="https://www.service-public.gouv.fr/particuliers/vosdroits/R63043"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            « Trouver son opérateur de compétences » (service-public.gouv.fr)
-          </a>
-          .
-        </p>
-      </section>
-
-      <section>
-        <h2>Le FAF, pour les travailleurs non-salariés</h2>
-        <p>
-          Le <strong>FAF</strong> (Fonds d&rsquo;Assurance Formation) concerne les{' '}
-          <strong>travailleurs non-salariés</strong> : indépendants, professions libérales,
-          dirigeants non-salariés. Il prend en charge la formation continue des
-          non-salariés, selon des plafonds annuels propres à chaque fonds. La demande se dépose
-          auprès du FAF dont vous relevez, en règle générale <strong>avant</strong> la formation. Les
-          deux principaux sont le{' '}
-          <a className="g-inline" href="https://www.fifpl.fr" target="_blank" rel="noopener noreferrer">
-            FIF PL
-          </a>{' '}
-          (professions libérales) et l&rsquo;AGEFICE (commerçants, dirigeants non-salariés).
-        </p>
-      </section>
-
-      <aside className="g-updated">
-        Vous êtes indépendant ou profession libérale ? Le FIFPL, l&rsquo;AGEFICE et le FAFCEA, les
-        pièces à fournir et les erreurs qui font refuser un dossier sont détaillés dans{' '}
-        <Link className="g-inline" href="/blog/financement-formation-independant-fifpl-agefice">
-          FIFPL ou OPCO : qui finance la formation d&rsquo;un indépendant ?
-        </Link>
-      </aside>
+      <FundingForm />
 
       <section>
         <h2>Qui finance votre formation ? Le tableau par profil</h2>
@@ -113,6 +73,101 @@ function Fr() {
       </section>
 
       <section>
+        <h2>L&rsquo;OPCO, pour les salariés</h2>
+        <p>
+          L&rsquo;<strong>OPCO</strong>{' '}(opérateur de compétences) finance la formation des salariés.
+          Chaque branche professionnelle dépend d&rsquo;un OPCO qui prend en charge tout ou partie des
+          coûts pédagogiques, dans le cadre du <strong>plan de développement des compétences</strong>{' '}
+          de l&rsquo;entreprise. C&rsquo;est l&rsquo;employeur qui dépose la demande, <strong>avant</strong>{' '}
+          le début de la formation. Pour identifier l&rsquo;OPCO de votre branche, utilisez l&rsquo;outil
+          officiel{' '}
+          <a
+            className="g-inline"
+            href="https://www.service-public.gouv.fr/particuliers/vosdroits/R63043"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            « Trouver son opérateur de compétences » (service-public.gouv.fr)
+          </a>
+          .
+        </p>
+
+        <h3>Les 11 OPCO et leurs principaux secteurs</h3>
+        <ul>
+          <li><strong>OPCO EP</strong> : entreprises de proximité (artisanat, professions libérales, agences immobilières)</li>
+          <li><strong>Atlas</strong> : banque, assurance, conseil, ingénierie, numérique</li>
+          <li><strong>AKTO</strong> : hôtellerie-restauration, propreté, sécurité, travail temporaire</li>
+          <li><strong>L&rsquo;Opcommerce</strong> : commerce</li>
+          <li><strong>Constructys</strong> : bâtiment et travaux publics</li>
+          <li><strong>OPCO 2i</strong> : industrie</li>
+          <li><strong>OPCO Mobilités</strong> : transports, services de l&rsquo;automobile</li>
+          <li><strong>AFDAS</strong> : culture, médias, communication, sport, tourisme et loisirs</li>
+          <li><strong>OPCO Santé</strong> : établissements de santé et médico-sociaux privés</li>
+          <li><strong>OCAPIAT</strong> : agriculture, pêche, agroalimentaire</li>
+          <li><strong>Uniformation</strong> : économie sociale, services à la personne, logement social</li>
+        </ul>
+        <p>
+          C&rsquo;est la convention collective de l&rsquo;entreprise qui détermine son OPCO : deux
+          entreprises voisines peuvent dépendre de deux OPCO différents.
+        </p>
+
+        <h3>Qui finance les OPCO ?</h3>
+        <p>
+          Les employeurs, par la contribution à la formation professionnelle : 0,55 % de la masse
+          salariale jusqu&rsquo;à 10 salariés, 1 % à partir de 11 (
+          <a
+            className="g-inline"
+            href="https://economie.gouv.fr/entreprises/gerer-ses-ressources-humaines-et-ses-salaries/formation-professionnelle-quelles-sont"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            economie.gouv.fr
+          </a>
+          ). Elle est collectée par l&rsquo;URSSAF. Votre entreprise la verse, que vous formiez vos
+          salariés ou non.
+        </p>
+      </section>
+
+      <section>
+        <h2>Le FAF, pour les travailleurs non-salariés</h2>
+        <p>
+          Le <strong>FAF</strong> (Fonds d&rsquo;Assurance Formation) concerne les{' '}
+          <strong>travailleurs non-salariés</strong>{' '}: indépendants, professions libérales,
+          dirigeants non-salariés. Il prend en charge la formation continue des
+          non-salariés, selon des plafonds annuels propres à chaque fonds. La demande se dépose
+          auprès du FAF dont vous relevez, en règle générale <strong>avant</strong>{' '}la formation. Les
+          deux principaux sont le{' '}
+          <a className="g-inline" href="https://www.fifpl.fr" target="_blank" rel="noopener noreferrer">
+            FIF PL
+          </a>{' '}
+          (professions libérales) et l&rsquo;AGEFICE (commerçants, dirigeants non-salariés).
+        </p>
+
+        <h3>OPCO ou AGEFICE ?</h3>
+        <p>
+          L&rsquo;AGEFICE finance le dirigeant non salarié du commerce, de l&rsquo;industrie ou des
+          services, par exemple le gérant majoritaire d&rsquo;une SARL. L&rsquo;OPCO finance ses
+          salariés. Un président de SAS rémunéré est assimilé salarié : il relève en principe de
+          l&rsquo;OPCO.
+        </p>
+
+        <h3>OPCO ou FAFCEA ?</h3>
+        <p>
+          Le FAFCEA finance le chef d&rsquo;entreprise artisanale non salarié. Les salariés de la
+          même entreprise relèvent de son OPCO : Constructys pour une entreprise du bâtiment, OPCO
+          EP pour beaucoup d&rsquo;autres métiers.
+        </p>
+      </section>
+
+      <aside className="g-updated">
+        Vous êtes indépendant ou profession libérale ? Le FIFPL, l&rsquo;AGEFICE et le FAFCEA, les
+        pièces à fournir et les erreurs qui font refuser un dossier sont détaillés dans{' '}
+        <Link className="g-inline" href="/blog/financement-formation-independant-fifpl-agefice">
+          FIFPL ou OPCO : qui finance la formation d&rsquo;un indépendant ?
+        </Link>
+      </aside>
+
+      <section>
         <h2>Les étapes pour faire financer sa formation</h2>
         <ol>
           <li>Définir votre besoin et obtenir un <strong>devis + programme</strong> détaillé.</li>
@@ -126,7 +181,7 @@ function Fr() {
       <section>
         <h2>Pourquoi la certification Qualiopi compte</h2>
         <p>
-          Seuls les organismes <strong>certifiés Qualiopi</strong> ouvrent droit aux financements
+          Seuls les organismes <strong>certifiés Qualiopi</strong>{' '}ouvrent droit aux financements
           publics et mutualisés (OPCO, FAF…). L&rsquo;organisme de formation Alatere Web SAS (marque
           Alatere forMa) est certifié Qualiopi, enregistré sous le numéro 93.06.07588.06 : les
           formations suivies chez nous sont donc <strong>finançables</strong>.
@@ -137,8 +192,8 @@ function Fr() {
         <h2>Anticiper les délais</h2>
         <p>
           Un dossier OPCO ou FAF demande souvent plusieurs semaines d&rsquo;instruction. Chez Alatere
-          forMa, le devis personnalisé est envoyé <strong>sous 48 heures</strong> et le démarrage
-          intervient en moyenne <strong>sous 14 jours</strong> une fois le financement validé.
+          forMa, le devis personnalisé est envoyé <strong>sous 48 heures</strong>{' '}et le démarrage
+          intervient en moyenne <strong>sous 14 jours</strong>{' '}une fois le financement validé.
         </p>
         <p>
           Nous vous aidons à monter le dossier. Voyez nos{' '}
@@ -150,7 +205,7 @@ function Fr() {
             catalogue
           </a>
           , ou{' '}
-          <Link className="g-inline" href="/contact?pole=forma">
+          <Link className="g-inline" href="/contact?pole=forma&objet=intra">
             demandez un devis
           </Link>{' '}
           : réponse sous 48 heures.
@@ -233,46 +288,15 @@ function En() {
   return (
     <>
       <p>
-        To get your <strong>professional training</strong> funded, there are two main schemes
-        depending on your status: the <strong>OPCO</strong> if you are an employee, the{' '}
-        <strong>FAF</strong> if you are self-employed. Here is how they work and how to draw on
-        them, ideally with no out-of-pocket cost.
+        If you are an employee, your training is funded by your company&rsquo;s{' '}
+        <strong>OPCO</strong>. If you are self-employed or a self-employed company director, it is
+        funded by a <strong>FAF</strong>: AGEFICE, FIFPL or FAFCEA, depending on your activity. In
+        both cases, the request is submitted <strong>before</strong>{' '}the training starts. Funding
+        can cover up to 100%, depending on your funding body, the group size and the funds
+        available.
       </p>
 
-      <section>
-        <h2>The OPCO, for employees</h2>
-        <p>
-          The <strong>OPCO</strong> (skills operator) funds the training of employees. Each
-          professional sector comes under an OPCO that covers all or part of the course costs, as
-          part of the company&rsquo;s <strong>skills-development plan</strong>. It is the employer
-          who submits the request, <strong>before</strong> the training starts. To identify your
-          sector&rsquo;s OPCO, use the official tool{' '}
-          <a
-            className="g-inline"
-            href="https://www.service-public.gouv.fr/particuliers/vosdroits/R63043"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            « Trouver son opérateur de compétences » (service-public.gouv.fr)
-          </a>
-          .
-        </p>
-      </section>
-
-      <section>
-        <h2>The FAF, for the self-employed</h2>
-        <p>
-          The <strong>FAF</strong> (training insurance fund / Fonds d&rsquo;Assurance Formation)
-          concerns <strong>the self-employed</strong>: sole traders, the liberal professions,
-          self-employed company directors. It covers the continuing training of the self-employed,
-          subject to annual ceilings specific to each fund. The request is submitted to the FAF you
-          come under, generally <strong>before</strong> the training. The two main ones are{' '}
-          <a className="g-inline" href="https://www.fifpl.fr" target="_blank" rel="noopener noreferrer">
-            FIF PL
-          </a>{' '}
-          (the liberal professions) and AGEFICE (traders, self-employed company directors).
-        </p>
-      </section>
+      <FundingForm />
 
       <section>
         <h2>Which scheme for whom?</h2>
@@ -305,6 +329,89 @@ function En() {
       </section>
 
       <section>
+        <h2>The OPCO, for employees</h2>
+        <p>
+          The <strong>OPCO</strong>{' '}(skills operator) funds the training of employees. Each
+          professional sector comes under an OPCO that covers all or part of the course costs, as
+          part of the company&rsquo;s <strong>skills-development plan</strong>. It is the employer
+          who submits the request, <strong>before</strong>{' '}the training starts. To identify your
+          sector&rsquo;s OPCO, use the official tool{' '}
+          <a
+            className="g-inline"
+            href="https://www.service-public.gouv.fr/particuliers/vosdroits/R63043"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            « Trouver son opérateur de compétences » (service-public.gouv.fr)
+          </a>
+          .
+        </p>
+
+        <h3>The 11 OPCOs and their main sectors</h3>
+        <ul>
+          <li><strong>OPCO EP</strong>: local businesses (crafts, liberal professions, estate agencies)</li>
+          <li><strong>Atlas</strong>: banking, insurance, consulting, engineering, digital</li>
+          <li><strong>AKTO</strong>: hotels and restaurants, cleaning, security, temporary work</li>
+          <li><strong>L&rsquo;Opcommerce</strong>: retail and trade</li>
+          <li><strong>Constructys</strong>: building and public works</li>
+          <li><strong>OPCO 2i</strong>: industry</li>
+          <li><strong>OPCO Mobilités</strong>: transport, automotive services</li>
+          <li><strong>AFDAS</strong>: culture, media, communication, sport, tourism and leisure</li>
+          <li><strong>OPCO Santé</strong>: private health and medico-social establishments</li>
+          <li><strong>OCAPIAT</strong>: agriculture, fishing, food industry</li>
+          <li><strong>Uniformation</strong>: social economy, personal services, social housing</li>
+        </ul>
+        <p>
+          The company&rsquo;s collective agreement determines its OPCO: two neighbouring companies
+          can come under two different OPCOs.
+        </p>
+
+        <h3>Who funds the OPCOs?</h3>
+        <p>
+          Employers do, through the vocational training contribution: 0.55% of payroll up to 10
+          employees, 1% from 11 (
+          <a
+            className="g-inline"
+            href="https://economie.gouv.fr/entreprises/gerer-ses-ressources-humaines-et-ses-salaries/formation-professionnelle-quelles-sont"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            economie.gouv.fr
+          </a>
+          ). It is collected by URSSAF. Your company pays it whether or not you train your
+          employees.
+        </p>
+      </section>
+
+      <section>
+        <h2>The FAF, for the self-employed</h2>
+        <p>
+          The <strong>FAF</strong>{' '}(training insurance fund / Fonds d&rsquo;Assurance Formation)
+          concerns <strong>the self-employed</strong>: sole traders, the liberal professions,
+          self-employed company directors. It covers the continuing training of the self-employed,
+          subject to annual ceilings specific to each fund. The request is submitted to the FAF you
+          come under, generally <strong>before</strong> the training. The two main ones are{' '}
+          <a className="g-inline" href="https://www.fifpl.fr" target="_blank" rel="noopener noreferrer">
+            FIF PL
+          </a>{' '}
+          (the liberal professions) and AGEFICE (traders, self-employed company directors).
+        </p>
+
+        <h3>OPCO or AGEFICE?</h3>
+        <p>
+          AGEFICE funds the self-employed director of a trade, industry or service business, for
+          example the majority manager of a SARL. The OPCO funds that person&rsquo;s employees. A
+          paid president of a SAS is treated as an employee and in principle comes under the OPCO.
+        </p>
+
+        <h3>OPCO or FAFCEA?</h3>
+        <p>
+          FAFCEA funds the self-employed head of a craft business. Employees of the same business
+          come under its OPCO: Constructys for a building company, OPCO EP for many other trades.
+        </p>
+      </section>
+
+      <section>
         <h2>The steps to get your training funded</h2>
         <ol>
           <li>Define your need and obtain a detailed <strong>quote + programme</strong>.</li>
@@ -318,7 +425,7 @@ function En() {
       <section>
         <h2>Why Qualiopi certification matters</h2>
         <p>
-          Only <strong>Qualiopi-certified</strong> providers give access to public and pooled
+          Only <strong>Qualiopi-certified</strong>{' '}providers give access to public and pooled
           funding (OPCO, FAF, etc.). The training provider Alatere Web SAS (Alatere forMa brand) is
           Qualiopi-certified, registered under number 93.06.07588.06: the courses you take with us
           are therefore <strong>fundable</strong>.
@@ -330,7 +437,7 @@ function En() {
         <p>
           An OPCO or FAF application often takes several weeks to process. At Alatere forMa, the
           personalised quote is sent <strong>within 48 hours</strong> and training starts on average{' '}
-          <strong>within 14 days</strong> once funding is approved.
+          <strong>within 14 days</strong>{' '}once funding is approved.
         </p>
         <p>
           We help you put the application together. See our{' '}
@@ -342,7 +449,7 @@ function En() {
             catalogue
           </a>
           , or{' '}
-          <Link className="g-inline" href="/contact?pole=forma">
+          <Link className="g-inline" href="/contact?pole=forma&objet=intra">
             request a quote
           </Link>
           : we reply within 48 hours.

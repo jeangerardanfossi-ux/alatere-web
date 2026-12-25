@@ -65,6 +65,7 @@ export type Demande = {
   lang: 'fr' | 'en';
   page: string;
   consent: boolean;
+  anonyme?: boolean; // formulaire court : pas de nom, l'accusé de réception dit « Merci »
   pole: PoleKey;
   now: string; // ISO
 };
@@ -172,7 +173,7 @@ export async function sendInternal(d: Demande): Promise<boolean> {
     ['E-mail', d.email],
     ['Langue', d.lang.toUpperCase()],
     ['Page', d.page || '-'],
-    ['Consentement RGPD', d.consent ? 'Oui' : 'Non'],
+    ['Consentement RGPD', d.consent ? 'Oui' : d.anonyme ? 'Information affichée sous le formulaire' : 'Non'],
   ]
     .map(
       ([k, v]) =>
@@ -241,7 +242,7 @@ export async function sendAck(d: Demande): Promise<boolean> {
   const inner = en
     ? `
     <p style="margin:0 0 6px;font-size:13px;color:${p.color};font-weight:700;letter-spacing:.04em;text-transform:uppercase">${esc(p.name)}</p>
-    <h1 style="margin:0 0 14px;font-size:22px">Thank you, ${esc(d.nom)}</h1>
+    <h1 style="margin:0 0 14px;font-size:22px">Thank you${d.anonyme ? '' : `, ${esc(d.nom)}`}</h1>
     <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#404a57">We have received your request and will reply <b>within 48 hours</b>.</p>
     <div style="background:#f7f8f9;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.55;color:#404a57;margin-bottom:18px"><b>Your message:</b><br>${esc(d.message)}</div>
     ${docsBlock(d.pole, p.color, true)}
@@ -249,7 +250,7 @@ export async function sendAck(d: Demande): Promise<boolean> {
     <p style="margin:22px 0 0;font-size:14px;color:#404a57">The ${esc(p.name)} team · Alatere Web</p>`
     : `
     <p style="margin:0 0 6px;font-size:13px;color:${p.color};font-weight:700;letter-spacing:.04em;text-transform:uppercase">${esc(p.name)}</p>
-    <h1 style="margin:0 0 14px;font-size:22px">Merci, ${esc(d.nom)}</h1>
+    <h1 style="margin:0 0 14px;font-size:22px">Merci${d.anonyme ? '' : `, ${esc(d.nom)}`}</h1>
     <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#404a57">Nous avons bien reçu votre demande et vous répondrons <b>sous 48 heures</b>.</p>
     <div style="background:#f7f8f9;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.55;color:#404a57;margin-bottom:18px"><b>Votre message :</b><br>${esc(d.message)}</div>
     ${docsBlock(d.pole, p.color, false)}

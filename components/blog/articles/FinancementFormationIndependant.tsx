@@ -19,7 +19,7 @@ export default function FinancementFormationIndependant() {
         formation professionnelle, et elle est prélevée avec vos cotisations sociales, que vous
         vous formiez ou non. L&rsquo;argent existe donc, il est à votre nom, et il est perdu si
         vous ne le demandez pas. Reste à savoir <em>quel</em> fonds gère votre enveloppe, et{' '}
-        <em>comment</em> la mobiliser sans se faire refuser le dossier.
+        <em>comment</em>{' '}la mobiliser sans se faire refuser le dossier.
       </p>
 
       <section>
@@ -71,7 +71,7 @@ export default function FinancementFormationIndependant() {
           </table>
         </div>
         <p>
-          <strong>Vous êtes libéral et employeur ?</strong> Vous avez droit aux deux, pour des
+          <strong>Vous êtes libéral et employeur ?</strong>{' '}Vous avez droit aux deux, pour des
           personnes différentes : le FIFPL pour vous, l&rsquo;OPCO de votre cabinet pour vos
           salariés (pour la plupart des cabinets libéraux, l&rsquo;OPCO EP). Vérifiez le vôtre avec
           l&rsquo;
@@ -91,13 +91,13 @@ export default function FinancementFormationIndependant() {
         <h2>OPCO, FAF : deux mots qu&rsquo;on confond tout le temps</h2>
         <p>
           Un <strong>OPCO</strong> (opérateur de compétences) finance la formation des{' '}
-          <strong>salariés</strong> d&rsquo;une entreprise. C&rsquo;est l&rsquo;employeur qui monte
+          <strong>salariés</strong>{' '}d&rsquo;une entreprise. C&rsquo;est l&rsquo;employeur qui monte
           le dossier, et c&rsquo;est le plan de développement des compétences de la société qui est
           engagé.
         </p>
         <p>
           Un <strong>FAF</strong> (fonds d&rsquo;assurance formation) finance la formation des{' '}
-          <strong>travailleurs non salariés</strong> : professions libérales, artisans,
+          <strong>travailleurs non salariés</strong>{' '}: professions libérales, artisans,
           commerçants, dirigeants non salariés. C&rsquo;est vous qui déposez la demande, en votre
           nom propre.
         </p>
@@ -164,10 +164,10 @@ export default function FinancementFormationIndependant() {
           </table>
         </div>
         <p>
-          Deux cas particuliers reviennent souvent. Le <strong>micro-entrepreneur</strong> relève du
+          Deux cas particuliers reviennent souvent. Le <strong>micro-entrepreneur</strong>{' '}relève du
           même fonds que les autres indépendants de son secteur, à condition d&rsquo;avoir
           effectivement versé la CFP, donc d&rsquo;avoir déclaré du chiffre d&rsquo;affaires. Le{' '}
-          <strong>dirigeant assimilé salarié</strong> (président de SAS, gérant minoritaire)
+          <strong>dirigeant assimilé salarié</strong>{' '}(président de SAS, gérant minoritaire)
           relève de l&rsquo;OPCO de son entreprise, comme n&rsquo;importe quel salarié.
         </p>
       </section>
@@ -176,7 +176,7 @@ export default function FinancementFormationIndependant() {
         <h2>La procédure, dans l&rsquo;ordre</h2>
         <ol>
           <li>
-            <strong>Vérifier votre éligibilité</strong> : être à jour de vos cotisations, et avoir
+            <strong>Vérifier votre éligibilité</strong>{' '}: être à jour de vos cotisations, et avoir
             versé la CFP sur l&rsquo;exercice concerné. Une attestation de versement de la CFP est
             délivrée par l&rsquo;URSSAF.
           </li>
@@ -186,7 +186,7 @@ export default function FinancementFormationIndependant() {
             de déclaration d&rsquo;activité et le certificat.
           </li>
           <li>
-            <strong>Réunir les pièces</strong> : devis ou convention de formation, programme
+            <strong>Réunir les pièces</strong>{' '}: devis ou convention de formation, programme
             détaillé, attestation URSSAF, justificatif d&rsquo;affiliation.
           </li>
           <li>
@@ -210,24 +210,24 @@ export default function FinancementFormationIndependant() {
         <h2>Les cinq erreurs qui font refuser un dossier</h2>
         <ul>
           <li>
-            <strong>Déposer après le début de la formation.</strong> C&rsquo;est de loin le premier
+            <strong>Déposer après le début de la formation.</strong>{' '}C&rsquo;est de loin le premier
             motif de refus, et il n&rsquo;est presque jamais rattrapable.
           </li>
           <li>
-            <strong>Choisir un organisme non certifié Qualiopi.</strong> Le fonds ne regarde même
+            <strong>Choisir un organisme non certifié Qualiopi.</strong>{' '}Le fonds ne regarde même
             pas le contenu pédagogique.
           </li>
           <li>
-            <strong>Ne pas être à jour de ses cotisations.</strong> L&rsquo;attestation URSSAF est
+            <strong>Ne pas être à jour de ses cotisations.</strong>{' '}L&rsquo;attestation URSSAF est
             systématiquement demandée.
           </li>
           <li>
-            <strong>Se tromper de fonds.</strong> Un dossier déposé chez le mauvais organisme
+            <strong>Se tromper de fonds.</strong>{' '}Un dossier déposé chez le mauvais organisme
             n&rsquo;est pas réorienté : il est classé sans suite, et le temps perdu peut vous faire
             dépasser le délai.
           </li>
           <li>
-            <strong>Viser un thème hors priorités.</strong> Chaque fonds publie une liste annuelle
+            <strong>Viser un thème hors priorités.</strong>{' '}Chaque fonds publie une liste annuelle
             de thématiques prioritaires. Une formation hors liste peut être prise en charge à un
             taux inférieur, voire pas du tout.
           </li>

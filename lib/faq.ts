@@ -116,8 +116,8 @@ export const formaFaqTx: FaqDict = {
     en: 'Are courses in person or remote?',
   },
   faq4_a: {
-    fr: "Les deux. Nous proposons du présentiel à Antibes (9 Bd Albert 1er), de l'intra-entreprise et du distanciel synchrone. Les parcours sont individualisés, en groupes de 1 à 8 personnes.",
-    en: 'Both. We offer in-person training in Antibes (9 Bd Albert 1er), on-site company training and synchronous remote courses. Paths are individualized, in groups of 1 to 8.',
+    fr: "Les deux. Nous proposons du présentiel à Antibes (9 Bd Albert 1er), de l'intra-entreprise et du distanciel synchrone. Les parcours sont individualisés, en groupes de 1 à 6 personnes.",
+    en: 'Both. We offer in-person training in Antibes (9 Bd Albert 1er), on-site company training and synchronous remote courses. Paths are individualized, in groups of 1 to 6.',
   },
   faq5_q: { fr: 'Quel est le délai pour démarrer une formation ?', en: 'How long before a course starts?' },
   faq5_a: {
