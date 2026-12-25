@@ -84,8 +84,8 @@ export const FORMA_DOMAINS: FormaDomain[] = [
           en: 'Instead of handing your SEO to a provider, we teach you, or someone on your team, to do it. During the course, we work directly on your own website.',
         },
         {
-          fr: "Une journée de formation SEO coûte 1 000 € HT, déplacement compris, pour un groupe de 6 personnes maximum de la même entreprise. Elle est finançable par votre OPCO ou votre FAF, et nous pratiquons la subrogation dès que votre financeur le permet : vous n'avancez pas les frais. Vous gardez la méthode, sans abonnement mensuel.",
-          en: 'A one-day SEO course costs €1,000 excl. VAT, travel included, for a group of up to 6 people from the same company. It can be funded by your OPCO or FAF, and we use direct payment by the funder whenever it allows: you pay nothing upfront. You keep the method, with no monthly fee.',
+          fr: "Une journée de formation SEO coûte 1 000 € HT, déplacement compris, pour un groupe de 6 personnes maximum de la même entreprise. Pour les agents immobiliers indépendants, elle coûte 245 € HT par personne, à partir de 4 inscrits. Elle est finançable par votre OPCO ou votre FAF, et nous pratiquons la subrogation dès que votre financeur le permet : vous n'avancez pas les frais. Vous gardez la méthode, sans abonnement mensuel.",
+          en: 'A one-day SEO course costs €1,000 excl. VAT, travel included, for a group of up to 6 people from the same company. For self-employed estate agents, it costs €245 excl. VAT per person, from 4 participants. It can be funded by your OPCO or FAF, and we use direct payment by the funder whenever it allows: you pay nothing upfront. You keep the method, with no monthly fee.',
         },
         {
           fr: 'Même chose pour Google Ads : vous apprenez à créer et à piloter vos campagnes au lieu de confier votre budget à un prestataire.',
@@ -453,6 +453,23 @@ export const FORMA_DOMAINS: FormaDomain[] = [
       en: 'Training for real-estate professionals in Antibes',
     },
     tag: { fr: 'Formation continue loi ALUR', en: 'ALUR-law continuing education' },
+    callout: {
+      tag: { fr: 'Tarif', en: 'Price' },
+      title: {
+        fr: 'Agents immobiliers indépendants : 245 € HT par personne et par jour',
+        en: 'Self-employed estate agents: €245 excl. VAT per person per day',
+      },
+      paras: [
+        {
+          fr: "La journée a lieu à partir de 4 agents inscrits. Ils peuvent travailler pour la même agence ou pour des agences différentes. Si vous cotisez à l'AGEFICE, votre journée peut être prise en charge, selon vos droits et les fonds disponibles.",
+          en: 'The day goes ahead once 4 agents have registered. They can work for the same agency or for different ones. If you contribute to AGEFICE, your day can be funded, depending on your entitlement and available funds.',
+        },
+        {
+          fr: "Pour les salariés d'une agence, la journée réservée à votre équipe coûte 1 000 € HT, déplacement compris, jusqu'à 6 personnes. La demande de financement se fait auprès de votre OPCO.",
+          en: "For an agency's employees, a day reserved for your team costs €1,000 excl. VAT, travel included, for up to 6 people. Funding is requested from your OPCO.",
+        },
+      ],
+    },
     lead: {
       fr: "Agents immobiliers, négociateurs, gestionnaires locatifs et syndics : 35 formations pour valider votre formation continue obligatoire, sécuriser vos actes et développer votre agence. Chaque programme est adapté à votre activité et à votre niveau, dans nos locaux ou directement dans votre agence.",
       en: 'Estate agents, negotiators, letting managers and co-ownership managers: 35 courses to meet your mandatory continuing education, secure your transactions and grow your agency. Each program is adapted to your business and level, at our premises or in your agency.',

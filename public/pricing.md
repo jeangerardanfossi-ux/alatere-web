@@ -65,6 +65,7 @@ Les montants de cette section sont TTC.
 Organisme certifié Qualiopi. Page : https://www.alatere-web.com/alatere-forma
 
 - Formation intra-entreprise (en équipe) : 1 000 € HT la journée de 7 heures, pour un groupe de 6 personnes maximum, déplacement compris (y compris la journée SEO)
+- Agents immobiliers indépendants : 245 € HT par personne et par jour, à partir de 4 inscrits ; prise en charge AGEFICE possible, selon les droits de chacun
 - Prise en charge possible jusqu'à 100 %, selon l'OPCO, la taille du groupe et les fonds disponibles
 - Autres formats (individuel, parcours longs) : sur devis, selon le programme et la durée
 - Domaines : webmarketing, intelligence artificielle, langues, communication digitale, immobilier

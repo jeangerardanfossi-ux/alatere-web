@@ -121,6 +121,12 @@ const TX: Dict = {
     en: 'You know what would be left for you to pay before you sign.',
   },
 
+  agents_p: {
+    fr: 'Agents immobiliers indépendants : 245 € HT par personne et par jour, à partir de 4 inscrits.',
+    en: 'Self-employed estate agents: €245 excl. VAT per person per day, from 4 participants.',
+  },
+  agents_link: { fr: 'Voir les formations immobilier', en: 'See real-estate courses' },
+
   case_label: { fr: 'Ils se sont formés avec nous', en: 'They trained with us' },
   case_title: { fr: 'Laforêt, ASNOV et AXEO Services', en: 'Laforêt, ASNOV and AXEO Services' },
   case_all: { fr: 'Voir toutes nos réalisations', en: 'See all our case studies' },
@@ -485,6 +491,10 @@ function Body() {
                 {t('fin_link')}
               </Link>
             </div>
+            <p className="f-hero__fin">
+              {t('agents_p')}{' '}
+              <Link href="/alatere-forma/immobilier">{t('agents_link')}</Link>
+            </p>
           </div>
         </section>
 
