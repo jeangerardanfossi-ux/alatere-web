@@ -65,7 +65,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
       en: 'SEO training in Antibes, instead of an agency | Alatere forMa',
     },
     metaDescription:
-      "Plutôt que de payer une agence SEO, apprenez à référencer votre site : 245 € HT la journée à Antibes, finançable OPCO ou FAF. Organisme Qualiopi. Devis sous 48 h.",
+      "Plutôt que de payer une agence SEO, apprenez à référencer votre site : 1 000 € HT la journée, jusqu'à 6 personnes, déplacement compris. Finançable OPCO ou FAF, organisme Qualiopi.",
     name: { fr: 'Webmarketing', en: 'Web marketing' },
     h1: {
       fr: 'Formations SEO et webmarketing à Antibes',
@@ -84,8 +84,8 @@ export const FORMA_DOMAINS: FormaDomain[] = [
           en: 'Instead of handing your SEO to a provider, we teach you, or someone on your team, to do it. During the course, we work directly on your own website.',
         },
         {
-          fr: "Une journée de formation SEO coûte 245 € HT. Elle est finançable par votre OPCO ou votre FAF, et nous pratiquons la subrogation dès que votre financeur le permet : vous n'avancez pas les frais. Vous gardez la méthode, sans abonnement mensuel.",
-          en: 'A one-day SEO course costs €245 excl. VAT. It can be funded by your OPCO or FAF, and we use direct payment by the funder whenever it allows: you pay nothing upfront. You keep the method, with no monthly fee.',
+          fr: "Une journée de formation SEO coûte 1 000 € HT, déplacement compris, pour un groupe de 6 personnes maximum de la même entreprise. Elle est finançable par votre OPCO ou votre FAF, et nous pratiquons la subrogation dès que votre financeur le permet : vous n'avancez pas les frais. Vous gardez la méthode, sans abonnement mensuel.",
+          en: 'A one-day SEO course costs €1,000 excl. VAT, travel included, for a group of up to 6 people from the same company. It can be funded by your OPCO or FAF, and we use direct payment by the funder whenever it allows: you pay nothing upfront. You keep the method, with no monthly fee.',
         },
         {
           fr: 'Même chose pour Google Ads : vous apprenez à créer et à piloter vos campagnes au lieu de confier votre budget à un prestataire.',
@@ -118,7 +118,7 @@ export const FORMA_DOMAINS: FormaDomain[] = [
         { fr: 'suivre vos résultats avec Google Search Console et Google Analytics.', en: 'track your results with Google Search Console and Google Analytics.' },
       ],
       after: [
-        { fr: 'Tarif : 245 € HT la journée, en présentiel à Antibes ou en format mixte ; un programme sur mesure peut être construit pour votre entreprise. Commerçant, profession libérale ou entreprise de services locale ? Nous ajoutons sur demande le référencement local (fiche Google Business Profile, avis clients) et la visibilité dans les moteurs de réponse IA comme ChatGPT ou Google AI Overviews (AEO / GEO).', en: 'Price: €245 excl. VAT for the day, in person in Antibes or blended; a tailor-made program can be built for your company. Retailer, liberal profession or local service business? On request we add local SEO (Google Business Profile, customer reviews) and visibility in AI answer engines such as ChatGPT or Google AI Overviews (AEO / GEO).' },
+        { fr: 'Tarif : 1 000 € HT la journée pour un groupe de 6 personnes maximum, à Antibes, dans vos locaux (déplacement compris) ou en format mixte ; un programme sur mesure peut être construit pour votre entreprise. Commerçant, profession libérale ou entreprise de services locale ? Nous ajoutons sur demande le référencement local (fiche Google Business Profile, avis clients) et la visibilité dans les moteurs de réponse IA comme ChatGPT ou Google AI Overviews (AEO / GEO).', en: 'Price: €1,000 excl. VAT for the day for a group of up to 6 people, in Antibes, at your premises (travel included) or blended; a tailor-made program can be built for your company. Retailer, liberal profession or local service business? On request we add local SEO (Google Business Profile, customer reviews) and visibility in AI answer engines such as ChatGPT or Google AI Overviews (AEO / GEO).' },
         { fr: 'Pour Google Ads, deux formats : une journée pour lancer une première campagne, ou trois jours pour construire et piloter un compte complet, avec les mots-clés, les annonces, le budget et le suivi des conversions.', en: 'For Google Ads, two formats: one day to launch a first campaign, or three days to build and run a complete account, with keywords, ads, budget and conversion tracking.' },
       ],
     },
