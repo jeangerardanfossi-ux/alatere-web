@@ -2,7 +2,7 @@
 
 Variante de `../forma-papier-decoupe` (mêmes 8 journaux), en deux couleurs : bleu nuit et orange, silhouettes sombres, brume et reflets. Ambiance inspirée d'un reel d'elyar.vfx ; aucune image de ce reel n'est utilisée.
 
-- `alatere-forma-nuit-bicolore-2027-groupe.mp4` : version courante, 45 s, 1080 x 1920, 30 i/s. Trompette, saxophone alto, piano, contrebasse, batterie aux balais (script `musique-groupe.py`).
+- `alatere-forma-nuit-bicolore-2027-groupe.mp4` : version validée le 27 décembre 2026, 45 s, 1080 x 1920, 30 i/s. Trompette, saxophone alto, piano, contrebasse, batterie aux balais (script `musique-groupe.py`).
 - `alatere-forma-nuit-bicolore-2027-trompette.mp4` : mêmes images, trompette seule en soliste (script `musique-trompette.py`).
 - `alatere-forma-nuit-bicolore-2027-jazz.mp4` : mêmes images, première musique jazz (instruments virtuels, script `musique-jazz.py`) ; infomerciales du BNI et prospection (Wall Street) sur deux plans séparés.
 - `alatere-forma-nuit-bicolore-2027.mp4` : première version, avec *Joy to the World* (montage du commit précédent).
