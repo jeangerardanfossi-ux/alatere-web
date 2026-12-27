@@ -105,7 +105,7 @@ function Fr() {
           <em>et</em>{' '}prendre un poste de coworking les jours où vous en avez besoin. À Antibes,
           Alatere propose{' '}
           <Link className="g-inline" href="/alatere-domo">
-            domiciliation
+            domiciliation d&rsquo;entreprise
           </Link>
           , coworking et secrétariat externalisé avec un seul interlocuteur.
         </p>

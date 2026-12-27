@@ -34,7 +34,7 @@ export default function DomiciliationSophiaAntipolisMougins() {
         recevoir, sans payer le prix d&rsquo;un bureau dans la technopole. Elle coûte de 30 à 50 €
         HT par mois chez Alatere doMo.{' '}
         <Link href="/alatere-domo#formules" className="g-inline">
-          Voir les formules
+          Voir nos formules de domiciliation à Antibes
         </Link>
       </p>
 

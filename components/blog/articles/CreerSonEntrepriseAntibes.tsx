@@ -27,7 +27,7 @@ export default function CreerSonEntrepriseAntibes() {
         1er à Antibes dès 30 € HT par mois, avec une attestation sous 24 à 48 heures une fois le
         dossier complet.{' '}
         <Link href="/alatere-domo#formules" className="g-inline">
-          Voir les formules
+          Voir les formules de domiciliation à Antibes
         </Link>
       </p>
 

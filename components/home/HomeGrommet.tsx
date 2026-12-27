@@ -103,7 +103,7 @@ const TX: Dict = {
   domo_v2: { fr: '30 € / mois', en: '€30 / mo' },
   domo_k3: { fr: 'Scan et réexpédition', en: 'Scan & forwarding' },
   domo_v3: { fr: '50 € / mois', en: '€50 / mo' },
-  domo_link: { fr: 'Voir les formules →', en: 'View the plans →' },
+  domo_link: { fr: 'Domicilier mon entreprise →', en: 'Register my company address →' },
   domo_alt: {
     fr: 'Illustration : tri du courrier devant les boîtes aux lettres de la domiciliation',
     en: 'Illustration: sorting mail at the business-address letterboxes',
