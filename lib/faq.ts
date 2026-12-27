@@ -154,8 +154,8 @@ export const domoFaqTx: FaqDict = {
   },
   faq3_q: { fr: 'Quel est le délai de mise en place ?', en: 'How long does setup take?' },
   faq3_a: {
-    fr: 'Une fois le contrat signé et les pièces transmises, votre attestation de domiciliation est émise sous 24 à 48 heures.',
-    en: 'Once the contract is signed and documents provided, your address certificate is issued within 24 to 48 hours.',
+    fr: 'Une fois le contrat signé et les pièces transmises, votre attestation de domiciliation est émise dans les meilleurs délais.',
+    en: 'Once the contract is signed and documents provided, your address certificate is issued as soon as possible.',
   },
   faq4_q: {
     fr: 'Puis-je transférer le siège de mon entreprise existante ?',

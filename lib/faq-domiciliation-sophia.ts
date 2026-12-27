@@ -14,7 +14,7 @@ export const faqDomiciliationSophia: { q: string; a: string }[] = [
   },
   {
     q: "Combien de temps faut-il pour obtenir l'attestation de domiciliation ?",
-    a: "Chez Alatere doMo, l'attestation de domiciliation est transmise sous 48 heures une fois le dossier complet. C'est la pièce que le guichet unique de l'INPI demande pour immatriculer votre entreprise ou transférer votre siège.",
+    a: "Chez Alatere doMo, l'attestation de domiciliation est transmise dans les meilleurs délais une fois le dossier complet. C'est la pièce que le guichet unique de l'INPI demande pour immatriculer votre entreprise ou transférer votre siège.",
   },
   {
     q: 'Puis-je recevoir mes clients à mon adresse de domiciliation ?',

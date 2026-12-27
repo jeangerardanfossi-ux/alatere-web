@@ -24,8 +24,8 @@ export default function CreerSonEntrepriseAntibes() {
       </p>
       <p className="g-callout">
         Il vous manque l&rsquo;adresse ? Alatere doMo domicilie votre siège au 9 boulevard Albert
-        1er à Antibes dès 30 € HT par mois, avec une attestation sous 24 à 48 heures une fois le
-        dossier complet.{' '}
+        1er à Antibes dès 30 € HT par mois, avec une attestation établie dans les meilleurs délais une
+        fois le dossier complet.{' '}
         <Link href="/alatere-domo#formules" className="g-inline">
           Voir les formules de domiciliation à Antibes
         </Link>
@@ -311,7 +311,7 @@ export default function CreerSonEntrepriseAntibes() {
         <p>
           Alatere doMo est agréé par la préfecture et domicilie plus de cinquante entreprises au 9
           boulevard Albert 1er, à cent mètres de la place de Gaulle. Attestation de domiciliation
-          transmise sous 48 heures, formules sans engagement, courrier reçu, scanné et réexpédié,
+          transmise dans les meilleurs délais, formules sans engagement, courrier reçu, scanné et réexpédié,
           coworking et salle de réunion sur place quand vous avez besoin de recevoir.
         </p>
         <p>

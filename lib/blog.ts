@@ -267,8 +267,8 @@ export const posts: Post[] = [
       en: 'Registering your company address in Antibes: steps and prices',
     },
     excerpt: {
-      fr: "Siège social à Antibes dès 30 € HT par mois, attestation sous 24 à 48 heures : les étapes, les pièces à fournir, vos obligations et la comparaison avec le domicile.",
-      en: "Registered office in Antibes from €30 excl. VAT per month, certificate within 24 to 48 hours: the steps, documents, your obligations and how it compares with using your home.",
+      fr: "Siège social à Antibes dès 30 € HT par mois : les étapes, les pièces à fournir, vos obligations et la comparaison avec le domicile.",
+      en: "Registered office in Antibes from €30 excl. VAT per month: the steps, documents, your obligations and how it compares with using your home.",
     },
     keyword: {
       fr: "domicilier son entreprise à Antibes",

@@ -16,8 +16,8 @@ const NEXT: Record<Post['pole'], { title: Bi; text: Bi; cta: Bi; href: string }>
   domo: {
     title: { fr: 'Domicilier votre entreprise à Antibes', en: 'Register your company in Antibes' },
     text: {
-      fr: 'Siège social dès 30 € HT par mois, attestation sous 24 à 48 heures.',
-      en: 'Registered office from €30 excl. VAT per month, certificate within 24 to 48 hours.',
+      fr: 'Siège social dès 30 € HT par mois, attestation de domiciliation comprise.',
+      en: 'Registered office from €30 excl. VAT per month, address certificate included.',
     },
     cta: { fr: 'Voir les formules', en: 'View the plans' },
     href: '/alatere-domo#formules',

@@ -65,8 +65,8 @@ const TX: Dict = {
   hero_cta1: { fr: 'Voir les formules', en: 'View the plans' },
   hero_cta2: { fr: 'Être rappelé', en: 'Get a callback' },
   hero_note: {
-    fr: 'Siège social dès 30 € HT par mois, 50 € HT de frais de dossier. Attestation sous 24 à 48 heures.',
-    en: 'Registered office from €30 excl. VAT per month, €50 setup fee. Certificate within 24 to 48 hours.',
+    fr: 'Siège social dès 30 € HT par mois, 50 € HT de frais de dossier. Attestation de domiciliation comprise.',
+    en: 'Registered office from €30 excl. VAT per month, €50 setup fee. Address certificate included.',
   },
 
   // NAP aside
@@ -112,10 +112,10 @@ const TX: Dict = {
     fr: 'Réception, tri, numérisation et réexpédition selon votre formule.',
     en: 'Reception, sorting, scanning and forwarding depending on your plan.',
   },
-  ben4_h: { fr: 'Mise en place rapide', en: 'Quick setup' },
+  ben4_h: { fr: 'Mise en place', en: 'Setup' },
   ben4_p: {
-    fr: 'Contrat signé et attestation de domiciliation sous 24 à 48 heures.',
-    en: 'Signed contract and address certificate within 24 to 48 hours.',
+    fr: 'Une fois le contrat signé et vos pièces reçues, nous établissons votre attestation dans les meilleurs délais.',
+    en: 'Once the contract is signed and your documents received, we issue your certificate as soon as possible.',
   },
 
   // Pour qui
@@ -130,8 +130,8 @@ const TX: Dict = {
   },
   who1_h: { fr: "Création d'entreprise", en: 'Starting a company' },
   who1_p: {
-    fr: "SAS, SASU, SARL, EURL ou micro-entreprise : nous vous remettons l'attestation de domiciliation à joindre à votre dossier d'immatriculation, sous 24 à 48 h.",
-    en: 'SAS, SASU, SARL, EURL or micro-enterprise: we provide the address certificate for your registration file within 24 to 48 hours.',
+    fr: "SAS, SASU, SARL, EURL ou micro-entreprise : nous vous remettons l'attestation de domiciliation à joindre à votre dossier d'immatriculation.",
+    en: 'SAS, SASU, SARL, EURL or micro-enterprise: we provide the address certificate for your registration file.',
   },
   who2_h: { fr: 'Transfert de siège social', en: 'Head-office transfer' },
   who2_p: {
@@ -226,7 +226,7 @@ const TX: Dict = {
   chip5: { fr: 'Bureau ponctuel', en: 'Occasional office' },
 
   // Démarches
-  steps_label: { fr: 'Attestation sous 24 à 48 h', en: 'Certificate within 24 to 48 h' },
+  steps_label: { fr: 'Démarches', en: 'How it works' },
   steps_title: {
     fr: 'Domicilier votre entreprise à Antibes en quatre étapes',
     en: "Register your company's address in four steps",
@@ -243,8 +243,8 @@ const TX: Dict = {
   },
   step3_h: { fr: 'Attestation', en: 'Certificate' },
   step3_p: {
-    fr: 'Vous recevez votre attestation de domiciliation pour le greffe sous 24-48 h.',
-    en: 'You receive your address certificate for the registry within 24–48 h.',
+    fr: 'Vous recevez votre attestation de domiciliation pour le greffe dans les meilleurs délais.',
+    en: 'You receive your address certificate for the registry as soon as possible.',
   },
   step4_h: { fr: 'Démarches RCS', en: 'Registry formalities' },
   step4_p: {
@@ -349,8 +349,8 @@ const TX: Dict = {
     en: "Ready to register your company's address?",
   },
   cta_p: {
-    fr: 'Attestation sous 24 à 48 h, une fois le contrat signé et les pièces reçues.',
-    en: 'Certificate within 24 to 48 hours, once the contract is signed and documents received.',
+    fr: 'Attestation établie dans les meilleurs délais, une fois le contrat signé et les pièces reçues.',
+    en: 'Certificate issued as soon as possible, once the contract is signed and documents received.',
   },
   cta_b1: { fr: 'Domicilier mon entreprise à Antibes', en: 'Register my company' },
 };
