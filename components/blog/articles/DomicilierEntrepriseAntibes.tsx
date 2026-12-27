@@ -15,7 +15,7 @@ function Fr() {
       <p>
         La <strong>domiciliation d&rsquo;entreprise</strong>{' '}consiste à attribuer à votre société
         une adresse de <strong>siège social</strong>, distincte de votre domicile personnel. À Antibes, elle coûte 30 € HT par mois chez Alatere
-        doMo, et l&rsquo;attestation est émise sous 24 à 48 heures une fois le dossier complet. Voici
+        doMo, et l&rsquo;attestation est émise dans les meilleurs délais une fois le dossier complet. Voici
         les étapes, les pièces à fournir et le détail des tarifs.
       </p>
       <p className="g-callout">
@@ -92,7 +92,7 @@ function Fr() {
           </li>
         </ol>
         <p>
-          Chez Alatere doMo, l&rsquo;attestation est émise <strong>sous 24 à 48 heures</strong>{' '}une
+          Chez Alatere doMo, l&rsquo;attestation est émise <strong>dans les meilleurs délais</strong>{' '}une
           fois le dossier complet.
         </p>
       </section>
@@ -211,7 +211,7 @@ function Fr() {
 
         <h3>Combien de temps faut-il pour domicilier son entreprise ?</h3>
         <p>
-          Chez Alatere doMo, l&rsquo;attestation de domiciliation est émise sous 24 à 48 heures une
+          Chez Alatere doMo, l&rsquo;attestation de domiciliation est émise dans les meilleurs délais une
           fois le dossier complet. L&rsquo;adresse est utilisable dès l&rsquo;attestation émise.
         </p>
 
@@ -231,7 +231,7 @@ function En() {
       <p>
         <strong>Company address registration (domiciliation)</strong> means giving your company a{' '}
         <strong>registered office</strong>{' '}address, separate from your personal home. In Antibes, it costs €30 excl. VAT per month at Alatere
-        doMo, and the certificate is issued within 24 to 48 hours once the file is complete. Here
+        doMo, and the certificate is issued as soon as possible once the file is complete. Here
         are the steps, the documents to provide and the detailed prices.
       </p>
       <p className="g-callout">
@@ -307,7 +307,7 @@ function En() {
         </ol>
         <p>
           At Alatere doMo, the certificate is issued{' '}
-          <strong>within 24 to 48 hours</strong>{' '}once the file is complete.
+          <strong>as soon as possible</strong>{' '}once the file is complete.
         </p>
       </section>
 
@@ -424,7 +424,7 @@ function En() {
 
         <h3>How long does it take to register a company&rsquo;s address?</h3>
         <p>
-          At Alatere doMo, the business-address certificate is issued within 24 to 48 hours once the
+          At Alatere doMo, the business-address certificate is issued as soon as possible once the
           file is complete. The address can be used as soon as the certificate is issued.
         </p>
 

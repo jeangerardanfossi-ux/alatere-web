@@ -574,7 +574,7 @@ export const domicilierFaqLd = biFaqLd(
     },
     {
       q: 'Combien de temps faut-il pour domicilier son entreprise ?',
-      a: "Chez Alatere doMo, l'attestation de domiciliation est émise sous 24 à 48 heures une fois le dossier complet. L'adresse est utilisable dès l'attestation émise.",
+      a: "Chez Alatere doMo, l'attestation de domiciliation est émise dans les meilleurs délais une fois le dossier complet. L'adresse est utilisable dès l'attestation émise.",
     },
     {
       q: 'Peut-on transférer le siège d’une entreprise existante ?',
@@ -596,7 +596,7 @@ export const domicilierFaqLd = biFaqLd(
     },
     {
       q: "How long does it take to register a company's address?",
-      a: 'At Alatere doMo, the business-address certificate is issued within 24 to 48 hours once the file is complete. The address can be used as soon as the certificate is issued.',
+      a: 'At Alatere doMo, the business-address certificate is issued as soon as possible once the file is complete. The address can be used as soon as the certificate is issued.',
     },
     {
       q: 'Can you transfer the head office of an existing company?',

@@ -24,7 +24,7 @@ Page : https://www.alatere-web.com/alatere-domo
 
 - Prix : 30 € HT / mois
 - Inclus : adresse de siège social opposable, attestation de domiciliation, réception du courrier
-- Attestation remise sous 24 à 48 heures, une fois le contrat signé et les pièces reçues
+- Attestation remise dans les meilleurs délais, une fois le contrat signé et les pièces reçues
 - Sans engagement de durée au-delà du minimum légal de trois mois
 
 ### Forward — siège social avec numérisation

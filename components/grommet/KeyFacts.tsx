@@ -54,7 +54,10 @@ const FACTS: Record<Pole, { title: Bi; rows: [Bi, Bi][] }> = {
       ],
       [
         { fr: 'Attestation de domiciliation', en: 'Address certificate' },
-        { fr: 'Sous 24 à 48 heures', en: 'Within 24 to 48 hours' },
+        {
+          fr: 'Dans les meilleurs délais, une fois le contrat signé et les pièces reçues',
+          en: 'As soon as possible, once the contract is signed and documents received',
+        },
       ],
       [
         { fr: 'Retrait du courrier', en: 'Mail collection' },
