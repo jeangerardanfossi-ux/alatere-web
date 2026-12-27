@@ -133,7 +133,7 @@ function Fr() {
           travaillez. Les membres du
           coworking bénéficient de conditions avantageuses sur la{' '}
           <Link className="g-inline" href="/alatere-domo">
-            domiciliation
+            domiciliation d&rsquo;entreprise à Antibes
           </Link>
           .
         </p>

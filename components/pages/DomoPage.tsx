@@ -59,7 +59,7 @@ const TX: Dict = {
     en: 'Business address in Antibes',
   },
   hero_lead: {
-    fr: "Le siège social de votre entreprise au 9 Boulevard Albert 1er, dans le centre d'Antibes. Nous recevons, numérisons et réexpédions votre courrier. Pour une création, un transfert de siège ou une implantation sur la Côte d'Azur.",
+    fr: "Domiciliez votre entreprise à Antibes, au 9 Boulevard Albert 1er, en centre-ville. Nous recevons, numérisons et réexpédions votre courrier. Pour une création, un transfert de siège ou une implantation sur la Côte d'Azur.",
     en: "Your company's registered office at 9 Boulevard Albert 1er, in central Antibes. We receive, scan and forward your mail. For a new company, a head-office transfer or a move to the French Riviera.",
   },
   hero_cta1: { fr: 'Voir les formules', en: 'View the plans' },
@@ -228,7 +228,7 @@ const TX: Dict = {
   // Démarches
   steps_label: { fr: 'Attestation sous 24 à 48 h', en: 'Certificate within 24 to 48 h' },
   steps_title: {
-    fr: 'Domicilier votre entreprise en quatre étapes',
+    fr: 'Domicilier votre entreprise à Antibes en quatre étapes',
     en: "Register your company's address in four steps",
   },
   step1_h: { fr: 'Choix de la formule', en: 'Choose the plan' },
@@ -345,14 +345,14 @@ const TX: Dict = {
 
   // CTA
   cta_title: {
-    fr: 'Prêt à domicilier votre entreprise ?',
+    fr: 'Prêt à domicilier votre entreprise à Antibes ?',
     en: "Ready to register your company's address?",
   },
   cta_p: {
     fr: 'Attestation sous 24 à 48 h, une fois le contrat signé et les pièces reçues.',
     en: 'Certificate within 24 to 48 hours, once the contract is signed and documents received.',
   },
-  cta_b1: { fr: 'Domicilier mon entreprise', en: 'Register my company' },
+  cta_b1: { fr: 'Domicilier mon entreprise à Antibes', en: 'Register my company' },
 };
 
 export default function DomoPage() {

@@ -258,7 +258,7 @@ function Sources({ lang }: { lang: 'fr' | 'en' }) {
         <li>
           Alatere doMo{fr ? ' : ' : ': '}
           <Link href="/alatere-domo" className="g-inline">
-            {fr ? 'notre page tarifs' : 'our own pricing page'}
+            {fr ? 'notre page domiciliation à Antibes' : 'our own pricing page'}
           </Link>
         </li>
         {SOURCES.map((src) => {

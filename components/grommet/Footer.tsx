@@ -17,7 +17,7 @@ const FOOT: Dict = {
   foot_col1: { fr: 'Activités', en: 'Activities' },
   foot_a1: { fr: 'Alatere ecoM', en: 'Alatere ecoM' },
   foot_a2: { fr: 'Alatere forMa', en: 'Alatere forMa' },
-  foot_a3: { fr: 'Alatere doMo', en: 'Alatere doMo' },
+  foot_a3: { fr: 'Alatere doMo, domiciliation à Antibes', en: 'Alatere doMo, business address in Antibes' },
   foot_a4: { fr: 'Alatere coWo', en: 'Alatere coWo' },
   foot_a5: { fr: 'Alatere toDo', en: 'Alatere toDo' },
   foot_a6: { fr: 'Partenariat', en: 'Partnership' },

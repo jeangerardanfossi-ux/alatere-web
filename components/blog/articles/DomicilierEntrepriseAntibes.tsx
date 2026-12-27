@@ -147,7 +147,7 @@ function Fr() {
         <p>
           Le détail est sur la page{' '}
           <Link className="g-inline" href="/alatere-domo">
-            Alatere doMo, domiciliation à Antibes
+            domiciliation d&rsquo;entreprise à Antibes, Alatere doMo
           </Link>
           . Pour situer ces prix face aux autres prestataires, lisez notre{' '}
           <Link className="g-inline" href="/blog/comparatif-domiciliation-antibes">comparatif des prestataires de domiciliation à Antibes</Link>.

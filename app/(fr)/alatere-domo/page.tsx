@@ -11,7 +11,7 @@ import '../../grommet-todo.css';
 export const metadata: Metadata = {
   title: { absolute: 'Domiciliation entreprise Antibes dès 30 € HT/mois, agréée - Alatere doMo' },
   description:
-    "Siège social en centre-ville d'Antibes dès 30 € HT/mois. Société agréée préfecture : courrier, scan, réexpédition. Attestation sous 48 h. Proche Sophia Antipolis.",
+    "Domiciliez votre entreprise en centre-ville d'Antibes dès 30 € HT/mois. Société agréée préfecture : courrier, scan, réexpédition. Attestation sous 48 h.",
   alternates: pageAlternates('/alatere-domo', 'fr'),
   openGraph: {
     images: ogImages('domo', 'fr'),
