@@ -9,9 +9,9 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));r
 const outBack=x=>1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2);
 const B=.45, T_HIT=.9, W0=3.15, WP=1.8, DROP=16.65, END=22.95;
 const COL=['#d8232a','#0b62c4','#ffc61a','#1c9a4b','#f47b20','#ffffff','#25b3d9'];
-const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NeutralToneMapping;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});const LK=location.search.includes('4x5'),VH=LK?1350:1920;if(LK)document.body.classList.add('lk');R.setSize(1080,VH);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NeutralToneMapping;
 document.getElementById('c').appendChild(R.domElement);
-const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1080/1920,1,200);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(LK?18.43:26,1080/VH,1,200);
 S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const sun=new THREE.DirectionalLight('#fff4e2',2.1);sun.position.set(-9,24,20);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-16,right:16,top:20,bottom:-14,near:1,far:70});sun.shadow.radius=5;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;S.add(sun);
 const floorM=new THREE.ShadowMaterial({color:'#03213f',opacity:.3});
@@ -87,7 +87,7 @@ window.SND={B,T_HIT,DROP,END,lands:comp.map(c=>c.land),launches:comp.map(c=>c.la
 // --- fireworks
 const sp=document.createElement('canvas');sp.width=sp.height=64;{const x=sp.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}
 const FW=[];const fcol=['#ff3b47','#ffc83d','#5bb8ff','#5dff9b','#ffffff','#ff8a3d'];
-for(let i=0;i<15;i++)FW.push({t:DROP+(i<3?.02+i*.06:.45+(i-3)*B*.98),x:[-4.6,4.4,0,-3,3.6,-5.4,1,5.3,-1.5][i%9],y:[16.5,17.5,20,21,15.5,19,18,20.5,15][i%9]+rnd(),r:4+rnd()*2.2,c:fcol[i%6],s:rnd()*1e5|0});
+for(let i=0;i<15;i++)FW.push({t:DROP+(i<3?.02+i*.06:.45+(i-3)*B*.98),x:[-4.6,4.4,0,-3,3.6,-5.4,1,5.3,-1.5][i%9],y:[16.5,17.5,20,21,15.5,19,18,20.5,15][i%9]+rnd()-(LK?4:0),r:4+rnd()*2.2,c:fcol[i%6],s:rnd()*1e5|0});
 window.SND.fw=FW.map(f=>f.t);
 const NP=120,TR=9,fwG=new THREE.BufferGeometry(),fp=new Float32Array(FW.length*NP*TR*3),fcA=new Float32Array(fp.length);fwG.setAttribute('position',new THREE.BufferAttribute(fp,3));fwG.setAttribute('color',new THREE.BufferAttribute(fcA,3));
 const fwP=new THREE.Points(fwG,new THREE.PointsMaterial({size:.42,map:new THREE.CanvasTexture(sp),vertexColors:true,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));fwP.frustumCulled=false;S.add(fwP);
@@ -112,8 +112,8 @@ function render(t){
  S.environmentIntensity=mix(.62,.4,night);sun.intensity=mix(2.1,2.0,night);
  // camera
  const c0=ss(0,1.0,t),c1=ss(2.1,3.2,t),c2=ss(DROP-.4,DROP+1.1,t);
- let dist=mix(mix(47,48.5,c0),52,c1);dist=mix(dist,50,c2);const pitch=mix(mix(.12,.14,c0),mix(.3,.27,c2),c1),yaw=mix(.12,mix(-.035,.035,ss(W0,DROP,t)),c1)*(1-c2)+c2*mix(.035,-.07,ss(DROP,END,t));
- const ty=mix(4.1,mix(5.1,5.45,c2),c1),sh=Math.max(0,1-Math.abs(t-T_HIT-.13)/.45)*(t>T_HIT+.12?1:0)+Math.max(0,1-Math.abs(t-W0+.2)/.3)*.7*(t>W0-.3)+Math.max(0,1-(t-DROP)/.4)*(t>DROP)*.7;
+ let dist=mix(mix(47,48.5,c0),52,c1);dist=mix(dist,50,c2);if(LK)dist/=mix(1,.86,c1);const pitch=mix(mix(.12,.14,c0),mix(.3,.27,c2),c1),yaw=mix(.12,mix(-.035,.035,ss(W0,DROP,t)),c1)*(1-c2)+c2*mix(.035,-.07,ss(DROP,END,t));
+ const ty=mix(4.1,mix(5.1,5.45,c2),c1)+(LK?mix(-.3,mix(-1.15,.35,c2),c1):0),sh=Math.max(0,1-Math.abs(t-T_HIT-.13)/.45)*(t>T_HIT+.12?1:0)+Math.max(0,1-Math.abs(t-W0+.2)/.3)*.7*(t>W0-.3)+Math.max(0,1-(t-DROP)/.4)*(t>DROP)*.7;
  cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(Math.sin(t*71)*.16*sh,ty+Math.sin(t*93)*.2*sh,0);
  // old bricks
  const f=cl(t*60,0,NF-1.001),i0=f|0,k=f-i0;
