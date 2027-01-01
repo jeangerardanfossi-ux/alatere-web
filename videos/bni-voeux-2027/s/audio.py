@@ -17,13 +17,13 @@ def boom(s=1.2,f=55):
 def whoosh(s,up=True):
   t=T(s);e=np.sin(np.pi*np.linspace(0,1,len(t))**(1.6 if up else .6))**2;return filt(ns(s),500,3800)*e
 # hook
-add(0,whoosh(.5),.5,.5);add(d['T_HIT'],boom(1.5),.95);add(1.0,boom(1.2,60),.6,-.3)
+add(.58,whoosh(.5),.5,.5);add(d['T_HIT']+.13,boom(1.5),.95);add(1.7,boom(1.2,60),.6,-.3)
 for i in range(150):
-  t=d['T_HIT']+abs(r.gamma(2.0,.38));
-  if t<2.5:add(t,click(r.uniform(.55,1.4)),r.uniform(.08,.32),r.uniform(-.9,.9))
-add(1.8,whoosh(1.0),.4)
-for t in d['bni']:add(t,click(.6),.75);add(t,boom(.35,90),.3)
-add(d['plate'],boom(.5,80),.5);add(d['plate'],click(.5),.7)
+  t=d['T_HIT']+.13+abs(r.gamma(2.0,.36));
+  if t<2.9:add(t,click(r.uniform(.55,1.4)),r.uniform(.08,.32),r.uniform(-.9,.9))
+add(2.35,whoosh(.8),.4)
+add(d['ped'],boom(1.1,50),.85)
+for i,t in enumerate(d['rebuild']):add(t,click(1.3+(i%7)*.09),.13,(i%5-2)*.3)
 for i,t in enumerate(d['lands']):add(t,click([1,1.12,1.26,1.5,1.68][i%5]),.75,(i%5-2)*.25);add(d['launches'][i],whoosh(.3),.16,(i%5-2)*.3)
 for w in d['waves']:
   for k in range(6):add(w+.02+k*.07,click(.4),.1,r.uniform(-.6,.6))
@@ -47,7 +47,7 @@ def hat():t=T(.06);return filt(ns(.06),6500,14000)*np.exp(-t*70)
 ch=[(60,64,67),(55,59,62),(57,60,64),(53,57,60)];mel=[72,76,79,76, 74,79,83,79, 72,76,81,76, 72,77,81,84]
 for bar in range(-8,4):
   t0=D+bar*4*B
-  if t0<3.1 or t0>d['END']-.2:continue
+  if t0<2.2 or t0>d['END']-.2:continue
   c=ch[bar%4];F=bar>=0;lay=(bar+8)
   last=bar==3
   if last or t0+4*B>d['END']:pass
